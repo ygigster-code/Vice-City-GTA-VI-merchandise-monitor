@@ -1,38 +1,36 @@
 name: Vice City Merch Monitor
 
 on:
-  schedule:
-    - cron: '0,5,10,15,20,25,30,35,40,45,50,55 * * * *'
   workflow_dispatch:
 
 permissions:
   contents: write
 
+concurrency:
+  group: vice-city-merch-monitor
+  cancel-in-progress: false
+
 jobs:
   monitor:
     runs-on: ubuntu-latest
-    steps:
-      - uses: actions/checkout@v4
 
-      - uses: actions/setup-python@v5
+    steps:
+      - name: Get files
+        uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
         with:
           python-version: '3.12'
 
-      - run: pip install -r requirements.txt
-      - name: Test Discord notification
-        if: github.event_name == 'workflow_dispatch'
-        env:
-          DISCORD_WEBHOOK_URL: ${{ secrets.DISCORD_WEBHOOK_URL }}
-        run: |
-          curl -sS -f -H "Content-Type: application/json" \
-            -d '{"content":"✅ Vice City Merch Monitor: Discord notification test successful!"}' \
-            "$DISCORD_WEBHOOK_URL"
+      - name: Install requirements
+        run: pip install -r requirements.txt
+
       - name: Run monitor
         env:
           DISCORD_WEBHOOK_URL: ${{ secrets.DISCORD_WEBHOOK_URL }}
         run: python bot.py
 
-      
       - name: Save monitoring state
         run: |
           git config user.name "github-actions[bot]"
@@ -40,5 +38,6 @@ jobs:
           git add state.json
           git diff --cached --quiet || git commit -m "Update monitor state"
           git pull --rebase origin main
-          git push
+          git push origin HEAD:main
+
 
