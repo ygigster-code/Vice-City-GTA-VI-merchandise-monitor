@@ -8,6 +8,30 @@
       "price": null,
       "variants": [],
       "checked_at": "2026-12-10T23:39:24+00:00"
+    },
+    "https://store.rockstargames.com/merchandise/buy-vice-city-manatees-football-jersey": {
+      "title": "Vice City™ Manatees Football Jersey | Rockstar Store",
+      "digest": "2d51235b98fa6642385eb03fe18f6775950b9230fb0e7f6e392f77d099336b64",
+      "availability": "out_of_stock",
+      "price": "69.99",
+      "variants": [],
+      "checked_at": "2026-12-10T23:49:17+00:00"
+    },
+    "https://store.rockstargames.com/merchandise/buy-vice-city-manatees-snapback-hat": {
+      "title": "Vice City™ Manatees Snapback Hat | Rockstar Store",
+      "digest": "7f1f1b2bb2a19cb75f5c4c65a49175db481323bffbaa66ebfb6fc87924bfe55e",
+      "availability": "out_of_stock",
+      "price": "29.99",
+      "variants": [],
+      "checked_at": "2026-12-10T23:49:17+00:00"
+    },
+    "https://store.rockstargames.com/merchandise/buy-white-grand-theft-auto-vi-macca-the-gator-tee": {
+      "title": "White Grand Theft Auto VI Macca the Gator Tee | Rockstar Store",
+      "digest": "cc3b30b3ca2ba28010f50d7059a11b2a01cf7ec4be62c0437432e366aa5dc0b8",
+      "availability": "out_of_stock",
+      "price": "29.99",
+      "variants": [],
+      "checked_at": "2026-12-10T23:49:17+00:00"
     }
   },
   "errors": {},
@@ -338,8 +362,8 @@
       "baseline": true
     }
   },
-  "run_count": 13,
-  "last_run_at": "2026-12-10T23:39:24+00:00",
-  "last_run_successes": 1,
+  "run_count": 14,
+  "last_run_at": "2026-12-10T23:49:17+00:00",
+  "last_run_successes": 3,
   "last_run_failures": 0
 }
