@@ -1,166 +1,204 @@
-import csv
-import hashlib
-import json
-import logging
-import os
-import time
-import urllib.robotparser
-from pathlib import Path
-from urllib.parse import urlparse
 
+import os
+import csv
+import json
+import time
+import hashlib
 import requests
 from bs4 import BeautifulSoup
-from dotenv import load_dotenv
+from urllib.robotparser import RobotFileParser
+from urllib.parse import urlparse
 
-load_dotenv()
+WEBHOOK_URL = os.getenv("DISCORD_WEBHOOK_URL")
+WATCHLIST_FILE = "watchlist.csv"
+STATE_FILE = "state.json"
 
-WEBHOOK_URL = os.getenv("DISCORD_WEBHOOK_URL", "").strip()
-INTERVAL = int(os.getenv("CHECK_INTERVAL_SECONDS", "300"))
-WATCHLIST_FILE = Path("watchlist.csv")
-STATE_FILE = Path("state.json")
-USER_AGENT = "ViceCityMerchMonitor/1.0 (personal availability-change checker)"
+HEADERS = {
+    "User-Agent": "ViceCityMerchMonitor/1.0 (product availability checker)"
+}
 
-logging.basicConfig(
-    level=logging.INFO,
-    format="%(asctime)s %(levelname)s %(message)s"
-)
+def send_alert(message):
+    if not WEBHOOK_URL:
+        print("ERROR: Discord webhook secret is missing.")
+        return
 
-session = requests.Session()
-session.headers.update({"User-Agent": USER_AGENT})
+    try:
+        response = requests.post(
+            WEBHOOK_URL,
+            json={"content": message},
+            timeout=20
+        )
+        response.raise_for_status()
+        print("Discord alert sent.")
+    except requests.RequestException as error:
+        print(f"Discord alert failed: {error}")
 
-
-def send_discord(message: str) -> None:
-    response = session.post(
-        WEBHOOK_URL,
-        json={"content": message[:1900]},
-        timeout=20,
-    )
-    response.raise_for_status()
-
-
-def load_watchlist():
-    if not WATCHLIST_FILE.exists():
-        raise FileNotFoundError("watchlist.csv is missing.")
-    items = []
-    with WATCHLIST_FILE.open("r", newline="", encoding="utf-8-sig") as f:
-        for row in csv.DictReader(f):
-            name = (row.get("name") or "").strip()
-            url = (row.get("url") or "").strip()
-            if name and url.startswith(("https://", "http://")):
-                items.append({"name": name, "url": url})
-    if not items:
-        raise ValueError("Add at least one product page to watchlist.csv.")
-    return items
-
-
-def allowed_by_robots(url: str) -> bool:
+def allowed_by_robots(url):
     parsed = urlparse(url)
     robots_url = f"{parsed.scheme}://{parsed.netloc}/robots.txt"
-    parser = urllib.robotparser.RobotFileParser()
-    parser.set_url(robots_url)
-    parser.read()
-    return parser.can_fetch(USER_AGENT, url)
 
-
-def fetch_page(url: str) -> str:
-    response = session.get(url, timeout=25)
-    if response.status_code in (403, 429):
-        raise PermissionError(
-            f"Store returned HTTP {response.status_code}; stopping checks "
-            "rather than retrying or bypassing its restrictions."
+    try:
+        response = requests.get(
+            robots_url,
+            headers=HEADERS,
+            timeout=15
         )
-    response.raise_for_status()
+        response.raise_for_status()
 
-    content_type = response.headers.get("Content-Type", "")
-    if "html" not in content_type.lower():
-        raise ValueError("The URL did not return an HTML page.")
+        parser = RobotFileParser()
+        parser.set_url(robots_url)
+        parser.parse(response.text.splitlines())
 
-    soup = BeautifulSoup(response.text, "html.parser")
-    for element in soup(["script", "style", "noscript", "svg"]):
-        element.decompose()
+        return parser.can_fetch(HEADERS["User-Agent"], url)
 
-    # This is a page-change signal, not a verified inventory/stock API.
-    text = " ".join(soup.stripped_strings)
-    return text[:150000]
-
+    except requests.RequestException:
+        print(f"Could not check robots.txt for {url}. Skipping.")
+        return False
 
 def load_state():
-    if STATE_FILE.exists():
-        try:
-            return json.loads(STATE_FILE.read_text(encoding="utf-8"))
-        except (json.JSONDecodeError, OSError):
-            logging.warning("Could not read state.json; starting a new baseline.")
-    return {}
-
+    try:
+        with open(STATE_FILE, "r", encoding="utf-8") as file:
+            return json.load(file)
+    except (FileNotFoundError, json.JSONDecodeError):
+        return {}
 
 def save_state(state):
-    STATE_FILE.write_text(
-        json.dumps(state, indent=2),
-        encoding="utf-8"
-    )
+    with open(STATE_FILE, "w", encoding="utf-8") as file:
+        json.dump(state, file, indent=2)
 
+def find_product_data(data, results):
+    if isinstance(data, dict):
+        if data.get("@type") == "Product" or (
+            isinstance(data.get("@type"), list)
+            and "Product" in data.get("@type", [])
+        ):
+            results.append(data)
 
-def main():
-    if not WEBHOOK_URL.startswith("https://discord.com/api/webhooks/"):
-        raise RuntimeError(
-            "Set DISCORD_WEBHOOK_URL in .env to your Discord channel webhook."
+        for value in data.values():
+            find_product_data(value, results)
+
+    elif isinstance(data, list):
+        for item in data:
+            find_product_data(item, results)
+
+def get_product_details(soup):
+    products = []
+
+    for script in soup.find_all("script", type="application/ld+json"):
+        try:
+            data = json.loads(script.string or script.get_text())
+            find_product_data(data, products)
+        except (json.JSONDecodeError, TypeError):
+            continue
+
+    if not products:
+        return None, None
+
+    product = products[0]
+    offers = product.get("offers", {})
+
+    if isinstance(offers, list):
+        offers = offers[0] if offers else {}
+
+    price = offers.get("price") or offers.get("lowPrice")
+    availability = offers.get("availability")
+
+    if isinstance(availability, str):
+        availability = availability.rsplit("/", 1)[-1]
+
+    return str(price) if price is not None else None, availability
+
+def check_product(name, url, state):
+    print(f"Checking: {name}")
+
+    if not allowed_by_robots(url):
+        print("Skipped: robots.txt does not allow checking.")
+        return
+
+    try:
+        response = requests.get(
+            url,
+            headers=HEADERS,
+            timeout=25
         )
 
-    items = load_watchlist()
-    for item in items:
-        if not allowed_by_robots(item["url"]):
-            raise PermissionError(
-                f"robots.txt does not permit monitoring: {item['url']}"
+        if response.status_code in (403, 429):
+            print(f"Access blocked (HTTP {response.status_code}). Stopping.")
+            raise SystemExit(1)
+
+        response.raise_for_status()
+
+        soup = BeautifulSoup(response.text, "html.parser")
+        price, availability = get_product_details(soup)
+
+        page_hash = hashlib.sha256(
+            response.text.encode("utf-8")
+        ).hexdigest()
+
+        current = {
+            "price": price,
+            "availability": availability,
+            "page_hash": page_hash
+        }
+
+        previous = state.get(url)
+
+        if previous is None:
+            print("First check: saving baseline.")
+            state[url] = current
+            return
+
+        old_availability = previous.get("availability")
+        old_price = previous.get("price")
+
+        if availability and old_availability:
+            if availability != old_availability:
+                send_alert(
+                    f"**GTA VI merchandise update: {name}**\n"
+                    f"Availability changed: {old_availability} → {availability}\n"
+                    f"{url}"
+                )
+
+        if price and old_price and price != old_price:
+            send_alert(
+                f"**Price change: {name}**\n"
+                f"Previous price: {old_price}\n"
+                f"New price: {price}\n{url}"
             )
 
+        if (
+            not availability
+            and not old_availability
+            and page_hash != previous.get("page_hash")
+        ):
+            print("Page changed, but stock status could not be confirmed.")
+            
+        state[url] = current
+        print("Check complete.")
+
+    except requests.RequestException as error:
+        print(f"Could not check {name}: {error}")
+
+def main():
+    if not os.path.exists(WATCHLIST_FILE):
+        print("ERROR: watchlist.csv is missing.")
+        raise SystemExit(1)
+
     state = load_state()
-    send_discord(
-        "🌴 **Vice City Merch Monitor is online**\n"
-        f"Watching {len(items)} page(s), checking every {INTERVAL // 60} minutes.\n"
-        "A page change is not proof of a restock; please verify on Rockstar."
-    )
 
-    while True:
-        for item in items:
-            key = item["url"]
-            try:
-                page_text = fetch_page(key)
-                digest = hashlib.sha256(page_text.encode("utf-8")).hexdigest()
+    with open(WATCHLIST_FILE, newline="", encoding="utf-8-sig") as file:
+        products = list(csv.DictReader(file))
 
-                if key not in state:
-                    state[key] = digest
-                    logging.info("Saved initial baseline for %s", item["name"])
-                elif state[key] != digest:
-                    send_discord(
-                        f"🔎 **Rockstar product page changed**\n"
-                        f"**Item:** {item['name']}\n"
-                        f"Please check current availability and price:\n{key}\n"
-                        "_A page change does not necessarily mean the item is in stock._"
-                    )
-                    state[key] = digest
-                    logging.info("Page change alert sent for %s", item["name"])
-                else:
-                    logging.info("No page change: %s", item["name"])
+    for product in products:
+        name = product.get("name", "").strip()
+        url = product.get("url", "").strip()
 
-                save_state(state)
+        if name and url:
+            check_product(name, url, state)
+            time.sleep(2)
 
-            except PermissionError:
-                logging.exception("Access restriction encountered; stopping.")
-                return
-            except requests.HTTPError as exc:
-                if exc.response is not None and exc.response.status_code in (403, 429):
-                    logging.error("HTTP %s; stopping without retrying.",
-                                  exc.response.status_code)
-                    return
-                logging.exception("HTTP error for %s", item["name"])
-            except Exception:
-                logging.exception("Could not check %s", item["name"])
-
-        time.sleep(INTERVAL)
-
+    save_state(state)
+    print("All checks finished.")
 
 if __name__ == "__main__":
-    try:
-        main()
-    except KeyboardInterrupt:
-        logging.info("Stopped by user.")
+    main()
