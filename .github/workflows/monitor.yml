@@ -31,13 +31,11 @@ jobs:
           DISCORD_WEBHOOK_URL: ${{ secrets.DISCORD_WEBHOOK_URL }}
         run: python bot.py
 
-      - name: Save monitoring state
+      - name: Save monitoring state and updated watchlist
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add state.json
-          git diff --cached --quiet || git commit -m "Update monitor state"
+          git add state.json watchlist.csv
+          git diff --cached --quiet || git commit -m "Update monitor state and watchlist"
           git pull --rebase origin main
           git push origin HEAD:main
-
-
