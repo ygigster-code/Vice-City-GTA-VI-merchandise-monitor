@@ -19,7 +19,14 @@ jobs:
           python-version: '3.12'
 
       - run: pip install -r requirements.txt
-
+      - name: Test Discord notification
+        if: github.event_name == 'workflow_dispatch'
+        env:
+          DISCORD_WEBHOOK_URL: ${{ secrets.DISCORD_WEBHOOK_URL }}
+        run: |
+          curl -sS -f -H "Content-Type: application/json" \
+            -d '{"content":"✅ Vice City Merch Monitor: Discord notification test successful!"}' \
+            "$DISCORD_WEBHOOK_URL"
       - name: Run monitor
         env:
           DISCORD_WEBHOOK_URL: ${{ secrets.DISCORD_WEBHOOK_URL }}
