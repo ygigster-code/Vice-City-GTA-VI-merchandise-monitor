@@ -7,7 +7,7 @@
       "availability": "unknown",
       "price": null,
       "variants": [],
-      "checked_at": "2026-12-10T23:14:15+00:00"
+      "checked_at": "2026-12-10T23:19:15+00:00"
     }
   },
   "errors": {},
@@ -338,8 +338,8 @@
       "baseline": true
     }
   },
-  "run_count": 7,
-  "last_run_at": "2026-12-10T23:14:15+00:00",
+  "run_count": 8,
+  "last_run_at": "2026-12-10T23:19:15+00:00",
   "last_run_successes": 1,
   "last_run_failures": 0
 }
