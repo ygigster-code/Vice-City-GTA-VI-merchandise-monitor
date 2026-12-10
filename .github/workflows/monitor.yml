@@ -1,41 +1,61 @@
 name: Vice City Merch Monitor
 
 on:
+  schedule:
+    - cron: '*/5 * * * *'
   workflow_dispatch:
-
-permissions:
-  contents: write
 
 concurrency:
   group: vice-city-merch-monitor
   cancel-in-progress: false
 
+permissions:
+  contents: write
+
 jobs:
   monitor:
     runs-on: ubuntu-latest
+    timeout-minutes: 10
 
     steps:
-      - name: Get files
+      - name: Checkout latest repository
         uses: actions/checkout@v4
+        with:
+          ref: main
+          fetch-depth: 0
+
+      - name: Synchronise with latest main
+        run: |
+          git fetch origin main
+          git reset --hard origin/main
 
       - name: Set up Python
         uses: actions/setup-python@v5
         with:
           python-version: '3.12'
 
-      - name: Install requirements
-        run: pip install -r requirements.txt
+      - name: Install dependencies
+        run: |
+          python -m pip install --upgrade pip
+          pip install -r requirements.txt
 
-      - name: Run monitor
+      - name: Run Vice City Merch Monitor
         env:
           DISCORD_WEBHOOK_URL: ${{ secrets.DISCORD_WEBHOOK_URL }}
-        run: python bot.py
+        run: |
+          python bot.py
 
-      - name: Save monitoring state and updated watchlist
+      - name: Save monitor state and watchlist
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+
           git add state.json watchlist.csv
-          git diff --cached --quiet || git commit -m "Update monitor state and watchlist"
-          git pull --rebase origin main
+
+          if git diff --cached --quiet; then
+            echo "No state or watchlist changes to save."
+            exit 0
+          fi
+
+          git commit -m "Update monitor state and watchlist"
           git push origin HEAD:main
