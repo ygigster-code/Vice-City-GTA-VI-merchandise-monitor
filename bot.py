@@ -1,24 +1,3 @@
-                if label_lower in {"shop now", "learn more", "view product", "quick view"}:
-                    continue
-
-                clean_url = canonical_product_url(f"{parsed.scheme}://{parsed.netloc}{parsed.path}")
-                if clean_url not in known:
-                    candidates[clean_url] = label[:160]
-        except Exception as exc:
-            record_failure(state, f"discovery:{listing_url}", "GTA VI merchandise listing", exc)
-        else:
-            clear_failure(state, f"discovery:{listing_url}", "GTA VI merchandise listing")
-
-    if not candidates:
-        return
-
-    # The first catalogue scan is a baseline: existing listings are recorded but
-    # not all bulk-added. This prevents a large first-run import and avoids flooding
-    # Rockstar with dozens of product-page checks. Only products appearing after
-    # that baseline are automatically added to the user's watchlist.
-    first_catalogue_scan = not known
-    if first_catalogue_scan:
-        for url, name in candidates.items():
             known[url] = {"name": name, "first_seen": utc_now(), "baseline": True}
         logging.info("Initial GTA VI catalogue baseline recorded: %s listing(s).", len(candidates))
         return
@@ -78,7 +57,7 @@ def main() -> int:
             logging.exception("Could not check %s", name)
             record_failure(state, url, name, exc)
 
-    # Scan Rockstar's official collection/new-arrivals pages hourly for new GTA VI listings.
+    # Scan Rockstar's official collection/new-arrivals pages every 15 minutes for new GTA VI listings.
     if run_count == 1 or run_count % DISCOVERY_EVERY_RUNS == 0:
         discover_new_products(state, robots_cache)
 
