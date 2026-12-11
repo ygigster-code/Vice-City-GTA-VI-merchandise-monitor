@@ -54,17 +54,17 @@ jobs:
 
       - name: Check required project files
         run: |
-          test -f bot.py || { echo 'ERROR: bot.py is missing.'; exit 1; }
-          test -f test_bot.py || { echo 'ERROR: test_bot.py is missing.'; exit 1; }
+          test -f vice_city_monitor_v8_1.py || { echo 'ERROR: vice_city_monitor_v8_1.py is missing.'; exit 1; }
+          test -f test_vice_city_monitor_v8_1.py || { echo 'ERROR: test_vice_city_monitor_v8_1.py is missing.'; exit 1; }
           test -f watchlist.csv || { echo 'ERROR: watchlist.csv is missing.'; exit 1; }
           echo 'All required files are present.'
 
       - name: Compile Python files
-        run: python -m py_compile bot.py test_bot.py
+        run: python -m py_compile vice_city_monitor_v8_1.py test_vice_city_monitor_v8_1.py
 
-      # test_bot.py is in the ROOT folder, not a tests/ folder.
+      # Explicit versioned test module prevents GitHub running the stale 10-test test_bot.py.
       - name: Run automated tests
-        run: python -m unittest -v test_bot
+        run: python -m unittest -v test_vice_city_monitor_v8_1
 
       - name: Run Vice City Merch Monitor
         env:
@@ -94,7 +94,7 @@ jobs:
           FORCE_DISCOVERY: ${{ inputs.force_discovery || 'false' }}
           SEND_DISCORD_TEST: ${{ inputs.send_discord_test || 'false' }}
 
-        run: python bot.py
+        run: python vice_city_monitor_v8_1.py
 
       # Save discovered products and monitoring history.
       - name: Commit monitor state and discovered products
