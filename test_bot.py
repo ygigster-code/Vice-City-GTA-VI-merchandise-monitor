@@ -7,8 +7,13 @@ from datetime import timedelta
 from pathlib import Path
 from unittest.mock import patch
 
-BOT_PATH = Path(__file__).resolve().parents[1] / "bot.py"
+# bot.py is in the same root folder as this test_bot.py file.
+BOT_PATH = Path(__file__).resolve().parent / "bot.py"
+
 spec = importlib.util.spec_from_file_location("vice_city_bot", BOT_PATH)
+if spec is None or spec.loader is None:
+    raise ImportError(f"Could not load bot.py from {BOT_PATH}")
+
 bot = importlib.util.module_from_spec(spec)
 spec.loader.exec_module(bot)
 
@@ -16,9 +21,16 @@ PRODUCT_URL = "https://store.rockstargames.com/merchandise/test-tee"
 
 
 class MonitorTests(unittest.TestCase):
+
     def test_normalise_schema_stock_values(self):
-        self.assertEqual(bot.normalise_availability("https://schema.org/InStock"), "in_stock")
-        self.assertEqual(bot.normalise_availability("https://schema.org/OutOfStock"), "out_of_stock")
+        self.assertEqual(
+            bot.normalise_availability("https://schema.org/InStock"),
+            "in_stock",
+        )
+        self.assertEqual(
+            bot.normalise_availability("https://schema.org/OutOfStock"),
+            "out_of_stock",
+        )
         self.assertEqual(bot.normalise_availability("PreOrder"), "preorder")
         self.assertEqual(bot.normalise_availability("BackOrder"), "backorder")
         self.assertEqual(bot.normalise_availability("OnlineOnly"), "unknown")
@@ -31,13 +43,17 @@ class MonitorTests(unittest.TestCase):
 
     def test_canonical_url_rejects_non_rockstar_host(self):
         with self.assertRaises(ValueError):
-            bot.canonical_product_url("https://example.com/merchandise/test-tee")
+            bot.canonical_product_url(
+                "https://example.com/merchandise/test-tee"
+            )
 
     def test_jsonld_stock_and_price_are_extracted(self):
         html = f'''<html><head><script type="application/ld+json">
         {{"@type":"Product","name":"Test Tee","url":"{PRODUCT_URL}","offers":{{"@type":"Offer","price":"29.99","priceCurrency":"USD","availability":"https://schema.org/InStock"}}}}
         </script></head><body><main><h1>Test Tee</h1></main></body></html>'''
+
         result = bot.extract_product_data(html, PRODUCT_URL)
+
         self.assertEqual(result["availability"], "in_stock")
         self.assertEqual(result["price"], "29.99")
         self.assertEqual(result["currency"], "USD")
@@ -67,28 +83,51 @@ class MonitorTests(unittest.TestCase):
                 },
             },
         ]
-        html = f'<html><head><script type="application/ld+json">{json.dumps(payload)}</script></head><body><main><h1>Target Tee</h1></main></body></html>'
+
+        html = (
+            f'<html><head><script type="application/ld+json">'
+            f'{json.dumps(payload)}'
+            f'</script></head><body><main><h1>Target Tee</h1></main></body></html>'
+        )
+
         result = bot.extract_product_data(html, PRODUCT_URL)
+
         self.assertEqual(result["availability"], "in_stock")
         self.assertEqual(result["price"], "29.99")
 
     def test_unknown_page_does_not_claim_out_of_stock(self):
-        html = "<html><body><main><h1>Test Tee</h1><p>Product details</p></main></body></html>"
+        html = (
+            "<html><body><main><h1>Test Tee</h1>"
+            "<p>Product details</p></main></body></html>"
+        )
+
         result = bot.extract_product_data(html, PRODUCT_URL)
+
         self.assertEqual(result["availability"], "unknown")
 
     def test_variant_availability_uses_any_available_option(self):
-        self.assertEqual(bot._choose_availability(["out_of_stock", "in_stock"]), "in_stock")
-        self.assertEqual(bot._choose_availability(["out_of_stock", "out_of_stock"]), "out_of_stock")
-        self.assertEqual(bot._choose_availability(["unknown", "preorder"]), "preorder")
+        self.assertEqual(
+            bot._choose_availability(["out_of_stock", "in_stock"]),
+            "in_stock",
+        )
+        self.assertEqual(
+            bot._choose_availability(["out_of_stock", "out_of_stock"]),
+            "out_of_stock",
+        )
+        self.assertEqual(
+            bot._choose_availability(["unknown", "preorder"]),
+            "preorder",
+        )
 
     def test_listing_label_removes_badge_and_price(self):
         from bs4 import BeautifulSoup
 
         anchor = BeautifulSoup(
-            '<a href="/merchandise/x">Vice City Manatees Jersey New $69.99</a>',
+            '<a href="/merchandise/x">'
+            'Vice City Manatees Jersey New $69.99</a>',
             "html.parser",
         ).a
+
         self.assertEqual(
             bot.clean_listing_label(anchor, "/merchandise/buy-vice-city-jersey"),
             "Vice City Manatees Jersey",
@@ -99,7 +138,12 @@ class MonitorTests(unittest.TestCase):
         <a href="/merchandise/buy-vice-city-hat">Vice City Hat</a>
         <a href="/merchandise/buy-red-dead-shirt">Red Dead Shirt</a>
         </html>'''
-        result = bot.discover_candidates(html, "https://store.rockstargames.com/new-arrivals")
+
+        result = bot.discover_candidates(
+            html,
+            "https://store.rockstargames.com/new-arrivals",
+        )
+
         self.assertEqual(list(result.values()), ["Vice City Hat"])
 
     def test_discovery_adds_new_product_once_and_respects_interval(self):
@@ -107,7 +151,11 @@ class MonitorTests(unittest.TestCase):
             root = Path(folder)
             watchlist = root / "watchlist.csv"
             state_file = root / "state.json"
-            watchlist.write_text(f"name,url\nTest Tee,{PRODUCT_URL}\n", encoding="utf-8")
+
+            watchlist.write_text(
+                f"name,url\nTest Tee,{PRODUCT_URL}\n",
+                encoding="utf-8",
+            )
 
             old_watchlist = bot.WATCHLIST_FILE
             old_state = bot.STATE_FILE
@@ -119,28 +167,44 @@ class MonitorTests(unittest.TestCase):
                 "https://store.rockstargames.com/grand-theft-auto-vi-collection",
             )
 
-            listing_html = '<a href="/merchandise/new-manatee-hat">New Manatee Hat New $25.00</a>'
+            listing_html = (
+                '<a href="/merchandise/new-manatee-hat">'
+                'New Manatee Hat New $25.00</a>'
+            )
+
             state = bot.default_state()
             now = bot.utc_now()
 
             try:
-                with patch.object(bot, "get_page", return_value=listing_html) as get_page:
-                    added, scan_failures, deferred_scans = bot.add_discovered_products(
-                        state, {}, now
+                with patch.object(
+                    bot,
+                    "get_page",
+                    return_value=listing_html,
+                ) as get_page:
+
+                    added, scan_failures, deferred_scans = (
+                        bot.add_discovered_products(state, {}, now)
                     )
+
                     self.assertEqual(len(added), 1)
                     self.assertEqual(added[0]["name"], "New Manatee Hat")
                     self.assertEqual(scan_failures, 0)
                     self.assertEqual(deferred_scans, 0)
                     self.assertEqual(len(bot.load_watchlist()), 2)
 
-                    added_again, scan_failures, deferred_scans = bot.add_discovered_products(
-                        state, {}, now + timedelta(minutes=1)
+                    added_again, scan_failures, deferred_scans = (
+                        bot.add_discovered_products(
+                            state,
+                            {},
+                            now + timedelta(minutes=1),
+                        )
                     )
+
                     self.assertEqual(added_again, [])
                     self.assertEqual(scan_failures, 0)
                     self.assertEqual(deferred_scans, 0)
                     self.assertEqual(get_page.call_count, 1)
+
             finally:
                 bot.WATCHLIST_FILE = old_watchlist
                 bot.STATE_FILE = old_state
@@ -151,41 +215,55 @@ class MonitorTests(unittest.TestCase):
         <a href="/merchandise/buy-logo-cap">Logo Cap</a>
         <a href="/merchandise/buy-manatee-plush">Manatee Plush</a>
         </html>'''
+
         result = bot.discover_candidates(
             html,
             "https://store.rockstargames.com/grand-theft-auto-vi-collection",
         )
+
         self.assertEqual(len(result), 2)
 
     def test_load_state_migrates_legacy_root_url_map(self):
         with tempfile.TemporaryDirectory() as folder:
             path = Path(folder) / "state.json"
+
             path.write_text(
                 json.dumps({PRODUCT_URL: "legacy-digest"}),
                 encoding="utf-8",
             )
+
             old = bot.STATE_FILE
             bot.STATE_FILE = path
+
             try:
                 state = bot.load_state()
             finally:
                 bot.STATE_FILE = old
 
         self.assertEqual(state["schema_version"], 6)
-        self.assertEqual(state["products"][PRODUCT_URL]["digest"], "legacy-digest")
-        self.assertEqual(state["products"][PRODUCT_URL]["availability"], "unknown")
+        self.assertEqual(
+            state["products"][PRODUCT_URL]["digest"],
+            "legacy-digest",
+        )
+        self.assertEqual(
+            state["products"][PRODUCT_URL]["availability"],
+            "unknown",
+        )
 
     def test_watchlist_deduplicates_urls(self):
         with tempfile.TemporaryDirectory() as folder:
             path = Path(folder) / "watchlist.csv"
+
             path.write_text(
                 "name,url\n"
                 "First,https://store.rockstargames.com/merchandise/test-tee?x=1\n"
                 "Duplicate,https://store.rockstargames.com/merchandise/test-tee\n",
                 encoding="utf-8",
             )
+
             old = bot.WATCHLIST_FILE
             bot.WATCHLIST_FILE = path
+
             try:
                 items = bot.load_watchlist()
             finally:
@@ -197,12 +275,14 @@ class MonitorTests(unittest.TestCase):
 
     def test_unknown_observation_preserves_last_known_status(self):
         state = bot.default_state()
+
         state["products"][PRODUCT_URL] = {
             "availability": "in_stock",
             "price": "29.99",
             "currency": "USD",
             "variants": [],
         }
+
         with patch.object(bot, "save_state", lambda state: None):
             bot.compare_and_alert(
                 state,
@@ -215,17 +295,22 @@ class MonitorTests(unittest.TestCase):
                 },
             )
 
-        self.assertEqual(state["products"][PRODUCT_URL]["availability"], "in_stock")
+        self.assertEqual(
+            state["products"][PRODUCT_URL]["availability"],
+            "in_stock",
+        )
         self.assertEqual(state["outbox"], [])
 
     def test_out_of_stock_to_in_stock_queues_restock_alert(self):
         state = bot.default_state()
+
         state["products"][PRODUCT_URL] = {
             "availability": "out_of_stock",
             "price": "29.99",
             "currency": "USD",
             "variants": [],
         }
+
         with patch.object(bot, "save_state", lambda state: None):
             bot.compare_and_alert(
                 state,
@@ -238,10 +323,13 @@ class MonitorTests(unittest.TestCase):
                 },
             )
 
-        self.assertTrue(any("RESTOCK" in item["content"] for item in state["outbox"]))
+        self.assertTrue(
+            any("RESTOCK" in item["content"] for item in state["outbox"])
+        )
 
     def test_price_drop_includes_percentage_and_history(self):
         state = bot.default_state()
+
         state["products"][PRODUCT_URL] = {
             "availability": "in_stock",
             "price": "40.00",
@@ -255,6 +343,7 @@ class MonitorTests(unittest.TestCase):
                 }
             ],
         }
+
         with patch.object(bot, "save_state", lambda state: None):
             bot.compare_and_alert(
                 state,
@@ -268,14 +357,23 @@ class MonitorTests(unittest.TestCase):
             )
 
         message = state["outbox"][0]["content"]
+
         self.assertIn("PRICE DROP", message)
         self.assertIn("25.0% lower", message)
-        self.assertEqual(len(state["products"][PRODUCT_URL]["price_history"]), 2)
+        self.assertEqual(
+            len(state["products"][PRODUCT_URL]["price_history"]),
+            2,
+        )
 
     def test_outbox_keeps_messages_when_discord_fails(self):
         state = bot.default_state()
         state["outbox"] = [{"content": "hello", "attempts": 0}]
-        with patch.object(bot, "send_discord", side_effect=RuntimeError("offline")):
+
+        with patch.object(
+            bot,
+            "send_discord",
+            side_effect=RuntimeError("offline"),
+        ):
             sent = bot.deliver_outbox(state, limit=1)
 
         self.assertEqual(sent, 0)
@@ -291,48 +389,108 @@ class MonitorTests(unittest.TestCase):
             root = Path(folder)
             watchlist = root / "watchlist.csv"
             state_file = root / "state.json"
-            watchlist.write_text(f"name,url\nTest Tee,{PRODUCT_URL}\n", encoding="utf-8")
+
+            watchlist.write_text(
+                f"name,url\nTest Tee,{PRODUCT_URL}\n",
+                encoding="utf-8",
+            )
 
             patches = [
                 patch.object(bot, "WATCHLIST_FILE", watchlist),
                 patch.object(bot, "STATE_FILE", state_file),
-                patch.object(bot, "WEBHOOK_URL", "https://discord.com/api/webhooks/example/token"),
-                patch.object(bot, "WEBHOOK_PRIORITY_URL", "https://discord.com/api/webhooks/example/priority"),
-                patch.object(bot, "WEBHOOK_IN_STOCK_URL", "https://discord.com/api/webhooks/example/instock"),
-                patch.object(bot, "WEBHOOK_OUT_OF_STOCK_URL", "https://discord.com/api/webhooks/example/outofstock"),
-                patch.object(bot, "WEBHOOK_STATUS_URL", "https://discord.com/api/webhooks/example/status"),
+                patch.object(
+                    bot,
+                    "WEBHOOK_URL",
+                    "https://discord.com/api/webhooks/example/token",
+                ),
+                patch.object(
+                    bot,
+                    "WEBHOOK_PRIORITY_URL",
+                    "https://discord.com/api/webhooks/example/priority",
+                ),
+                patch.object(
+                    bot,
+                    "WEBHOOK_IN_STOCK_URL",
+                    "https://discord.com/api/webhooks/example/instock",
+                ),
+                patch.object(
+                    bot,
+                    "WEBHOOK_OUT_OF_STOCK_URL",
+                    "https://discord.com/api/webhooks/example/outofstock",
+                ),
+                patch.object(
+                    bot,
+                    "WEBHOOK_STATUS_URL",
+                    "https://discord.com/api/webhooks/example/status",
+                ),
                 patch.object(bot, "get_page", return_value=html),
-                patch.object(bot, "add_discovered_products", return_value=([], 0, 0)),
+                patch.object(
+                    bot,
+                    "add_discovered_products",
+                    return_value=([], 0, 0),
+                ),
                 patch.object(bot, "send_discord"),
             ]
 
+            active = []
+
             try:
                 for item in patches:
-                    item.start()
+                    active.append(item.start())
+
                 result = bot.main()
+
             finally:
                 for item in reversed(patches):
                     item.stop()
 
             self.assertEqual(result, 0)
-            saved = json.loads(state_file.read_text(encoding="utf-8"))
-            self.assertEqual(saved["products"][PRODUCT_URL]["availability"], "in_stock")
-            self.assertEqual(saved["products"][PRODUCT_URL]["price"], "29.99")
+
+            saved = json.loads(
+                state_file.read_text(encoding="utf-8")
+            )
+
+            self.assertEqual(
+                saved["products"][PRODUCT_URL]["availability"],
+                "in_stock",
+            )
+            self.assertEqual(
+                saved["products"][PRODUCT_URL]["price"],
+                "29.99",
+            )
             self.assertEqual(saved["outbox"], [])
 
     def test_disabled_add_to_cart_button_does_not_claim_in_stock(self):
-        html = "<html><body><main><h1>Test Tee</h1><button disabled>Add to cart</button></main></body></html>"
+        html = (
+            "<html><body><main><h1>Test Tee</h1>"
+            "<button disabled>Add to cart</button>"
+            "</main></body></html>"
+        )
+
         result = bot.extract_product_data(html, PRODUCT_URL)
+
         self.assertEqual(result["availability"], "unknown")
 
     def test_enabled_add_to_cart_button_can_confirm_in_stock(self):
-        html = "<html><body><main><h1>Test Tee</h1><button>Add to cart</button></main></body></html>"
+        html = (
+            "<html><body><main><h1>Test Tee</h1>"
+            "<button>Add to cart</button>"
+            "</main></body></html>"
+        )
+
         result = bot.extract_product_data(html, PRODUCT_URL)
+
         self.assertEqual(result["availability"], "in_stock")
 
     def test_generic_unavailable_text_does_not_claim_product_sold_out(self):
-        html = "<html><body><main><h1>Test Tee</h1><p>Some sizes may be unavailable.</p></main></body></html>"
+        html = (
+            "<html><body><main><h1>Test Tee</h1>"
+            "<p>Some sizes may be unavailable.</p>"
+            "</main></body></html>"
+        )
+
         result = bot.extract_product_data(html, PRODUCT_URL)
+
         self.assertEqual(result["availability"], "unknown")
 
     def test_transient_failure_uses_exponential_retry_cooldown(self):
@@ -344,6 +502,7 @@ class MonitorTests(unittest.TestCase):
 
         with patch.object(bot, "save_state", lambda state: None):
             bot.record_failure(state, PRODUCT_URL, "Test Tee", error, now)
+
             self.assertTrue(
                 bot.failure_is_in_cooldown(
                     state,
@@ -351,6 +510,7 @@ class MonitorTests(unittest.TestCase):
                     now + timedelta(minutes=4),
                 )
             )
+
             bot.record_failure(
                 state,
                 PRODUCT_URL,
@@ -360,7 +520,10 @@ class MonitorTests(unittest.TestCase):
             )
 
         self.assertEqual(state["errors"][PRODUCT_URL]["count"], 2)
-        self.assertEqual(state["errors"][PRODUCT_URL]["backoff_minutes"], 10)
+        self.assertEqual(
+            state["errors"][PRODUCT_URL]["backoff_minutes"],
+            10,
+        )
 
     def test_access_denial_uses_longer_cooldown(self):
         from datetime import datetime, timezone
@@ -377,7 +540,11 @@ class MonitorTests(unittest.TestCase):
                 now,
             )
 
-        self.assertEqual(state["errors"][PRODUCT_URL]["backoff_minutes"], 60)
+        self.assertEqual(
+            state["errors"][PRODUCT_URL]["backoff_minutes"],
+            60,
+        )
+
         self.assertTrue(
             bot.failure_is_in_cooldown(
                 state,
@@ -388,6 +555,7 @@ class MonitorTests(unittest.TestCase):
 
     def test_full_notification_outbox_does_not_discard_old_messages(self):
         state = bot.default_state()
+
         state["outbox"] = [
             {"content": f"message-{i}"}
             for i in range(bot.MAX_OUTBOX_MESSAGES)
@@ -397,14 +565,27 @@ class MonitorTests(unittest.TestCase):
             with self.assertRaises(RuntimeError):
                 bot.queue_discord(state, "important restock alert")
 
-        self.assertEqual(len(state["outbox"]), bot.MAX_OUTBOX_MESSAGES)
-        self.assertEqual(state["outbox"][0]["content"], "message-0")
+        self.assertEqual(
+            len(state["outbox"]),
+            bot.MAX_OUTBOX_MESSAGES,
+        )
+        self.assertEqual(
+            state["outbox"][0]["content"],
+            "message-0",
+        )
 
     def test_failed_outbox_message_waits_before_retrying_again(self):
         state = bot.default_state()
-        state["outbox"] = [{"content": "important alert", "attempts": 0}]
+        state["outbox"] = [
+            {"content": "important alert", "attempts": 0}
+        ]
 
-        with patch.object(bot, "send_discord", side_effect=RuntimeError("offline")) as sender:
+        with patch.object(
+            bot,
+            "send_discord",
+            side_effect=RuntimeError("offline"),
+        ) as sender:
+
             first = bot.deliver_outbox(state, limit=1)
             second = bot.deliver_outbox(state, limit=1)
 
@@ -412,16 +593,24 @@ class MonitorTests(unittest.TestCase):
         self.assertEqual(second, 0)
         self.assertEqual(sender.call_count, 1)
         self.assertEqual(state["outbox"][0]["attempts"], 1)
-        self.assertIn("next_attempt_at", state["outbox"][0])
+        self.assertIn(
+            "next_attempt_at",
+            state["outbox"][0],
+        )
 
     def test_failed_catalogue_scan_enters_retry_cooldown(self):
         with tempfile.TemporaryDirectory() as folder:
             root = Path(folder)
             watchlist = root / "watchlist.csv"
-            watchlist.write_text(f"name,url\nTest Tee,{PRODUCT_URL}\n", encoding="utf-8")
+
+            watchlist.write_text(
+                f"name,url\nTest Tee,{PRODUCT_URL}\n",
+                encoding="utf-8",
+            )
 
             old_watchlist = bot.WATCHLIST_FILE
             old_pages = bot.DISCOVERY_PAGES
+
             bot.WATCHLIST_FILE = watchlist
             bot.DISCOVERY_PAGES = (
                 "https://store.rockstargames.com/grand-theft-auto-vi-collection",
@@ -435,7 +624,12 @@ class MonitorTests(unittest.TestCase):
                     bot,
                     "get_page",
                     side_effect=bot.requests.ConnectionError("offline"),
-                ) as getter, patch.object(bot, "save_state", lambda state: None):
+                ) as getter, patch.object(
+                    bot,
+                    "save_state",
+                    lambda state: None,
+                ):
+
                     first = bot.add_discovered_products(state, {}, now)
                     second = bot.add_discovered_products(
                         state,
@@ -446,12 +640,14 @@ class MonitorTests(unittest.TestCase):
                 self.assertEqual(first, ([], 1, 0))
                 self.assertEqual(second, ([], 0, 1))
                 self.assertEqual(getter.call_count, 1)
+
             finally:
                 bot.WATCHLIST_FILE = old_watchlist
                 bot.DISCOVERY_PAGES = old_pages
 
     def test_price_change_without_matching_currency_does_not_claim_percentage(self):
         state = bot.default_state()
+
         state["products"][PRODUCT_URL] = {
             "availability": "in_stock",
             "price": "40.00",
@@ -479,11 +675,13 @@ class MonitorTests(unittest.TestCase):
             )
 
         message = state["outbox"][0]["content"]
+
         self.assertIn("currency not confirmed/comparable", message)
         self.assertNotIn("% lower", message)
 
     def test_malformed_legacy_price_does_not_crash_comparison(self):
         state = bot.default_state()
+
         state["products"][PRODUCT_URL] = {
             "availability": "in_stock",
             "price": "not-a-price",
@@ -509,13 +707,17 @@ class MonitorTests(unittest.TestCase):
     def test_load_state_discards_only_malformed_outbox_entries(self):
         with tempfile.TemporaryDirectory() as folder:
             path = Path(folder) / "state.json"
+
             path.write_text(
                 json.dumps({
                     "schema_version": 4,
                     "products": {},
                     "outbox": [
                         "bad-entry",
-                        {"content": "keep this notification", "attempts": 1},
+                        {
+                            "content": "keep this notification",
+                            "attempts": 1,
+                        },
                     ],
                 }),
                 encoding="utf-8",
@@ -523,6 +725,7 @@ class MonitorTests(unittest.TestCase):
 
             old = bot.STATE_FILE
             bot.STATE_FILE = path
+
             try:
                 state = bot.load_state()
             finally:
@@ -530,11 +733,15 @@ class MonitorTests(unittest.TestCase):
 
         self.assertEqual(state["schema_version"], 6)
         self.assertEqual(len(state["outbox"]), 1)
-        self.assertEqual(state["outbox"][0]["content"], "keep this notification")
+        self.assertEqual(
+            state["outbox"][0]["content"],
+            "keep this notification",
+        )
 
     def test_priority_watchlist_urls_are_marked_priority_without_changing_csv(self):
         with tempfile.TemporaryDirectory() as folder:
             path = Path(folder) / "watchlist.csv"
+
             path.write_text(
                 "name,url\n"
                 + "Priority Tee,"
@@ -545,6 +752,7 @@ class MonitorTests(unittest.TestCase):
 
             old = bot.WATCHLIST_FILE
             bot.WATCHLIST_FILE = path
+
             try:
                 items = bot.load_watchlist()
             finally:
@@ -555,13 +763,19 @@ class MonitorTests(unittest.TestCase):
     def test_priority_product_routes_every_change_to_priority_channel(self):
         priority_url = next(iter(sorted(bot.DEFAULT_PRIORITY_URLS)))
         state = bot.default_state()
+
         state["products"][priority_url] = {
             "availability": "out_of_stock",
             "price": "39.99",
             "currency": "GBP",
             "variants": [],
         }
-        item = {"name": "Priority Item", "url": priority_url, "priority": True}
+
+        item = {
+            "name": "Priority Item",
+            "url": priority_url,
+            "priority": True,
+        }
 
         with patch.object(bot, "save_state", lambda state: None):
             bot.compare_and_alert(
@@ -576,6 +790,7 @@ class MonitorTests(unittest.TestCase):
             )
 
         queued = state["outbox"][-1]
+
         self.assertEqual(queued["route"], "priority")
         self.assertEqual(
             queued["payload"]["embeds"][0]["color"],
@@ -584,6 +799,7 @@ class MonitorTests(unittest.TestCase):
 
     def test_catalogue_restock_routes_to_in_stock_channel(self):
         state = bot.default_state()
+
         state["products"][PRODUCT_URL] = {
             "availability": "out_of_stock",
             "price": "29.99",
@@ -594,7 +810,11 @@ class MonitorTests(unittest.TestCase):
         with patch.object(bot, "save_state", lambda state: None):
             bot.compare_and_alert(
                 state,
-                {"name": "Catalogue Tee", "url": PRODUCT_URL, "priority": False},
+                {
+                    "name": "Catalogue Tee",
+                    "url": PRODUCT_URL,
+                    "priority": False,
+                },
                 {
                     "availability": "in_stock",
                     "price": "29.99",
@@ -611,6 +831,7 @@ class MonitorTests(unittest.TestCase):
 
     def test_catalogue_sold_out_transition_routes_to_out_of_stock(self):
         state = bot.default_state()
+
         state["products"][PRODUCT_URL] = {
             "availability": "in_stock",
             "price": "29.99",
@@ -621,7 +842,11 @@ class MonitorTests(unittest.TestCase):
         with patch.object(bot, "save_state", lambda state: None):
             bot.compare_and_alert(
                 state,
-                {"name": "Catalogue Tee", "url": PRODUCT_URL, "priority": False},
+                {
+                    "name": "Catalogue Tee",
+                    "url": PRODUCT_URL,
+                    "priority": False,
+                },
                 {
                     "availability": "out_of_stock",
                     "price": "29.99",
@@ -630,7 +855,10 @@ class MonitorTests(unittest.TestCase):
                 },
             )
 
-        self.assertEqual(state["outbox"][-1]["route"], "out_of_stock")
+        self.assertEqual(
+            state["outbox"][-1]["route"],
+            "out_of_stock",
+        )
         self.assertEqual(
             state["outbox"][-1]["payload"]["embeds"][0]["color"],
             bot.EVENT_COLORS["out_of_stock"],
@@ -638,16 +866,23 @@ class MonitorTests(unittest.TestCase):
 
     def test_new_listing_baseline_does_not_route_as_sold_out(self):
         route, title, color = bot.choose_notification_route(
-            {"name": "New Tee", "url": PRODUCT_URL, "priority": False},
+            {
+                "name": "New Tee",
+                "url": PRODUCT_URL,
+                "priority": False,
+            },
             "out_of_stock",
             "unknown",
             [],
         )
+
         self.assertEqual(route, "status")
 
     def test_legacy_outbox_entry_defaults_to_status_route(self):
         state = bot.default_state()
-        state["outbox"] = [{"content": "legacy notification", "attempts": 0}]
+        state["outbox"] = [
+            {"content": "legacy notification", "attempts": 0}
+        ]
 
         with patch.object(bot, "send_discord") as sender:
             sent = bot.deliver_outbox(state, limit=1)
@@ -660,11 +895,16 @@ class MonitorTests(unittest.TestCase):
         with patch.object(bot, "WEBHOOK_PRIORITY_URL", ""), \
              patch.object(bot, "WEBHOOK_IN_STOCK_URL", ""), \
              patch.object(bot, "WEBHOOK_STATUS_URL", ""):
-            with self.assertRaisesRegex(RuntimeError, "DISCORD_WEBHOOK_PRIORITY"):
+
+            with self.assertRaisesRegex(
+                RuntimeError,
+                "DISCORD_WEBHOOK_PRIORITY",
+            ):
                 bot.validate_webhook()
 
     def test_unknown_to_out_of_stock_routes_to_status_not_out_of_stock(self):
         state = bot.default_state()
+
         state["products"][PRODUCT_URL] = {
             "availability": "unknown",
             "price": "29.99",
@@ -675,7 +915,11 @@ class MonitorTests(unittest.TestCase):
         with patch.object(bot, "save_state", lambda state: None):
             bot.compare_and_alert(
                 state,
-                {"name": "Catalogue Tee", "url": PRODUCT_URL, "priority": False},
+                {
+                    "name": "Catalogue Tee",
+                    "url": PRODUCT_URL,
+                    "priority": False,
+                },
                 {
                     "availability": "out_of_stock",
                     "price": "29.99",
@@ -684,24 +928,37 @@ class MonitorTests(unittest.TestCase):
                 },
             )
 
-        self.assertEqual(state["outbox"][-1]["route"], "status")
+        self.assertEqual(
+            state["outbox"][-1]["route"],
+            "status",
+        )
 
     def test_non_priority_variant_loss_does_not_claim_whole_product_sold_out(self):
         route, _, _ = bot.choose_notification_route(
-            {"name": "Catalogue Tee", "url": PRODUCT_URL, "priority": False},
+            {
+                "name": "Catalogue Tee",
+                "url": PRODUCT_URL,
+                "priority": False,
+            },
             "in_stock",
             "in_stock",
             ["OPTIONS NOW UNAVAILABLE: Large"],
         )
+
         self.assertEqual(route, "status")
 
     def test_preorder_does_not_go_to_in_stock_channel(self):
         route, _, _ = bot.choose_notification_route(
-            {"name": "Catalogue Tee", "url": PRODUCT_URL, "priority": False},
+            {
+                "name": "Catalogue Tee",
+                "url": PRODUCT_URL,
+                "priority": False,
+            },
             "preorder",
             "out_of_stock",
             ["PRE-ORDER AVAILABLE"],
         )
+
         self.assertEqual(route, "status")
 
     def test_outbox_payload_keeps_route_and_colour_on_retry(self):
@@ -718,21 +975,29 @@ class MonitorTests(unittest.TestCase):
             )
 
         queued = state["outbox"][0]
+
         self.assertEqual(queued["route"], "in_stock")
         self.assertEqual(
             queued["payload"]["embeds"][0]["color"],
             bot.EVENT_COLORS["in_stock"],
         )
-        self.assertEqual(queued["payload"]["embeds"][0]["url"], PRODUCT_URL)
+        self.assertEqual(
+            queued["payload"]["embeds"][0]["url"],
+            PRODUCT_URL,
+        )
 
     def test_recovery_message_routes_to_status_with_green_embed(self):
         state = bot.default_state()
-        state["errors"][PRODUCT_URL] = {"fingerprint": "old", "count": 1}
+        state["errors"][PRODUCT_URL] = {
+            "fingerprint": "old",
+            "count": 1,
+        }
 
         with patch.object(bot, "save_state", lambda state: None):
             bot.clear_failure(state, PRODUCT_URL, "Test Tee")
 
         queued = state["outbox"][-1]
+
         self.assertEqual(queued["route"], "status")
         self.assertEqual(
             queued["payload"]["embeds"][0]["color"],
@@ -756,7 +1021,12 @@ class MonitorTests(unittest.TestCase):
             bot,
             "WEBHOOK_IN_STOCK_URL",
             "https://discord.com/api/webhooks/example/in-stock",
-        ), patch.object(bot.session, "post", return_value=FakeResponse()) as post:
+        ), patch.object(
+            bot.session,
+            "post",
+            return_value=FakeResponse(),
+        ) as post:
+
             bot.send_discord("in_stock", payload)
 
         self.assertEqual(
