@@ -15,7 +15,7 @@
       "availability": "out_of_stock",
       "price": "69.99",
       "variants": [],
-      "checked_at": "2026-12-11T00:09:19+00:00"
+      "checked_at": "2026-12-11T00:14:17+00:00"
     },
     "https://store.rockstargames.com/merchandise/buy-vice-city-manatees-snapback-hat": {
       "title": "Vice City™ Manatees Snapback Hat | Rockstar Store",
@@ -23,7 +23,7 @@
       "availability": "out_of_stock",
       "price": "29.99",
       "variants": [],
-      "checked_at": "2026-12-11T00:09:19+00:00"
+      "checked_at": "2026-12-11T00:14:17+00:00"
     },
     "https://store.rockstargames.com/merchandise/buy-white-grand-theft-auto-vi-macca-the-gator-tee": {
       "title": "White Grand Theft Auto VI Macca the Gator Tee | Rockstar Store",
@@ -31,7 +31,7 @@
       "availability": "out_of_stock",
       "price": "29.99",
       "variants": [],
-      "checked_at": "2026-12-11T00:09:19+00:00"
+      "checked_at": "2026-12-11T00:14:17+00:00"
     }
   },
   "errors": {},
@@ -362,8 +362,8 @@
       "baseline": true
     }
   },
-  "run_count": 17,
-  "last_run_at": "2026-12-11T00:09:19+00:00",
+  "run_count": 18,
+  "last_run_at": "2026-12-11T00:14:18+00:00",
   "last_run_successes": 3,
   "last_run_failures": 0
 }
