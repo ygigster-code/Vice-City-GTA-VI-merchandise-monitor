@@ -1,8 +1,44 @@
+# --------------------------------------------------
+# Vice City Intelligence - Local files and secrets
+# --------------------------------------------------
+
+# Environment variables and private credentials
 .env
+.env.*
+!.env.example
+
+# Python virtual environments
 .venv/
 venv/
+env/
+ENV/
+
+# Python cache files
 __pycache__/
 *.py[cod]
+*$py.class
+
+# Test and development caches
 .pytest_cache/
+.mypy_cache/
+.ruff_cache/
+.coverage
+.coverage.*
+htmlcov/
+
+# Temporary files and logs
 *.tmp
+*.log
+
+# Build and package output
+build/
+dist/
+*.egg-info/
+
+# Preserve backups of damaged monitoring state
 state.json.corrupt-*
+
+# IMPORTANT:
+# Do not ignore state.json or watchlist.csv.
+# GitHub Actions needs to commit both files
+# to preserve product history and discoveries.
