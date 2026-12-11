@@ -59,12 +59,55 @@ def env_float(name: str, default: float, minimum: float, maximum: float) -> floa
     return value
 
 
+# One webhook per Discord channel. The existing DISCORD_WEBHOOK_URL remains
+# the fallback for #out-of-stock so the user's current webhook keeps working.
 WEBHOOK_URL = os.getenv("DISCORD_WEBHOOK_URL", "").strip()
+WEBHOOK_PRIORITY_URL = os.getenv("DISCORD_WEBHOOK_PRIORITY", "").strip()
+WEBHOOK_IN_STOCK_URL = os.getenv("DISCORD_WEBHOOK_IN_STOCK", "").strip()
+WEBHOOK_OUT_OF_STOCK_URL = os.getenv("DISCORD_WEBHOOK_OUT_OF_STOCK", "").strip() or WEBHOOK_URL
+WEBHOOK_STATUS_URL = os.getenv("DISCORD_WEBHOOK_STATUS", "").strip()
+WEBHOOKS = {
+    "priority": WEBHOOK_PRIORITY_URL,
+    "in_stock": WEBHOOK_IN_STOCK_URL,
+    "out_of_stock": WEBHOOK_OUT_OF_STOCK_URL,
+    "status": WEBHOOK_STATUS_URL,
+}
+
+ROUTE_DEFAULT_COLORS = {
+    "priority": 0x9B59B6,      # purple identity for the personal watchlist
+    "in_stock": 0x2ECC71,     # green
+    "out_of_stock": 0xE74C3C, # red
+    "status": 0x3498DB,       # blue
+}
+EVENT_COLORS = {
+    "restock": 0x2ECC71,
+    "in_stock": 0x2ECC71,
+    "out_of_stock": 0xE74C3C,
+    "price_drop": 0xF1C40F,
+    "price_increase": 0xE67E22,
+    "discovery": 0x3498DB,
+    "error": 0xE67E22,
+    "recovery": 0x2ECC71,
+    "health": 0x95A5A6,
+    "unknown": 0x9B59B6,
+    "preorder": 0xF1C40F,
+    "backorder": 0xE67E22,
+}
+
+DEFAULT_PRIORITY_URLS = {
+    "https://store.rockstargames.com/merchandise/buy-vice-city-manatees-football-jersey",
+    "https://store.rockstargames.com/merchandise/buy-vice-city-manatees-snapback-hat",
+    "https://store.rockstargames.com/merchandise/buy-white-grand-theft-auto-vi-macca-the-gator-tee",
+}
+PRIORITY_PRODUCT_URLS = {
+    url.strip() for url in os.getenv("PRIORITY_PRODUCT_URLS", "").split(";") if url.strip()
+} or DEFAULT_PRIORITY_URLS
+
 WATCHLIST_FILE = Path(os.getenv("WATCHLIST_FILE", "watchlist.csv"))
 STATE_FILE = Path(os.getenv("STATE_FILE", "state.json"))
 USER_AGENT = os.getenv(
     "MONITOR_USER_AGENT",
-    "ViceCityMerchMonitor/5.0 (personal public-page monitor; respects robots.txt)",
+    "ViceCityMerchMonitor/6.0 (personal public-page monitor; respects robots.txt)",
 ).strip()
 REQUEST_TIMEOUT = env_int("REQUEST_TIMEOUT", 20, 5, 60)
 MAX_ATTEMPTS = env_int("MAX_ATTEMPTS", 3, 1, 5)
@@ -152,7 +195,7 @@ def canonical_product_url(url: str) -> str:
 
 def default_state() -> dict[str, Any]:
     return {
-        "schema_version": 5,
+        "schema_version": 6,
         "products": {},
         "errors": {},
         "discovered": {},
@@ -198,7 +241,7 @@ def load_state() -> dict[str, Any]:
 
     state = default_state()
     state.update(raw)
-    state["schema_version"] = 5
+    state["schema_version"] = 6
     for key in ("products", "errors", "discovered", "discovery_pages"):
         if not isinstance(state.get(key), dict):
             state[key] = {}
@@ -273,9 +316,16 @@ def load_watchlist() -> list[dict[str, str]]:
                 log.warning("Skipping duplicate watchlist URL on row %s: %s", row_number, url)
                 continue
             seen.add(url)
+            priority_field = field_map.get("priority")
+            raw_priority = (row.get(priority_field) or "").strip().lower() if priority_field else ""
+            if raw_priority:
+                priority = raw_priority in {"1", "true", "yes", "y", "priority", "high"}
+            else:
+                priority = url in PRIORITY_PRODUCT_URLS
             items.append({
                 "name": name or url.rsplit("/", 1)[-1].replace("-", " ").title(),
                 "url": url,
+                "priority": priority,
             })
     if not items:
         raise ValueError("No valid Rockstar merchandise product URLs found in watchlist.csv.")
@@ -284,9 +334,13 @@ def load_watchlist() -> list[dict[str, str]]:
 
 def write_watchlist(items: list[dict[str, str]]) -> None:
     buffer = StringIO()
-    writer = csv.DictWriter(buffer, fieldnames=["name", "url"], lineterminator="\n")
+    writer = csv.DictWriter(buffer, fieldnames=["name", "url", "priority"], lineterminator="\n")
     writer.writeheader()
-    writer.writerows({"name": item["name"], "url": item["url"]} for item in items)
+    writer.writerows({
+        "name": item["name"],
+        "url": item["url"],
+        "priority": "true" if item.get("priority") else "false",
+    } for item in items)
     atomic_write_text(WATCHLIST_FILE, buffer.getvalue())
 
 
@@ -739,32 +793,96 @@ def discover_candidates(html: str, listing_url: str) -> dict[str, str]:
     return candidates
 
 
-def queue_discord(state: dict[str, Any], message: str) -> None:
-    """Persist the message before attempting delivery (at-least-once semantics)."""
-    content = message.strip()[:1900]
+def _discord_payload(
+    message: str,
+    route: str,
+    title: str | None = None,
+    color: int | None = None,
+    url: str | None = None,
+) -> dict[str, Any]:
+    """Build a compact Discord embed with a consistent status colour."""
+    route = route if route in WEBHOOKS else "status"
+    embed: dict[str, Any] = {
+        "title": (title or "VICE CITY INTELLIGENCE")[:256],
+        "description": message.strip()[:3900],
+        "color": int(color if color is not None else ROUTE_DEFAULT_COLORS[route]),
+        "timestamp": utc_iso(),
+        "footer": {"text": "VICE CITY INTELLIGENCE • Automated page monitoring"},
+    }
+    if url and url.startswith("https://store.rockstargames.com/"):
+        embed["url"] = url
+    return {
+        # The existing channel webhooks keep their URLs and destinations; this
+        # sets one consistent display name for every routed notification.
+        "username": "VICE CITY INTELLIGENCE",
+        "embeds": [embed],
+        "allowed_mentions": {"parse": []},
+    }
+
+
+def queue_discord(
+    state: dict[str, Any],
+    message: str,
+    route: str = "status",
+    title: str | None = None,
+    color: int | None = None,
+    url: str | None = None,
+) -> None:
+    """Persist channel routing and the rendered embed before attempting delivery."""
+    content = message.strip()
     if not content:
         return
+    if route not in WEBHOOKS:
+        raise ValueError(f"Unknown Discord notification route: {route}")
     outbox = state.setdefault("outbox", [])
     if len(outbox) >= MAX_OUTBOX_MESSAGES:
         raise RuntimeError(
             "Discord notification outbox is full. No queued notification was deleted; "
-            "restore Discord delivery or increase MAX_OUTBOX_MESSAGES before continuing."
+            "restore Discord delivery before continuing."
         )
-    outbox.append({"content": content, "created_at": utc_iso(), "attempts": 0})
+    outbox.append({
+        "content": content[:3900],
+        "route": route,
+        "payload": _discord_payload(content, route, title=title, color=color, url=url),
+        "created_at": utc_iso(),
+        "attempts": 0,
+    })
     save_state(state)
 
 
-def send_discord(message: str) -> None:
-    if not WEBHOOK_URL.startswith((
+def configured_webhooks() -> dict[str, str]:
+    """Read current module settings so tests and runtime overrides stay consistent."""
+    return {
+        "priority": WEBHOOK_PRIORITY_URL,
+        "in_stock": WEBHOOK_IN_STOCK_URL,
+        "out_of_stock": WEBHOOK_OUT_OF_STOCK_URL or WEBHOOK_URL,
+        "status": WEBHOOK_STATUS_URL,
+    }
+
+
+def webhook_for_route(route: str) -> str:
+    """Return the configured webhook for a channel, including legacy OOS fallback."""
+    urls = configured_webhooks()
+    if route not in urls:
+        raise ValueError(f"Unknown Discord notification route: {route}")
+    return urls[route]
+
+
+def send_discord(route: str, payload: dict[str, Any]) -> None:
+    webhook_url = webhook_for_route(route)
+    if not webhook_url.startswith((
         "https://discord.com/api/webhooks/",
         "https://discordapp.com/api/webhooks/",
     )):
-        raise RuntimeError("DISCORD_WEBHOOK_URL is missing or is not a valid Discord webhook URL.")
+        raise RuntimeError(
+            f"Discord webhook for route '{route}' is missing or invalid. "
+            "Check the matching GitHub Actions repository secret."
+        )
     for attempt in range(1, MAX_ATTEMPTS + 1):
         try:
             response = session.post(
-                WEBHOOK_URL,
-                json={"content": message[:1900], "allowed_mentions": {"parse": []}},
+                webhook_url,
+                json=payload,
                 timeout=REQUEST_TIMEOUT,
             )
             if response.status_code == 429:
@@ -772,9 +890,6 @@ def send_discord(message: str) -> None:
                     delay = float(response.json().get("retry_after", 1.0))
                 except (ValueError, TypeError, AttributeError):
                     delay = 1.0
-                # Do not retry before Discord's requested delay. If it is longer
-                # than this short synchronous window, retain the message in the
-                # durable outbox and retry on a later scheduled run.
                 if attempt < MAX_ATTEMPTS and delay <= 10.0:
                     time.sleep(max(delay, 0.5))
                     continue
@@ -792,7 +907,7 @@ def send_discord(message: str) -> None:
 
 
 def deliver_outbox(state: dict[str, Any], limit: int = MAX_NOTIFICATIONS_PER_RUN) -> int:
-    """Deliver queued messages in order, preserving and backing off failed sends."""
+    """Deliver queued messages in order, preserving their original channel route."""
     sent = 0
     outbox = state.setdefault("outbox", [])
     now = utc_now()
@@ -800,9 +915,13 @@ def deliver_outbox(state: dict[str, Any], limit: int = MAX_NOTIFICATIONS_PER_RUN
         entry = outbox[0]
         retry_at = parse_utc(entry.get("next_attempt_at")) if isinstance(entry, dict) else None
         if retry_at is not None and now < retry_at:
-            break  # Preserve ordering; do not send later messages ahead of this one.
+            break
         try:
-            send_discord(str(entry.get("content", "")))
+            route = entry.get("route", "status")  # Legacy queued messages go to status.
+            payload = entry.get("payload")
+            if not isinstance(payload, dict):
+                payload = _discord_payload(str(entry.get("content", "")), route)
+            send_discord(route, payload)
         except Exception as exc:
             try:
                 attempts = int(entry.get("attempts", 0)) + 1
@@ -822,14 +941,13 @@ def deliver_outbox(state: dict[str, Any], limit: int = MAX_NOTIFICATIONS_PER_RUN
             entry["last_error"] = f"{type(exc).__name__}: {str(exc)[:180]}"
             entry["next_attempt_at"] = utc_iso(now + timedelta(minutes=delay_minutes))
             log.error(
-                "Discord delivery failed; notification retained for retry in %s minute(s): %s",
-                delay_minutes, entry["last_error"],
+                "Discord delivery failed for route %s; notification retained for retry in %s minute(s): %s",
+                entry.get("route", "status"), delay_minutes, entry["last_error"],
             )
             break
         outbox.pop(0)
         sent += 1
     return sent
-
 
 def failure_is_in_cooldown(state: dict[str, Any], key: str, now: datetime) -> bool:
     """Return True while a previous failure is waiting for its scheduled retry."""
@@ -883,6 +1001,7 @@ def record_failure(
             f"**Page/item:** {name}\n**Problem:** {message}\n"
             f"The check is paused for approximately {delay_minutes} minute(s) before retrying. "
             "This is a monitoring error, not a stock status.",
+            route="status", title="⚠️ MONITORING CHECK FAILED", color=EVENT_COLORS["error"],
         )
     else:
         log.warning("Repeated failure for %s; next retry scheduled in %s minute(s).", name, delay_minutes)
@@ -895,6 +1014,7 @@ def clear_failure(state: dict[str, Any], key: str, name: str) -> None:
             state,
             f"✅ **MONITORING RECOVERED**\n**Page/item:** {name}\n"
             "The page can be checked successfully again.",
+            route="status", title="✅ MONITORING RECOVERED", color=EVENT_COLORS["recovery"],
         )
 
 
@@ -969,6 +1089,7 @@ def add_discovered_products(
                 + "\n".join(lines)
                 + "\nThe listing has been added to the watchlist and will be checked in this run."
                 " Detection does not mean the item is in stock.",
+                route="status", title="🆕 NEW GTA VI MERCHANDISE DETECTED", color=EVENT_COLORS["discovery"],
             )
         log.info("Automatically added %s newly discovered product(s).", len(new_items))
 
@@ -994,6 +1115,59 @@ def format_price(price: str | None, currency: str | None) -> str:
     curr = (currency or "").upper()
     prefix = symbols.get(curr, f"{curr} " if curr else "")
     return f"{prefix}{price}"
+
+
+def choose_notification_route(
+    item: dict[str, Any],
+    observed_status: str,
+    old_status: str,
+    alerts: list[str],
+) -> tuple[str, str, int]:
+    """Route priority products first; otherwise route confirmed stock events."""
+    is_priority = bool(item.get("priority")) or item.get("url") in PRIORITY_PRODUCT_URLS
+    if not alerts:
+        return "status", "📋 INITIAL STATUS BASELINE", ROUTE_DEFAULT_COLORS["status"]
+    if is_priority:
+        if observed_status == "out_of_stock" and old_status != "out_of_stock":
+            return "priority", "🔴 PRIORITY PRODUCT — OUT OF STOCK", EVENT_COLORS["out_of_stock"]
+        if observed_status == "in_stock" and old_status != "in_stock":
+            return "priority", "🟢 PRIORITY PRODUCT — IN STOCK / RESTOCK", EVENT_COLORS["restock"]
+        if any("OPTIONS NOW AVAILABLE" in alert for alert in alerts):
+            return "priority", "🟢 PRIORITY PRODUCT — OPTION AVAILABLE", EVENT_COLORS["in_stock"]
+        if any("OPTIONS NOW UNAVAILABLE" in alert for alert in alerts):
+            return "priority", "🔴 PRIORITY PRODUCT — OPTION UNAVAILABLE", EVENT_COLORS["out_of_stock"]
+        if any("PRICE DROP" in alert for alert in alerts):
+            return "priority", "💰 PRIORITY PRODUCT — PRICE DROP", EVENT_COLORS["price_drop"]
+        if any("PRICE INCREASE" in alert for alert in alerts):
+            return "priority", "🟠 PRIORITY PRODUCT — PRICE INCREASE", EVENT_COLORS["price_increase"]
+        if observed_status == "preorder" and old_status != "preorder":
+            return "priority", "🟡 PRIORITY PRODUCT — PRE-ORDER", EVENT_COLORS["preorder"]
+        if observed_status == "backorder" and old_status != "backorder":
+            return "priority", "🟠 PRIORITY PRODUCT — BACKORDER", EVENT_COLORS["backorder"]
+        return "priority", "🟣 PRIORITY WATCHLIST UPDATE", ROUTE_DEFAULT_COLORS["priority"]
+
+    if observed_status != old_status:
+        if observed_status == "out_of_stock":
+            if old_status in ("in_stock", "preorder", "backorder"):
+                return "out_of_stock", "🔴 PRODUCT NOW OUT OF STOCK", EVENT_COLORS["out_of_stock"]
+            return "status", "🟣 STOCK STATUS FIRST CONFIRMED AS OUT OF STOCK", EVENT_COLORS["unknown"]
+        if observed_status == "in_stock":
+            label = "🟢 PRODUCT RESTOCKED" if old_status == "out_of_stock" else "🟢 PRODUCT AVAILABILITY CONFIRMED"
+            return "in_stock", label, EVENT_COLORS["in_stock"]
+        if observed_status == "preorder":
+            return "status", "🟡 PRE-ORDER STATUS UPDATE", EVENT_COLORS["preorder"]
+        if observed_status == "backorder":
+            return "status", "🟠 BACKORDER STATUS UPDATE", EVENT_COLORS["backorder"]
+
+    if any("OPTIONS NOW AVAILABLE" in alert for alert in alerts):
+        return "in_stock", "🟢 PRODUCT OPTIONS NOW AVAILABLE", EVENT_COLORS["in_stock"]
+    if any("OPTIONS NOW UNAVAILABLE" in alert for alert in alerts):
+        return "status", "🔴 PRODUCT OPTION NO LONGER AVAILABLE", EVENT_COLORS["out_of_stock"]
+    if any("PRICE DROP" in alert for alert in alerts):
+        return "status", "💰 PRODUCT PRICE DROP", EVENT_COLORS["price_drop"]
+    if any("PRICE INCREASE" in alert for alert in alerts):
+        return "status", "🟠 PRODUCT PRICE INCREASE", EVENT_COLORS["price_increase"]
+    return "status", "🔵 PRODUCT PAGE UPDATE", ROUTE_DEFAULT_COLORS["status"]
 
 
 def compare_and_alert(state: dict[str, Any], item: dict[str, str], observed: dict[str, Any]) -> list[str]:
@@ -1063,7 +1237,10 @@ def compare_and_alert(state: dict[str, Any], item: dict[str, str], observed: dic
                 else:
                     alerts.append("🟢 **STOCK AVAILABILITY NOW CONFIRMED**")
             elif new_status == "out_of_stock":
-                alerts.append("🔴 **NOW CONFIRMED OUT OF STOCK**")
+                if old_status in ("in_stock", "preorder", "backorder"):
+                    alerts.append("🔴 **NOW CONFIRMED OUT OF STOCK**")
+                else:
+                    alerts.append("🟣 **STOCK STATUS FIRST CONFIRMED AS OUT OF STOCK**")
             elif new_status == "preorder":
                 alerts.append("🟡 **PRE-ORDER AVAILABLE**")
             elif new_status == "backorder":
@@ -1130,6 +1307,9 @@ def compare_and_alert(state: dict[str, Any], item: dict[str, str], observed: dic
     # First observation is a baseline, not a fabricated restock alert.
     products[url] = current
     if alerts:
+        route, embed_title, embed_color = choose_notification_route(
+            item, observed_status, old_status, alerts
+        )
         queue_discord(
             state,
             "🌴 **ROCKSTAR MERCH UPDATE**\n"
@@ -1137,16 +1317,27 @@ def compare_and_alert(state: dict[str, Any], item: dict[str, str], observed: dic
             + "\n".join(alerts)
             + f"\n**Current page reading:** {describe_availability(current.get('availability', 'unknown'))}"
             + f"\n**Price:** {format_price(current.get('price'), current.get('currency'))}"
-            + f"\n{url}\n"
-            "_Automated page reading. Open Rockstar and confirm the exact size/variant before checkout._",
+            + "\n_Automated page reading. Open Rockstar and confirm the exact size/variant before checkout._",
+            route=route, title=embed_title, color=embed_color, url=url,
         )
-        log.info("Product-change notification queued for %s.", name)
+        log.info("Product-change notification queued for %s via %s.", name, route)
     return alerts
 
 
 def validate_webhook() -> None:
-    if not WEBHOOK_URL.startswith(("https://discord.com/api/webhooks/", "https://discordapp.com/api/webhooks/")):
-        raise RuntimeError("DISCORD_WEBHOOK_URL is missing or invalid in GitHub Actions repository secrets.")
+    missing = [route for route, url in configured_webhooks().items() if not url.startswith((
+        "https://discord.com/api/webhooks/",
+        "https://discordapp.com/api/webhooks/",
+    ))]
+    if missing:
+        secret_names = {
+            "priority": "DISCORD_WEBHOOK_PRIORITY",
+            "in_stock": "DISCORD_WEBHOOK_IN_STOCK",
+            "out_of_stock": "DISCORD_WEBHOOK_OUT_OF_STOCK (or existing DISCORD_WEBHOOK_URL)",
+            "status": "DISCORD_WEBHOOK_STATUS",
+        }
+        details = "; ".join(secret_names[route] for route in missing)
+        raise RuntimeError("Missing or invalid Discord webhook secret(s): " + details)
 
 
 def _should_send_heartbeat(state: dict[str, Any], now: datetime) -> bool:
@@ -1163,11 +1354,16 @@ def _should_send_heartbeat(state: dict[str, Any], now: datetime) -> bool:
 def main() -> int:
     validate_webhook()
     if SEND_DISCORD_TEST:
-        send_discord(
-            "🧪 **DISCORD CONNECTION TEST SUCCESSFUL**\n"
-            "Vice City Merch Monitor reached this channel using the configured GitHub Actions secret."
-        )
-        log.info("Discord webhook connection test delivered.")
+        test_cards = {
+            "priority": ("🟣 PRIORITY CHANNEL TEST", ROUTE_DEFAULT_COLORS["priority"]),
+            "in_stock": ("🟢 IN-STOCK CHANNEL TEST", EVENT_COLORS["in_stock"]),
+            "out_of_stock": ("🔴 OUT-OF-STOCK CHANNEL TEST", EVENT_COLORS["out_of_stock"]),
+            "status": ("🔵 BOT-STATUS CHANNEL TEST", ROUTE_DEFAULT_COLORS["status"]),
+        }
+        for route, (title, color) in test_cards.items():
+            message = f"🧪 **{title}**\nDiscord routing is connected for the `{route}` destination."
+            send_discord(route, _discord_payload(message, route, title=title, color=color))
+        log.info("Discord routing tests delivered to all four configured channels.")
     state = load_state()
     now = utc_now()
     robots_cache: dict[str, RobotFileParser] = {}
@@ -1187,6 +1383,7 @@ def main() -> int:
     successes = product_failures = unknowns = product_deferred = 0
     baseline_rows: list[str] = []
     new_rows: list[str] = []
+    new_available_rows: list[str] = []
     new_urls = {item["url"] for item in new_items}
 
     for item in items:
@@ -1207,7 +1404,12 @@ def main() -> int:
                     f"• **{name}** — {describe_availability(observed['availability'])}; "
                     f"price: {format_price(observed['price'], observed['currency'])}\n{url}"
                 )
-                (new_rows if url in new_urls else baseline_rows).append(row)
+                if url in new_urls and observed["availability"] == "in_stock":
+                    new_available_rows.append(row)
+                elif url in new_urls:
+                    new_rows.append(row)
+                else:
+                    baseline_rows.append(row)
             clear_failure(state, url, name)
             successes += 1
             log.info(
@@ -1225,14 +1427,24 @@ def main() -> int:
             state,
             "🔎 **INITIAL MONITORING BASELINE**\n"
             + "\n".join(baseline_rows[start:start + 6])
-            + "\nThese are first observations, not restock alerts. 'Not confirmed' does not mean sold out.",
+            + "\nThese are first observations, not stock-transition alerts. 'Not confirmed' does not mean sold out.",
+            route="status", title="📋 INITIAL WATCHLIST BASELINE", color=ROUTE_DEFAULT_COLORS["status"],
         )
     for start in range(0, len(new_rows), 6):
         queue_discord(
             state,
             "📋 **INITIAL CHECK RESULTS FOR NEWLY ADDED LISTINGS**\n"
             + "\n".join(new_rows[start:start + 6])
-            + "\nOnly explicit page signals are reported as stock; 'not confirmed' is not sold out.",
+            + "\nInitial out-of-stock/unknown readings are baselines, not sold-out alerts.",
+            route="status", title="📋 INITIAL STATUS OF NEW LISTINGS", color=ROUTE_DEFAULT_COLORS["status"],
+        )
+    for start in range(0, len(new_available_rows), 6):
+        queue_discord(
+            state,
+            "🟢 **NEWLY DISCOVERED LISTINGS ALREADY SHOWING AVAILABILITY**\n"
+            + "\n".join(new_available_rows[start:start + 6])
+            + "\nThese are first observations, not restock claims. Confirm size/variant on Rockstar before checkout.",
+            route="in_stock", title="🟢 NEW LISTINGS — AVAILABILITY CONFIRMED", color=EVENT_COLORS["in_stock"],
         )
 
     failures = discovery_failures + product_failures
@@ -1246,6 +1458,7 @@ def main() -> int:
             f"Stock status not confirmed: **{unknowns}**\n"
             f"New listings added this run: **{len(new_items)}**\n"
             "This is a monitoring-health report, not a claim that every item has confirmed stock.",
+            route="status", title="💚 HOURLY MONITOR HEALTH REPORT", color=EVENT_COLORS["health"],
         )
 
     save_state(state)
@@ -1268,13 +1481,16 @@ if __name__ == "__main__":
         sys.exit(main())
     except Exception as exc:
         log.exception("Monitor could not start: %s", exc)
-        if WEBHOOK_URL.startswith(("https://discord.com/api/webhooks/", "https://discordapp.com/api/webhooks/")):
+        status_url = WEBHOOK_STATUS_URL
+        if status_url.startswith(("https://discord.com/api/webhooks/", "https://discordapp.com/api/webhooks/")):
             try:
-                send_discord(
-                    "🚨 **VICE CITY MERCH MONITOR FAILED TO START**\n"
+                message = (
                     f"{type(exc).__name__}: {str(exc)[:350]}\n"
-                    "No stock conclusion should be drawn from this failed run.",
+                    "No stock conclusion should be drawn from this failed run."
                 )
+                send_discord("status", _discord_payload(
+                    message, "status", title="🚨 MONITOR FAILED TO START", color=EVENT_COLORS["error"]
+                ))
             except Exception:
-                log.exception("Could not send fatal-error alert to Discord.")
+                log.exception("Could not send fatal-error alert to the status channel.")
         sys.exit(1)
