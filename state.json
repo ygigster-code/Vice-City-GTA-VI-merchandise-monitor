@@ -983,13 +983,18 @@
       "price_history": []
     },
     "https://store.rockstargames.com/merchandise/buy-pink-rockstar-games-logo-tee": {
-      "availability": "unknown",
+      "availability": "out_of_stock",
       "price": null,
       "currency": null,
       "price_note": "The page exposed multiple or ambiguous prices (USD); no single store price was guessed.",
       "image_url": "https://images.ctfassets.net/h1rqp7q66d54/2Cn6nXAnj164CEzUBpVcgU/b6fa21b70ae5961c1f2f4dd286a9a775/RockstarStore_2026_TShirt_4_Front.jpg",
       "variants": [],
-      "availability_history": [],
+      "availability_history": [
+        {
+          "status": "out_of_stock",
+          "observed_at": "2026-12-11T08:10:04+00:00"
+        }
+      ],
       "price_history": []
     },
     "https://store.rockstargames.com/merchandise/buy-rockstar-baseball-cap-black-and-pink": {
