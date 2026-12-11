@@ -39,9 +39,9 @@ class MonitorTests(unittest.TestCase):
         </script></head><body><main><h1>Test Tee</h1></main></body></html>'''
         result = bot.extract_product_data(html, PRODUCT_URL)
         self.assertEqual(result["availability"], "in_stock")
-        self.assertIsNone(result["price"])
-        self.assertIsNone(result["currency"])
-        self.assertIn("USD", result["price_note"])
+        self.assertEqual(result["price"], "29.99")
+        self.assertEqual(result["currency"], "USD")
+        self.assertIsNone(result["price_note"])
 
     def test_related_product_offer_does_not_override_target_product(self):
         payload = [
@@ -53,8 +53,8 @@ class MonitorTests(unittest.TestCase):
         html = f'<html><head><script type="application/ld+json">{json.dumps(payload)}</script></head><body><main><h1>Target Tee</h1></main></body></html>'
         result = bot.extract_product_data(html, PRODUCT_URL)
         self.assertEqual(result["availability"], "in_stock")
-        self.assertIsNone(result["price"])
-        self.assertIsNone(result["currency"])
+        self.assertEqual(result["price"], "29.99")
+        self.assertEqual(result["currency"], "USD")
 
     def test_unknown_page_does_not_claim_out_of_stock(self):
         html = "<html><body><main><h1>Test Tee</h1><p>Product details</p></main></body></html>"
