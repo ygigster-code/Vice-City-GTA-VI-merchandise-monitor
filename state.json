@@ -606,7 +606,7 @@
       "price_history": []
     },
     "https://store.rockstargames.com/merchandise/buy-gta-vi-original-score-by-justice-triple-black-vinyl": {
-      "availability": "preorder",
+      "availability": "in_stock",
       "price": null,
       "currency": null,
       "price_note": null,
@@ -616,12 +616,16 @@
         {
           "status": "preorder",
           "observed_at": "2026-12-11T00:27:48+00:00"
+        },
+        {
+          "status": "in_stock",
+          "observed_at": "2026-12-11T04:04:53+00:00"
         }
       ],
       "price_history": []
     },
     "https://store.rockstargames.com/merchandise/buy-gta-vi-original-score-by-justice-triple-clear-vinyl-limited-edition": {
-      "availability": "preorder",
+      "availability": "in_stock",
       "price": null,
       "currency": null,
       "price_note": null,
@@ -631,6 +635,10 @@
         {
           "status": "preorder",
           "observed_at": "2026-12-11T00:27:49+00:00"
+        },
+        {
+          "status": "in_stock",
+          "observed_at": "2026-12-11T04:04:54+00:00"
         }
       ],
       "price_history": []
