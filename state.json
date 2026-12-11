@@ -1,5 +1,5 @@
 {
-  "schema_version": 2,
+  "schema_version": 5,
   "products": {
     "https://store.rockstargames.com/": {
       "title": "Rockstar Store | Official Store for GTA, Red Dead Redemption | Rockstar Store",
@@ -7,39 +7,1002 @@
       "availability": "unknown",
       "price": null,
       "variants": [],
-      "checked_at": "2026-12-10T23:39:24+00:00"
+      "checked_at": "2026-12-10T23:39:24+00:00",
+      "currency": null
     },
     "https://store.rockstargames.com/merchandise/buy-vice-city-manatees-football-jersey": {
-      "title": "Vice City™ Manatees Football Jersey | Rockstar Store",
-      "digest": "2d51235b98fa6642385eb03fe18f6775950b9230fb0e7f6e392f77d099336b64",
       "availability": "out_of_stock",
       "price": "69.99",
+      "currency": null,
       "variants": [],
-      "checked_at": "2026-12-11T00:19:20+00:00"
+      "availability_history": [
+        {
+          "status": "out_of_stock",
+          "observed_at": "2026-12-11T00:27:20+00:00"
+        }
+      ],
+      "price_history": []
     },
     "https://store.rockstargames.com/merchandise/buy-vice-city-manatees-snapback-hat": {
-      "title": "Vice City™ Manatees Snapback Hat | Rockstar Store",
-      "digest": "7f1f1b2bb2a19cb75f5c4c65a49175db481323bffbaa66ebfb6fc87924bfe55e",
       "availability": "out_of_stock",
       "price": "29.99",
+      "currency": "USD",
       "variants": [],
-      "checked_at": "2026-12-11T00:19:20+00:00"
+      "availability_history": [
+        {
+          "status": "out_of_stock",
+          "observed_at": "2026-12-11T00:27:21+00:00"
+        }
+      ],
+      "price_history": [
+        {
+          "price": "29.99",
+          "currency": "USD",
+          "observed_at": "2026-12-11T00:27:21+00:00"
+        }
+      ]
     },
     "https://store.rockstargames.com/merchandise/buy-white-grand-theft-auto-vi-macca-the-gator-tee": {
-      "title": "White Grand Theft Auto VI Macca the Gator Tee | Rockstar Store",
-      "digest": "cc3b30b3ca2ba28010f50d7059a11b2a01cf7ec4be62c0437432e366aa5dc0b8",
       "availability": "out_of_stock",
       "price": "29.99",
+      "currency": null,
       "variants": [],
-      "checked_at": "2026-12-11T00:19:21+00:00"
+      "availability_history": [
+        {
+          "status": "out_of_stock",
+          "observed_at": "2026-12-11T00:27:22+00:00"
+        }
+      ],
+      "price_history": []
+    },
+    "https://store.rockstargames.com/merchandise/buy-black-and-pink-vice-city-basketball": {
+      "availability": "out_of_stock",
+      "price": "59.99",
+      "currency": "USD",
+      "variants": [],
+      "availability_history": [
+        {
+          "status": "out_of_stock",
+          "observed_at": "2026-12-11T00:27:23+00:00"
+        }
+      ],
+      "price_history": [
+        {
+          "price": "59.99",
+          "currency": "USD",
+          "observed_at": "2026-12-11T00:27:23+00:00"
+        }
+      ]
+    },
+    "https://store.rockstargames.com/merchandise/buy-black-grand-theft-auto-vi-goodtime-state-tee": {
+      "availability": "out_of_stock",
+      "price": null,
+      "currency": null,
+      "variants": [],
+      "availability_history": [
+        {
+          "status": "out_of_stock",
+          "observed_at": "2026-12-11T00:27:24+00:00"
+        }
+      ],
+      "price_history": []
+    },
+    "https://store.rockstargames.com/merchandise/buy-black-grand-theft-auto-vi-logo-tee": {
+      "availability": "out_of_stock",
+      "price": null,
+      "currency": null,
+      "variants": [],
+      "availability_history": [
+        {
+          "status": "out_of_stock",
+          "observed_at": "2026-12-11T00:27:25+00:00"
+        }
+      ],
+      "price_history": []
+    },
+    "https://store.rockstargames.com/merchandise/buy-black-grand-theft-auto-vi-womens-cropped-baby-logo-tee": {
+      "availability": "out_of_stock",
+      "price": null,
+      "currency": null,
+      "variants": [],
+      "availability_history": [
+        {
+          "status": "out_of_stock",
+          "observed_at": "2026-12-11T00:27:26+00:00"
+        }
+      ],
+      "price_history": []
+    },
+    "https://store.rockstargames.com/merchandise/buy-black-rockstar-games-logo-tee": {
+      "availability": "out_of_stock",
+      "price": null,
+      "currency": null,
+      "variants": [],
+      "availability_history": [
+        {
+          "status": "out_of_stock",
+          "observed_at": "2026-12-11T00:27:27+00:00"
+        }
+      ],
+      "price_history": []
+    },
+    "https://store.rockstargames.com/merchandise/buy-blue-and-pink-grand-theft-auto-vi-canvas-tote": {
+      "availability": "out_of_stock",
+      "price": "39.99",
+      "currency": "USD",
+      "variants": [],
+      "availability_history": [
+        {
+          "status": "out_of_stock",
+          "observed_at": "2026-12-11T00:27:28+00:00"
+        }
+      ],
+      "price_history": [
+        {
+          "price": "39.99",
+          "currency": "USD",
+          "observed_at": "2026-12-11T00:27:28+00:00"
+        }
+      ]
+    },
+    "https://store.rockstargames.com/merchandise/buy-blue-grand-theft-auto-vi-goodtime-state-tee": {
+      "availability": "out_of_stock",
+      "price": null,
+      "currency": null,
+      "variants": [],
+      "availability_history": [
+        {
+          "status": "out_of_stock",
+          "observed_at": "2026-12-11T00:27:29+00:00"
+        }
+      ],
+      "price_history": []
+    },
+    "https://store.rockstargames.com/merchandise/buy-blue-grand-theft-auto-vi-logo-tee": {
+      "availability": "out_of_stock",
+      "price": null,
+      "currency": null,
+      "variants": [],
+      "availability_history": [
+        {
+          "status": "out_of_stock",
+          "observed_at": "2026-12-11T00:27:30+00:00"
+        }
+      ],
+      "price_history": []
+    },
+    "https://store.rockstargames.com/merchandise/buy-blue-grand-theft-auto-vi-womens-cropped-baby-logo-tee": {
+      "availability": "out_of_stock",
+      "price": null,
+      "currency": null,
+      "variants": [],
+      "availability_history": [
+        {
+          "status": "out_of_stock",
+          "observed_at": "2026-12-11T00:27:31+00:00"
+        }
+      ],
+      "price_history": []
+    },
+    "https://store.rockstargames.com/merchandise/buy-blue-rockstar-games-logo-tee": {
+      "availability": "out_of_stock",
+      "price": null,
+      "currency": null,
+      "variants": [],
+      "availability_history": [
+        {
+          "status": "out_of_stock",
+          "observed_at": "2026-12-11T00:27:32+00:00"
+        }
+      ],
+      "price_history": []
+    },
+    "https://store.rockstargames.com/merchandise/buy-chunkee-the-manatee-shirt": {
+      "availability": "out_of_stock",
+      "price": null,
+      "currency": null,
+      "variants": [],
+      "availability_history": [
+        {
+          "status": "out_of_stock",
+          "observed_at": "2026-12-11T00:27:33+00:00"
+        }
+      ],
+      "price_history": []
+    },
+    "https://store.rockstargames.com/merchandise/buy-double-sided-leonida-map-and-cover-art-poster": {
+      "availability": "in_stock",
+      "price": "0.99",
+      "currency": "USD",
+      "variants": [],
+      "availability_history": [
+        {
+          "status": "in_stock",
+          "observed_at": "2026-12-11T00:27:33+00:00"
+        }
+      ],
+      "price_history": [
+        {
+          "price": "0.99",
+          "currency": "USD",
+          "observed_at": "2026-12-11T00:27:33+00:00"
+        }
+      ]
+    },
+    "https://store.rockstargames.com/merchandise/buy-grand-theft-auto-vi-and-rockstar-games-holographic-sticker-collection": {
+      "availability": "out_of_stock",
+      "price": "4.99",
+      "currency": "USD",
+      "variants": [],
+      "availability_history": [
+        {
+          "status": "out_of_stock",
+          "observed_at": "2026-12-11T00:27:34+00:00"
+        }
+      ],
+      "price_history": [
+        {
+          "price": "4.99",
+          "currency": "USD",
+          "observed_at": "2026-12-11T00:27:34+00:00"
+        }
+      ]
+    },
+    "https://store.rockstargames.com/merchandise/buy-grand-theft-auto-vi-and-rockstar-games-sticker-collection": {
+      "availability": "out_of_stock",
+      "price": "9.99",
+      "currency": "USD",
+      "variants": [],
+      "availability_history": [
+        {
+          "status": "out_of_stock",
+          "observed_at": "2026-12-11T00:27:35+00:00"
+        }
+      ],
+      "price_history": [
+        {
+          "price": "9.99",
+          "currency": "USD",
+          "observed_at": "2026-12-11T00:27:35+00:00"
+        }
+      ]
+    },
+    "https://store.rockstargames.com/merchandise/buy-grand-theft-auto-vi-baseball-cap-black-and-pink": {
+      "availability": "out_of_stock",
+      "price": null,
+      "currency": null,
+      "variants": [],
+      "availability_history": [
+        {
+          "status": "out_of_stock",
+          "observed_at": "2026-12-11T00:27:36+00:00"
+        }
+      ],
+      "price_history": []
+    },
+    "https://store.rockstargames.com/merchandise/buy-grand-theft-auto-vi-baseball-cap-blue-and-pink": {
+      "availability": "out_of_stock",
+      "price": null,
+      "currency": null,
+      "variants": [],
+      "availability_history": [
+        {
+          "status": "out_of_stock",
+          "observed_at": "2026-12-11T00:27:37+00:00"
+        }
+      ],
+      "price_history": []
+    },
+    "https://store.rockstargames.com/merchandise/buy-grand-theft-auto-vi-baseball-cap-pink-and-blue": {
+      "availability": "out_of_stock",
+      "price": null,
+      "currency": null,
+      "variants": [],
+      "availability_history": [
+        {
+          "status": "out_of_stock",
+          "observed_at": "2026-12-11T00:27:38+00:00"
+        }
+      ],
+      "price_history": []
+    },
+    "https://store.rockstargames.com/merchandise/buy-grand-theft-auto-vi-keychain": {
+      "availability": "out_of_stock",
+      "price": "14.99",
+      "currency": "USD",
+      "variants": [],
+      "availability_history": [
+        {
+          "status": "out_of_stock",
+          "observed_at": "2026-12-11T00:27:39+00:00"
+        }
+      ],
+      "price_history": [
+        {
+          "price": "14.99",
+          "currency": "USD",
+          "observed_at": "2026-12-11T00:27:39+00:00"
+        }
+      ]
+    },
+    "https://store.rockstargames.com/merchandise/buy-grand-theft-auto-vi-vice-city-money-clip": {
+      "availability": "out_of_stock",
+      "price": "24.99",
+      "currency": "USD",
+      "variants": [],
+      "availability_history": [
+        {
+          "status": "out_of_stock",
+          "observed_at": "2026-12-11T00:27:40+00:00"
+        }
+      ],
+      "price_history": [
+        {
+          "price": "24.99",
+          "currency": "USD",
+          "observed_at": "2026-12-11T00:27:40+00:00"
+        }
+      ]
+    },
+    "https://store.rockstargames.com/merchandise/buy-grand-theft-auto-vi-vice-city-zippo-lighter": {
+      "availability": "out_of_stock",
+      "price": "39.99",
+      "currency": "USD",
+      "variants": [],
+      "availability_history": [
+        {
+          "status": "out_of_stock",
+          "observed_at": "2026-12-11T00:27:41+00:00"
+        }
+      ],
+      "price_history": [
+        {
+          "price": "39.99",
+          "currency": "USD",
+          "observed_at": "2026-12-11T00:27:41+00:00"
+        }
+      ]
+    },
+    "https://store.rockstargames.com/merchandise/buy-grand-theft-auto-vi-winmau-dartboard-set": {
+      "availability": "out_of_stock",
+      "price": "199.99",
+      "currency": "USD",
+      "variants": [],
+      "availability_history": [
+        {
+          "status": "out_of_stock",
+          "observed_at": "2026-12-11T00:27:42+00:00"
+        }
+      ],
+      "price_history": [
+        {
+          "price": "199.99",
+          "currency": "USD",
+          "observed_at": "2026-12-11T00:27:42+00:00"
+        }
+      ]
+    },
+    "https://store.rockstargames.com/merchandise/buy-gta-vi-album-cd": {
+      "availability": "out_of_stock",
+      "price": null,
+      "currency": null,
+      "variants": [],
+      "availability_history": [
+        {
+          "status": "out_of_stock",
+          "observed_at": "2026-12-11T00:27:43+00:00"
+        }
+      ],
+      "price_history": []
+    },
+    "https://store.rockstargames.com/merchandise/buy-gta-vi-album-standard-cd": {
+      "availability": "in_stock",
+      "price": null,
+      "currency": null,
+      "variants": [],
+      "availability_history": [
+        {
+          "status": "in_stock",
+          "observed_at": "2026-12-11T00:27:44+00:00"
+        }
+      ],
+      "price_history": []
+    },
+    "https://store.rockstargames.com/merchandise/buy-gta-vi-album-standard-vinyl": {
+      "availability": "in_stock",
+      "price": null,
+      "currency": null,
+      "variants": [],
+      "availability_history": [
+        {
+          "status": "in_stock",
+          "observed_at": "2026-12-11T00:27:45+00:00"
+        }
+      ],
+      "price_history": []
+    },
+    "https://store.rockstargames.com/merchandise/buy-gta-vi-album-vinyl": {
+      "availability": "out_of_stock",
+      "price": null,
+      "currency": null,
+      "variants": [],
+      "availability_history": [
+        {
+          "status": "out_of_stock",
+          "observed_at": "2026-12-11T00:27:46+00:00"
+        }
+      ],
+      "price_history": []
+    },
+    "https://store.rockstargames.com/merchandise/buy-gta-vi-original-score-by-justice-double-cd": {
+      "availability": "in_stock",
+      "price": null,
+      "currency": null,
+      "variants": [],
+      "availability_history": [
+        {
+          "status": "in_stock",
+          "observed_at": "2026-12-11T00:27:47+00:00"
+        }
+      ],
+      "price_history": []
+    },
+    "https://store.rockstargames.com/merchandise/buy-gta-vi-original-score-by-justice-triple-black-vinyl": {
+      "availability": "preorder",
+      "price": null,
+      "currency": null,
+      "variants": [],
+      "availability_history": [
+        {
+          "status": "preorder",
+          "observed_at": "2026-12-11T00:27:48+00:00"
+        }
+      ],
+      "price_history": []
+    },
+    "https://store.rockstargames.com/merchandise/buy-gta-vi-original-score-by-justice-triple-clear-vinyl-limited-edition": {
+      "availability": "preorder",
+      "price": null,
+      "currency": null,
+      "variants": [],
+      "availability_history": [
+        {
+          "status": "preorder",
+          "observed_at": "2026-12-11T00:27:49+00:00"
+        }
+      ],
+      "price_history": []
+    },
+    "https://store.rockstargames.com/merchandise/buy-i-heart-vc-baseball-bat": {
+      "availability": "out_of_stock",
+      "price": "249.99",
+      "currency": "USD",
+      "variants": [],
+      "availability_history": [
+        {
+          "status": "out_of_stock",
+          "observed_at": "2026-12-11T00:27:50+00:00"
+        }
+      ],
+      "price_history": [
+        {
+          "price": "249.99",
+          "currency": "USD",
+          "observed_at": "2026-12-11T00:27:50+00:00"
+        }
+      ]
+    },
+    "https://store.rockstargames.com/merchandise/buy-i-heart-vc-keychain": {
+      "availability": "out_of_stock",
+      "price": "5.99",
+      "currency": "USD",
+      "variants": [],
+      "availability_history": [
+        {
+          "status": "out_of_stock",
+          "observed_at": "2026-12-11T00:27:51+00:00"
+        }
+      ],
+      "price_history": [
+        {
+          "price": "5.99",
+          "currency": "USD",
+          "observed_at": "2026-12-11T00:27:51+00:00"
+        }
+      ]
+    },
+    "https://store.rockstargames.com/merchandise/buy-i-heart-vc-shotglass": {
+      "availability": "out_of_stock",
+      "price": "5.99",
+      "currency": "USD",
+      "variants": [],
+      "availability_history": [
+        {
+          "status": "out_of_stock",
+          "observed_at": "2026-12-11T00:27:52+00:00"
+        }
+      ],
+      "price_history": [
+        {
+          "price": "5.99",
+          "currency": "USD",
+          "observed_at": "2026-12-11T00:27:52+00:00"
+        }
+      ]
+    },
+    "https://store.rockstargames.com/merchandise/buy-i-heart-vc-tee": {
+      "availability": "out_of_stock",
+      "price": null,
+      "currency": null,
+      "variants": [],
+      "availability_history": [
+        {
+          "status": "out_of_stock",
+          "observed_at": "2026-12-11T00:27:53+00:00"
+        }
+      ],
+      "price_history": []
+    },
+    "https://store.rockstargames.com/merchandise/buy-i-heart-vice-city-bumper-sticker": {
+      "availability": "out_of_stock",
+      "price": "2.99",
+      "currency": "USD",
+      "variants": [],
+      "availability_history": [
+        {
+          "status": "out_of_stock",
+          "observed_at": "2026-12-11T00:27:54+00:00"
+        }
+      ],
+      "price_history": [
+        {
+          "price": "2.99",
+          "currency": "USD",
+          "observed_at": "2026-12-11T00:27:54+00:00"
+        }
+      ]
+    },
+    "https://store.rockstargames.com/merchandise/buy-keep-vice-nice-canvas-tote": {
+      "availability": "out_of_stock",
+      "price": "19.99",
+      "currency": "USD",
+      "variants": [],
+      "availability_history": [
+        {
+          "status": "out_of_stock",
+          "observed_at": "2026-12-11T00:27:55+00:00"
+        }
+      ],
+      "price_history": [
+        {
+          "price": "19.99",
+          "currency": "USD",
+          "observed_at": "2026-12-11T00:27:55+00:00"
+        }
+      ]
+    },
+    "https://store.rockstargames.com/merchandise/buy-local-legends-logos-enamel-pin-set": {
+      "availability": "out_of_stock",
+      "price": "39.99",
+      "currency": "USD",
+      "variants": [],
+      "availability_history": [
+        {
+          "status": "out_of_stock",
+          "observed_at": "2026-12-11T00:27:55+00:00"
+        }
+      ],
+      "price_history": [
+        {
+          "price": "39.99",
+          "currency": "USD",
+          "observed_at": "2026-12-11T00:27:55+00:00"
+        }
+      ]
+    },
+    "https://store.rockstargames.com/merchandise/buy-macca-and-friends-magnet-set": {
+      "availability": "out_of_stock",
+      "price": "39.99",
+      "currency": "USD",
+      "variants": [],
+      "availability_history": [
+        {
+          "status": "out_of_stock",
+          "observed_at": "2026-12-11T00:27:56+00:00"
+        }
+      ],
+      "price_history": [
+        {
+          "price": "39.99",
+          "currency": "USD",
+          "observed_at": "2026-12-11T00:27:56+00:00"
+        }
+      ]
+    },
+    "https://store.rockstargames.com/merchandise/buy-macca-and-friends-mug": {
+      "availability": "out_of_stock",
+      "price": "9.99",
+      "currency": "USD",
+      "variants": [],
+      "availability_history": [
+        {
+          "status": "out_of_stock",
+          "observed_at": "2026-12-11T00:27:57+00:00"
+        }
+      ],
+      "price_history": [
+        {
+          "price": "9.99",
+          "currency": "USD",
+          "observed_at": "2026-12-11T00:27:57+00:00"
+        }
+      ]
+    },
+    "https://store.rockstargames.com/merchandise/buy-pink-and-blue-grand-theft-auto-vi-canvas-tote": {
+      "availability": "out_of_stock",
+      "price": "39.99",
+      "currency": "USD",
+      "variants": [],
+      "availability_history": [
+        {
+          "status": "out_of_stock",
+          "observed_at": "2026-12-11T00:27:58+00:00"
+        }
+      ],
+      "price_history": [
+        {
+          "price": "39.99",
+          "currency": "USD",
+          "observed_at": "2026-12-11T00:27:58+00:00"
+        }
+      ]
+    },
+    "https://store.rockstargames.com/merchandise/buy-pink-grand-theft-auto-vi-goodtime-state-tee": {
+      "availability": "out_of_stock",
+      "price": null,
+      "currency": null,
+      "variants": [],
+      "availability_history": [
+        {
+          "status": "out_of_stock",
+          "observed_at": "2026-12-11T00:27:59+00:00"
+        }
+      ],
+      "price_history": []
+    },
+    "https://store.rockstargames.com/merchandise/buy-pink-grand-theft-auto-vi-logo-tee": {
+      "availability": "out_of_stock",
+      "price": null,
+      "currency": null,
+      "variants": [],
+      "availability_history": [
+        {
+          "status": "out_of_stock",
+          "observed_at": "2026-12-11T00:28:00+00:00"
+        }
+      ],
+      "price_history": []
+    },
+    "https://store.rockstargames.com/merchandise/buy-pink-grand-theft-auto-vi-womens-cropped-baby-logo-tee": {
+      "availability": "out_of_stock",
+      "price": null,
+      "currency": null,
+      "variants": [],
+      "availability_history": [
+        {
+          "status": "out_of_stock",
+          "observed_at": "2026-12-11T00:28:01+00:00"
+        }
+      ],
+      "price_history": []
+    },
+    "https://store.rockstargames.com/merchandise/buy-pink-rockstar-games-logo-tee": {
+      "availability": "unknown",
+      "price": null,
+      "currency": null,
+      "variants": [],
+      "availability_history": [],
+      "price_history": []
+    },
+    "https://store.rockstargames.com/merchandise/buy-rockstar-baseball-cap-black-and-pink": {
+      "availability": "out_of_stock",
+      "price": null,
+      "currency": null,
+      "variants": [],
+      "availability_history": [
+        {
+          "status": "out_of_stock",
+          "observed_at": "2026-12-11T00:28:03+00:00"
+        }
+      ],
+      "price_history": []
+    },
+    "https://store.rockstargames.com/merchandise/buy-rockstar-baseball-cap-blue-and-pink": {
+      "availability": "out_of_stock",
+      "price": null,
+      "currency": null,
+      "variants": [],
+      "availability_history": [
+        {
+          "status": "out_of_stock",
+          "observed_at": "2026-12-11T00:28:04+00:00"
+        }
+      ],
+      "price_history": []
+    },
+    "https://store.rockstargames.com/merchandise/buy-rockstar-baseball-cap-pink-and-blue": {
+      "availability": "out_of_stock",
+      "price": null,
+      "currency": null,
+      "variants": [],
+      "availability_history": [
+        {
+          "status": "out_of_stock",
+          "observed_at": "2026-12-11T00:28:05+00:00"
+        }
+      ],
+      "price_history": []
+    },
+    "https://store.rockstargames.com/merchandise/buy-tonal-black-grand-theft-auto-vi-baby-logo-tee": {
+      "availability": "out_of_stock",
+      "price": null,
+      "currency": null,
+      "variants": [],
+      "availability_history": [
+        {
+          "status": "out_of_stock",
+          "observed_at": "2026-12-11T00:28:06+00:00"
+        }
+      ],
+      "price_history": []
+    },
+    "https://store.rockstargames.com/merchandise/buy-tonal-black-grand-theft-auto-vi-logo-tee": {
+      "availability": "out_of_stock",
+      "price": null,
+      "currency": null,
+      "variants": [],
+      "availability_history": [
+        {
+          "status": "out_of_stock",
+          "observed_at": "2026-12-11T00:28:07+00:00"
+        }
+      ],
+      "price_history": []
+    },
+    "https://store.rockstargames.com/merchandise/buy-vice-beach-hoodie": {
+      "availability": "out_of_stock",
+      "price": null,
+      "currency": null,
+      "variants": [],
+      "availability_history": [
+        {
+          "status": "out_of_stock",
+          "observed_at": "2026-12-11T00:28:08+00:00"
+        }
+      ],
+      "price_history": []
+    },
+    "https://store.rockstargames.com/merchandise/buy-vice-beach-manatee-keychain": {
+      "availability": "out_of_stock",
+      "price": "5.99",
+      "currency": "USD",
+      "variants": [],
+      "availability_history": [
+        {
+          "status": "out_of_stock",
+          "observed_at": "2026-12-11T00:28:09+00:00"
+        }
+      ],
+      "price_history": [
+        {
+          "price": "5.99",
+          "currency": "USD",
+          "observed_at": "2026-12-11T00:28:09+00:00"
+        }
+      ]
+    },
+    "https://store.rockstargames.com/merchandise/buy-vice-beach-tee": {
+      "availability": "out_of_stock",
+      "price": null,
+      "currency": null,
+      "variants": [],
+      "availability_history": [
+        {
+          "status": "out_of_stock",
+          "observed_at": "2026-12-11T00:28:10+00:00"
+        }
+      ],
+      "price_history": []
+    },
+    "https://store.rockstargames.com/merchandise/buy-vice-beach-tennis-set": {
+      "availability": "out_of_stock",
+      "price": "149.99",
+      "currency": "USD",
+      "variants": [],
+      "availability_history": [
+        {
+          "status": "out_of_stock",
+          "observed_at": "2026-12-11T00:28:11+00:00"
+        }
+      ],
+      "price_history": [
+        {
+          "price": "149.99",
+          "currency": "USD",
+          "observed_at": "2026-12-11T00:28:11+00:00"
+        }
+      ]
+    },
+    "https://store.rockstargames.com/merchandise/buy-vice-city-golden-bear-varsity-jacket": {
+      "availability": "unknown",
+      "price": null,
+      "currency": null,
+      "variants": [],
+      "availability_history": [],
+      "price_history": []
+    },
+    "https://store.rockstargames.com/merchandise/buy-vice-city-gradient-tee": {
+      "availability": "out_of_stock",
+      "price": null,
+      "currency": null,
+      "variants": [],
+      "availability_history": [
+        {
+          "status": "out_of_stock",
+          "observed_at": "2026-12-11T00:28:13+00:00"
+        }
+      ],
+      "price_history": []
+    },
+    "https://store.rockstargames.com/merchandise/buy-vice-city-manatees-cropped-football-jersey": {
+      "availability": "out_of_stock",
+      "price": null,
+      "currency": null,
+      "variants": [],
+      "availability_history": [
+        {
+          "status": "out_of_stock",
+          "observed_at": "2026-12-11T00:28:13+00:00"
+        }
+      ],
+      "price_history": []
+    },
+    "https://store.rockstargames.com/merchandise/buy-vice-city-manatees-football": {
+      "availability": "out_of_stock",
+      "price": "39.99",
+      "currency": "USD",
+      "variants": [],
+      "availability_history": [
+        {
+          "status": "out_of_stock",
+          "observed_at": "2026-12-11T00:28:14+00:00"
+        }
+      ],
+      "price_history": [
+        {
+          "price": "39.99",
+          "currency": "USD",
+          "observed_at": "2026-12-11T00:28:14+00:00"
+        }
+      ]
+    },
+    "https://store.rockstargames.com/merchandise/buy-vice-city-manatees-plushie": {
+      "availability": "out_of_stock",
+      "price": "39.99",
+      "currency": "USD",
+      "variants": [],
+      "availability_history": [
+        {
+          "status": "out_of_stock",
+          "observed_at": "2026-12-11T00:28:15+00:00"
+        }
+      ],
+      "price_history": [
+        {
+          "price": "39.99",
+          "currency": "USD",
+          "observed_at": "2026-12-11T00:28:15+00:00"
+        }
+      ]
+    },
+    "https://store.rockstargames.com/merchandise/buy-vice-city-manatees-starter-jacket": {
+      "availability": "out_of_stock",
+      "price": null,
+      "currency": null,
+      "variants": [],
+      "availability_history": [
+        {
+          "status": "out_of_stock",
+          "observed_at": "2026-12-11T00:28:16+00:00"
+        }
+      ],
+      "price_history": []
+    },
+    "https://store.rockstargames.com/merchandise/buy-vice-city-narcos-mini-basketball-hoop": {
+      "availability": "out_of_stock",
+      "price": "79.99",
+      "currency": "USD",
+      "variants": [],
+      "availability_history": [
+        {
+          "status": "out_of_stock",
+          "observed_at": "2026-12-11T00:28:17+00:00"
+        }
+      ],
+      "price_history": [
+        {
+          "price": "79.99",
+          "currency": "USD",
+          "observed_at": "2026-12-11T00:28:17+00:00"
+        }
+      ]
+    },
+    "https://store.rockstargames.com/merchandise/buy-vice-city-varsity-hoodie": {
+      "availability": "out_of_stock",
+      "price": null,
+      "currency": null,
+      "variants": [],
+      "availability_history": [
+        {
+          "status": "out_of_stock",
+          "observed_at": "2026-12-11T00:28:18+00:00"
+        }
+      ],
+      "price_history": []
+    },
+    "https://store.rockstargames.com/merchandise/buy-vice-city-varsity-tee": {
+      "availability": "out_of_stock",
+      "price": null,
+      "currency": null,
+      "variants": [],
+      "availability_history": [
+        {
+          "status": "out_of_stock",
+          "observed_at": "2026-12-11T00:28:19+00:00"
+        }
+      ],
+      "price_history": []
+    },
+    "https://store.rockstargames.com/merchandise/buy-womens-baddie-tee": {
+      "availability": "out_of_stock",
+      "price": null,
+      "currency": null,
+      "variants": [],
+      "availability_history": [
+        {
+          "status": "out_of_stock",
+          "observed_at": "2026-12-11T00:28:20+00:00"
+        }
+      ],
+      "price_history": []
+    },
+    "https://store.rockstargames.com/merchandise/gtavi-goodtime-state-vice-city-collection": {
+      "availability": "in_stock",
+      "price": "399.99",
+      "currency": "USD",
+      "variants": [],
+      "availability_history": [
+        {
+          "status": "in_stock",
+          "observed_at": "2026-12-11T00:28:21+00:00"
+        }
+      ],
+      "price_history": [
+        {
+          "price": "399.99",
+          "currency": "USD",
+          "observed_at": "2026-12-11T00:28:21+00:00"
+        }
+      ]
     }
   },
   "errors": {},
   "discovered": {
     "https://store.rockstargames.com/merchandise/buy-double-sided-leonida-map-and-cover-art-poster": {
       "name": "Map product page",
-      "first_seen": "2026-12-10T22:53:10+00:00",
-      "baseline": true
+      "first_seen_at": "2026-12-11T00:27:16+00:00",
+      "source": "official Rockstar catalogue",
+      "added_to_watchlist": true
     },
     "https://store.rockstargames.com/merchandise/buy-vice-city-manatees-football-jersey": {
       "name": "Vice City™ Manatees Football Jersey New $69.99",
@@ -47,69 +1010,82 @@
       "baseline": true
     },
     "https://store.rockstargames.com/merchandise/buy-vice-city-manatees-cropped-football-jersey": {
-      "name": "Vice City™ Manatees Cropped Football Jersey New $49.99",
-      "first_seen": "2026-12-10T22:53:10+00:00",
-      "baseline": true
+      "name": "Vice City™ Manatees Cropped Football Jersey",
+      "first_seen_at": "2026-12-11T00:27:16+00:00",
+      "source": "official Rockstar catalogue",
+      "added_to_watchlist": true
     },
     "https://store.rockstargames.com/merchandise/buy-vice-city-manatees-starter-jacket": {
-      "name": "Vice City™ Manatees Starter Jacket New $199.99",
-      "first_seen": "2026-12-10T22:53:10+00:00",
-      "baseline": true
+      "name": "Vice City™ Manatees Starter Jacket",
+      "first_seen_at": "2026-12-11T00:27:16+00:00",
+      "source": "official Rockstar catalogue",
+      "added_to_watchlist": true
     },
     "https://store.rockstargames.com/merchandise/buy-vice-city-golden-bear-varsity-jacket": {
-      "name": "Vice City™ Golden Bear Varsity Jacket New $799.99",
-      "first_seen": "2026-12-10T22:53:10+00:00",
-      "baseline": true
+      "name": "Vice City™ Golden Bear Varsity Jacket",
+      "first_seen_at": "2026-12-11T00:27:16+00:00",
+      "source": "official Rockstar catalogue",
+      "added_to_watchlist": true
     },
     "https://store.rockstargames.com/merchandise/buy-tonal-black-grand-theft-auto-vi-logo-tee": {
-      "name": "Tonal Black Grand Theft Auto VI Logo Tee New $29.99",
-      "first_seen": "2026-12-10T22:53:10+00:00",
-      "baseline": true
+      "name": "Tonal Black Grand Theft Auto VI Logo Tee",
+      "first_seen_at": "2026-12-11T00:27:16+00:00",
+      "source": "official Rockstar catalogue",
+      "added_to_watchlist": true
     },
     "https://store.rockstargames.com/merchandise/buy-tonal-black-grand-theft-auto-vi-baby-logo-tee": {
-      "name": "Tonal Black Grand Theft Auto VI Baby Logo Tee New $29.99",
-      "first_seen": "2026-12-10T22:53:10+00:00",
-      "baseline": true
+      "name": "Tonal Black Grand Theft Auto VI Baby Logo Tee",
+      "first_seen_at": "2026-12-11T00:27:16+00:00",
+      "source": "official Rockstar catalogue",
+      "added_to_watchlist": true
     },
     "https://store.rockstargames.com/merchandise/buy-vice-city-varsity-hoodie": {
-      "name": "Vice City™ Varsity Hoodie New $89.99",
-      "first_seen": "2026-12-10T22:53:10+00:00",
-      "baseline": true
+      "name": "Vice City™ Varsity Hoodie",
+      "first_seen_at": "2026-12-11T00:27:16+00:00",
+      "source": "official Rockstar catalogue",
+      "added_to_watchlist": true
     },
     "https://store.rockstargames.com/merchandise/buy-vice-city-varsity-tee": {
-      "name": "Vice City™ Varsity Tee New $29.99",
-      "first_seen": "2026-12-10T22:53:10+00:00",
-      "baseline": true
+      "name": "Vice City™ Varsity Tee",
+      "first_seen_at": "2026-12-11T00:27:16+00:00",
+      "source": "official Rockstar catalogue",
+      "added_to_watchlist": true
     },
     "https://store.rockstargames.com/merchandise/buy-vice-city-gradient-tee": {
-      "name": "Vice City™ Gradient Tee New $29.99",
-      "first_seen": "2026-12-10T22:53:10+00:00",
-      "baseline": true
+      "name": "Vice City™ Gradient Tee",
+      "first_seen_at": "2026-12-11T00:27:16+00:00",
+      "source": "official Rockstar catalogue",
+      "added_to_watchlist": true
     },
     "https://store.rockstargames.com/merchandise/buy-vice-beach-hoodie": {
-      "name": "Vice Beach Hoodie New $89.99",
-      "first_seen": "2026-12-10T22:53:10+00:00",
-      "baseline": true
+      "name": "Vice Beach Hoodie",
+      "first_seen_at": "2026-12-11T00:27:16+00:00",
+      "source": "official Rockstar catalogue",
+      "added_to_watchlist": true
     },
     "https://store.rockstargames.com/merchandise/buy-chunkee-the-manatee-shirt": {
-      "name": "Chunkee the Manatee Shirt New $29.99",
-      "first_seen": "2026-12-10T22:53:10+00:00",
-      "baseline": true
+      "name": "Chunkee the Manatee Shirt",
+      "first_seen_at": "2026-12-11T00:27:16+00:00",
+      "source": "official Rockstar catalogue",
+      "added_to_watchlist": true
     },
     "https://store.rockstargames.com/merchandise/buy-vice-beach-tee": {
-      "name": "Vice Beach Tee New $29.99",
-      "first_seen": "2026-12-10T22:53:10+00:00",
-      "baseline": true
+      "name": "Vice Beach Tee",
+      "first_seen_at": "2026-12-11T00:27:16+00:00",
+      "source": "official Rockstar catalogue",
+      "added_to_watchlist": true
     },
     "https://store.rockstargames.com/merchandise/buy-i-heart-vc-tee": {
-      "name": "I Heart VC Tee New $29.99",
-      "first_seen": "2026-12-10T22:53:10+00:00",
-      "baseline": true
+      "name": "I Heart VC Tee",
+      "first_seen_at": "2026-12-11T00:27:16+00:00",
+      "source": "official Rockstar catalogue",
+      "added_to_watchlist": true
     },
     "https://store.rockstargames.com/merchandise/buy-womens-baddie-tee": {
-      "name": "Women’s Baddie Tee New $29.99",
-      "first_seen": "2026-12-10T22:53:10+00:00",
-      "baseline": true
+      "name": "Women’s Baddie Tee",
+      "first_seen_at": "2026-12-11T00:27:16+00:00",
+      "source": "official Rockstar catalogue",
+      "added_to_watchlist": true
     },
     "https://store.rockstargames.com/merchandise/buy-white-grand-theft-auto-vi-macca-the-gator-tee": {
       "name": "White Grand Theft Auto VI Macca the Gator Tee $29.99",
@@ -117,69 +1093,82 @@
       "baseline": true
     },
     "https://store.rockstargames.com/merchandise/buy-blue-rockstar-games-logo-tee": {
-      "name": "Blue Rockstar Games Logo Tee $29.99",
-      "first_seen": "2026-12-10T22:53:10+00:00",
-      "baseline": true
+      "name": "Blue Rockstar Games Logo Tee",
+      "first_seen_at": "2026-12-11T00:27:16+00:00",
+      "source": "official Rockstar catalogue",
+      "added_to_watchlist": true
     },
     "https://store.rockstargames.com/merchandise/buy-pink-rockstar-games-logo-tee": {
-      "name": "Pink Rockstar Games Logo Tee $29.99",
-      "first_seen": "2026-12-10T22:53:10+00:00",
-      "baseline": true
+      "name": "Pink Rockstar Games Logo Tee",
+      "first_seen_at": "2026-12-11T00:27:16+00:00",
+      "source": "official Rockstar catalogue",
+      "added_to_watchlist": true
     },
     "https://store.rockstargames.com/merchandise/buy-black-rockstar-games-logo-tee": {
-      "name": "Black Rockstar Games Logo Tee $29.99",
-      "first_seen": "2026-12-10T22:53:10+00:00",
-      "baseline": true
+      "name": "Black Rockstar Games Logo Tee",
+      "first_seen_at": "2026-12-11T00:27:16+00:00",
+      "source": "official Rockstar catalogue",
+      "added_to_watchlist": true
     },
     "https://store.rockstargames.com/merchandise/buy-pink-grand-theft-auto-vi-goodtime-state-tee": {
-      "name": "Pink Grand Theft Auto VI Goodtime State Tee $29.99",
-      "first_seen": "2026-12-10T22:53:10+00:00",
-      "baseline": true
+      "name": "Pink Grand Theft Auto VI Goodtime State Tee",
+      "first_seen_at": "2026-12-11T00:27:16+00:00",
+      "source": "official Rockstar catalogue",
+      "added_to_watchlist": true
     },
     "https://store.rockstargames.com/merchandise/buy-blue-grand-theft-auto-vi-goodtime-state-tee": {
-      "name": "Blue Grand Theft Auto VI Goodtime State Tee $29.99",
-      "first_seen": "2026-12-10T22:53:10+00:00",
-      "baseline": true
+      "name": "Blue Grand Theft Auto VI Goodtime State Tee",
+      "first_seen_at": "2026-12-11T00:27:16+00:00",
+      "source": "official Rockstar catalogue",
+      "added_to_watchlist": true
     },
     "https://store.rockstargames.com/merchandise/buy-black-grand-theft-auto-vi-goodtime-state-tee": {
-      "name": "Black Grand Theft Auto VI Goodtime State Tee $29.99",
-      "first_seen": "2026-12-10T22:53:10+00:00",
-      "baseline": true
+      "name": "Black Grand Theft Auto VI Goodtime State Tee",
+      "first_seen_at": "2026-12-11T00:27:16+00:00",
+      "source": "official Rockstar catalogue",
+      "added_to_watchlist": true
     },
     "https://store.rockstargames.com/merchandise/buy-blue-grand-theft-auto-vi-logo-tee": {
-      "name": "Blue Grand Theft Auto VI Logo Tee $29.99",
-      "first_seen": "2026-12-10T22:53:10+00:00",
-      "baseline": true
+      "name": "Blue Grand Theft Auto VI Logo Tee",
+      "first_seen_at": "2026-12-11T00:27:16+00:00",
+      "source": "official Rockstar catalogue",
+      "added_to_watchlist": true
     },
     "https://store.rockstargames.com/merchandise/buy-blue-grand-theft-auto-vi-womens-cropped-baby-logo-tee": {
-      "name": "Blue Grand Theft Auto VI Women’s Cropped Baby Logo Tee $29.99",
-      "first_seen": "2026-12-10T22:53:10+00:00",
-      "baseline": true
+      "name": "Blue Grand Theft Auto VI Women’s Cropped Baby Logo Tee",
+      "first_seen_at": "2026-12-11T00:27:16+00:00",
+      "source": "official Rockstar catalogue",
+      "added_to_watchlist": true
     },
     "https://store.rockstargames.com/merchandise/buy-pink-grand-theft-auto-vi-logo-tee": {
-      "name": "Pink Grand Theft Auto VI Logo Tee $29.99",
-      "first_seen": "2026-12-10T22:53:10+00:00",
-      "baseline": true
+      "name": "Pink Grand Theft Auto VI Logo Tee",
+      "first_seen_at": "2026-12-11T00:27:16+00:00",
+      "source": "official Rockstar catalogue",
+      "added_to_watchlist": true
     },
     "https://store.rockstargames.com/merchandise/buy-pink-grand-theft-auto-vi-womens-cropped-baby-logo-tee": {
-      "name": "Pink Grand Theft Auto VI Women’s Cropped Baby Logo Tee $29.99",
-      "first_seen": "2026-12-10T22:53:10+00:00",
-      "baseline": true
+      "name": "Pink Grand Theft Auto VI Women’s Cropped Baby Logo Tee",
+      "first_seen_at": "2026-12-11T00:27:16+00:00",
+      "source": "official Rockstar catalogue",
+      "added_to_watchlist": true
     },
     "https://store.rockstargames.com/merchandise/buy-black-grand-theft-auto-vi-logo-tee": {
-      "name": "Black Grand Theft Auto VI Logo Tee $29.99",
-      "first_seen": "2026-12-10T22:53:10+00:00",
-      "baseline": true
+      "name": "Black Grand Theft Auto VI Logo Tee",
+      "first_seen_at": "2026-12-11T00:27:16+00:00",
+      "source": "official Rockstar catalogue",
+      "added_to_watchlist": true
     },
     "https://store.rockstargames.com/merchandise/buy-black-grand-theft-auto-vi-womens-cropped-baby-logo-tee": {
-      "name": "Black Grand Theft Auto VI Women’s Cropped Baby Logo Tee $29.99",
-      "first_seen": "2026-12-10T22:53:10+00:00",
-      "baseline": true
+      "name": "Black Grand Theft Auto VI Women’s Cropped Baby Logo Tee",
+      "first_seen_at": "2026-12-11T00:27:16+00:00",
+      "source": "official Rockstar catalogue",
+      "added_to_watchlist": true
     },
     "https://store.rockstargames.com/merchandise/buy-keep-vice-nice-canvas-tote": {
-      "name": "Keep Vice Nice Canvas Tote New $19.99",
-      "first_seen": "2026-12-10T22:53:10+00:00",
-      "baseline": true
+      "name": "Keep Vice Nice Canvas Tote",
+      "first_seen_at": "2026-12-11T00:27:16+00:00",
+      "source": "official Rockstar catalogue",
+      "added_to_watchlist": true
     },
     "https://store.rockstargames.com/merchandise/buy-vice-city-manatees-snapback-hat": {
       "name": "Vice City™ Manatees Snapback Hat New $29.99",
@@ -187,181 +1176,280 @@
       "baseline": true
     },
     "https://store.rockstargames.com/merchandise/buy-rockstar-baseball-cap-blue-and-pink": {
-      "name": "Rockstar Baseball Cap: Blue and Pink $29.99",
-      "first_seen": "2026-12-10T22:53:10+00:00",
-      "baseline": true
+      "name": "Rockstar Baseball Cap: Blue and Pink",
+      "first_seen_at": "2026-12-11T00:27:16+00:00",
+      "source": "official Rockstar catalogue",
+      "added_to_watchlist": true
     },
     "https://store.rockstargames.com/merchandise/buy-rockstar-baseball-cap-pink-and-blue": {
-      "name": "Rockstar Baseball Cap: Pink and Blue $29.99",
-      "first_seen": "2026-12-10T22:53:10+00:00",
-      "baseline": true
+      "name": "Rockstar Baseball Cap: Pink and Blue",
+      "first_seen_at": "2026-12-11T00:27:16+00:00",
+      "source": "official Rockstar catalogue",
+      "added_to_watchlist": true
     },
     "https://store.rockstargames.com/merchandise/buy-rockstar-baseball-cap-black-and-pink": {
-      "name": "Rockstar Baseball Cap: Black and Pink $29.99",
-      "first_seen": "2026-12-10T22:53:10+00:00",
-      "baseline": true
+      "name": "Rockstar Baseball Cap: Black and Pink",
+      "first_seen_at": "2026-12-11T00:27:16+00:00",
+      "source": "official Rockstar catalogue",
+      "added_to_watchlist": true
     },
     "https://store.rockstargames.com/merchandise/buy-grand-theft-auto-vi-baseball-cap-blue-and-pink": {
-      "name": "Grand Theft Auto VI Baseball Cap: Blue and Pink $29.99",
-      "first_seen": "2026-12-10T22:53:10+00:00",
-      "baseline": true
+      "name": "Grand Theft Auto VI Baseball Cap: Blue and Pink",
+      "first_seen_at": "2026-12-11T00:27:16+00:00",
+      "source": "official Rockstar catalogue",
+      "added_to_watchlist": true
     },
     "https://store.rockstargames.com/merchandise/buy-grand-theft-auto-vi-baseball-cap-pink-and-blue": {
-      "name": "Grand Theft Auto VI Baseball Cap: Pink and Blue $29.99",
-      "first_seen": "2026-12-10T22:53:10+00:00",
-      "baseline": true
+      "name": "Grand Theft Auto VI Baseball Cap: Pink and Blue",
+      "first_seen_at": "2026-12-11T00:27:16+00:00",
+      "source": "official Rockstar catalogue",
+      "added_to_watchlist": true
     },
     "https://store.rockstargames.com/merchandise/buy-grand-theft-auto-vi-baseball-cap-black-and-pink": {
-      "name": "Grand Theft Auto VI Baseball Cap: Black and Pink $29.99",
-      "first_seen": "2026-12-10T22:53:10+00:00",
-      "baseline": true
+      "name": "Grand Theft Auto VI Baseball Cap: Black and Pink",
+      "first_seen_at": "2026-12-11T00:27:16+00:00",
+      "source": "official Rockstar catalogue",
+      "added_to_watchlist": true
     },
     "https://store.rockstargames.com/merchandise/buy-blue-and-pink-grand-theft-auto-vi-canvas-tote": {
-      "name": "Blue and Pink Grand Theft Auto VI Canvas Tote $39.99",
-      "first_seen": "2026-12-10T22:53:10+00:00",
-      "baseline": true
+      "name": "Blue and Pink Grand Theft Auto VI Canvas Tote",
+      "first_seen_at": "2026-12-11T00:27:16+00:00",
+      "source": "official Rockstar catalogue",
+      "added_to_watchlist": true
     },
     "https://store.rockstargames.com/merchandise/buy-pink-and-blue-grand-theft-auto-vi-canvas-tote": {
-      "name": "Pink and Blue Grand Theft Auto VI Canvas Tote $39.99",
-      "first_seen": "2026-12-10T22:53:10+00:00",
-      "baseline": true
+      "name": "Pink and Blue Grand Theft Auto VI Canvas Tote",
+      "first_seen_at": "2026-12-11T00:27:16+00:00",
+      "source": "official Rockstar catalogue",
+      "added_to_watchlist": true
     },
     "https://store.rockstargames.com/merchandise/gtavi-goodtime-state-vice-city-collection": {
-      "name": "Grand Theft Auto VI: The Goodtime State – Vice City™ Collection $399.99",
-      "first_seen": "2026-12-10T22:53:10+00:00",
-      "baseline": true
+      "name": "Grand Theft Auto VI: The Goodtime State – Vice City™ Collection",
+      "first_seen_at": "2026-12-11T00:27:16+00:00",
+      "source": "official Rockstar catalogue",
+      "added_to_watchlist": true
     },
     "https://store.rockstargames.com/merchandise/buy-vice-city-manatees-plushie": {
-      "name": "Vice City™ Manatees Plushie New $39.99",
-      "first_seen": "2026-12-10T22:53:10+00:00",
-      "baseline": true
+      "name": "Vice City™ Manatees Plushie",
+      "first_seen_at": "2026-12-11T00:27:16+00:00",
+      "source": "official Rockstar catalogue",
+      "added_to_watchlist": true
     },
     "https://store.rockstargames.com/merchandise/buy-vice-city-manatees-football": {
-      "name": "Vice City™ Manatees Football New $39.99",
-      "first_seen": "2026-12-10T22:53:10+00:00",
-      "baseline": true
+      "name": "Vice City™ Manatees Football",
+      "first_seen_at": "2026-12-11T00:27:16+00:00",
+      "source": "official Rockstar catalogue",
+      "added_to_watchlist": true
     },
     "https://store.rockstargames.com/merchandise/buy-vice-city-narcos-mini-basketball-hoop": {
-      "name": "Vice City™ Narcos Mini Basketball Hoop New $79.99",
-      "first_seen": "2026-12-10T22:53:10+00:00",
-      "baseline": true
+      "name": "Vice City™ Narcos Mini Basketball Hoop",
+      "first_seen_at": "2026-12-11T00:27:16+00:00",
+      "source": "official Rockstar catalogue",
+      "added_to_watchlist": true
     },
     "https://store.rockstargames.com/merchandise/buy-vice-beach-tennis-set": {
-      "name": "Vice Beach Tennis Set New $149.99",
-      "first_seen": "2026-12-10T22:53:10+00:00",
-      "baseline": true
+      "name": "Vice Beach Tennis Set",
+      "first_seen_at": "2026-12-11T00:27:16+00:00",
+      "source": "official Rockstar catalogue",
+      "added_to_watchlist": true
     },
     "https://store.rockstargames.com/merchandise/buy-grand-theft-auto-vi-winmau-dartboard-set": {
-      "name": "Grand Theft Auto VI Winmau® Dartboard Set New $199.99",
-      "first_seen": "2026-12-10T22:53:10+00:00",
-      "baseline": true
+      "name": "Grand Theft Auto VI Winmau® Dartboard Set",
+      "first_seen_at": "2026-12-11T00:27:16+00:00",
+      "source": "official Rockstar catalogue",
+      "added_to_watchlist": true
     },
     "https://store.rockstargames.com/merchandise/buy-black-and-pink-vice-city-basketball": {
-      "name": "Black and Pink Vice City™ Basketball New $59.99",
-      "first_seen": "2026-12-10T22:53:10+00:00",
-      "baseline": true
+      "name": "Black and Pink Vice City™ Basketball",
+      "first_seen_at": "2026-12-11T00:27:16+00:00",
+      "source": "official Rockstar catalogue",
+      "added_to_watchlist": true
     },
     "https://store.rockstargames.com/merchandise/buy-i-heart-vc-baseball-bat": {
-      "name": "I Heart VC Baseball Bat New $249.99",
-      "first_seen": "2026-12-10T22:53:10+00:00",
-      "baseline": true
+      "name": "I Heart VC Baseball Bat",
+      "first_seen_at": "2026-12-11T00:27:16+00:00",
+      "source": "official Rockstar catalogue",
+      "added_to_watchlist": true
     },
     "https://store.rockstargames.com/merchandise/buy-i-heart-vice-city-bumper-sticker": {
-      "name": "I Heart Vice City™ Bumper Sticker New $2.99",
-      "first_seen": "2026-12-10T22:53:10+00:00",
-      "baseline": true
+      "name": "I Heart Vice City™ Bumper Sticker",
+      "first_seen_at": "2026-12-11T00:27:16+00:00",
+      "source": "official Rockstar catalogue",
+      "added_to_watchlist": true
     },
     "https://store.rockstargames.com/merchandise/buy-i-heart-vc-keychain": {
-      "name": "I Heart VC Keychain New $5.99",
-      "first_seen": "2026-12-10T22:53:10+00:00",
-      "baseline": true
+      "name": "I Heart VC Keychain",
+      "first_seen_at": "2026-12-11T00:27:16+00:00",
+      "source": "official Rockstar catalogue",
+      "added_to_watchlist": true
     },
     "https://store.rockstargames.com/merchandise/buy-i-heart-vc-shotglass": {
-      "name": "I Heart VC Shot Glass New $5.99",
-      "first_seen": "2026-12-10T22:53:10+00:00",
-      "baseline": true
+      "name": "I Heart VC Shot Glass",
+      "first_seen_at": "2026-12-11T00:27:16+00:00",
+      "source": "official Rockstar catalogue",
+      "added_to_watchlist": true
     },
     "https://store.rockstargames.com/merchandise/buy-macca-and-friends-mug": {
-      "name": "Macca & Friends Mug New $9.99",
-      "first_seen": "2026-12-10T22:53:10+00:00",
-      "baseline": true
+      "name": "Macca & Friends Mug",
+      "first_seen_at": "2026-12-11T00:27:16+00:00",
+      "source": "official Rockstar catalogue",
+      "added_to_watchlist": true
     },
     "https://store.rockstargames.com/merchandise/buy-local-legends-logos-enamel-pin-set": {
-      "name": "Local Legends Logos Enamel Pin Set New $39.99",
-      "first_seen": "2026-12-10T22:53:10+00:00",
-      "baseline": true
+      "name": "Local Legends Logos Enamel Pin Set",
+      "first_seen_at": "2026-12-11T00:27:16+00:00",
+      "source": "official Rockstar catalogue",
+      "added_to_watchlist": true
     },
     "https://store.rockstargames.com/merchandise/buy-macca-and-friends-magnet-set": {
-      "name": "Macca & Friends Magnet Set New $39.99",
-      "first_seen": "2026-12-10T22:53:10+00:00",
-      "baseline": true
+      "name": "Macca & Friends Magnet Set",
+      "first_seen_at": "2026-12-11T00:27:16+00:00",
+      "source": "official Rockstar catalogue",
+      "added_to_watchlist": true
     },
     "https://store.rockstargames.com/merchandise/buy-vice-beach-manatee-keychain": {
-      "name": "Vice Beach Manatee Keychain New $5.99",
-      "first_seen": "2026-12-10T22:53:10+00:00",
-      "baseline": true
+      "name": "Vice Beach Manatee Keychain",
+      "first_seen_at": "2026-12-11T00:27:16+00:00",
+      "source": "official Rockstar catalogue",
+      "added_to_watchlist": true
     },
     "https://store.rockstargames.com/merchandise/buy-grand-theft-auto-vi-vice-city-money-clip": {
-      "name": "Grand Theft Auto VI – Vice City Money Clip $24.99",
-      "first_seen": "2026-12-10T22:53:10+00:00",
-      "baseline": true
+      "name": "Grand Theft Auto VI – Vice City Money Clip",
+      "first_seen_at": "2026-12-11T00:27:16+00:00",
+      "source": "official Rockstar catalogue",
+      "added_to_watchlist": true
     },
     "https://store.rockstargames.com/merchandise/buy-grand-theft-auto-vi-vice-city-zippo-lighter": {
-      "name": "Grand Theft Auto VI – Vice City Zippo® Lighter $39.99",
-      "first_seen": "2026-12-10T22:53:10+00:00",
-      "baseline": true
+      "name": "Grand Theft Auto VI – Vice City Zippo® Lighter",
+      "first_seen_at": "2026-12-11T00:27:16+00:00",
+      "source": "official Rockstar catalogue",
+      "added_to_watchlist": true
     },
     "https://store.rockstargames.com/merchandise/buy-grand-theft-auto-vi-keychain": {
-      "name": "Grand Theft Auto VI Keychain $14.99",
-      "first_seen": "2026-12-10T22:53:10+00:00",
-      "baseline": true
+      "name": "Grand Theft Auto VI Keychain",
+      "first_seen_at": "2026-12-11T00:27:16+00:00",
+      "source": "official Rockstar catalogue",
+      "added_to_watchlist": true
     },
     "https://store.rockstargames.com/merchandise/buy-grand-theft-auto-vi-and-rockstar-games-sticker-collection": {
-      "name": "Grand Theft Auto VI and Rockstar Games Sticker Collection $9.99",
-      "first_seen": "2026-12-10T22:53:10+00:00",
-      "baseline": true
+      "name": "Grand Theft Auto VI and Rockstar Games Sticker Collection",
+      "first_seen_at": "2026-12-11T00:27:16+00:00",
+      "source": "official Rockstar catalogue",
+      "added_to_watchlist": true
     },
     "https://store.rockstargames.com/merchandise/buy-grand-theft-auto-vi-and-rockstar-games-holographic-sticker-collection": {
-      "name": "Grand Theft Auto VI and Rockstar Games Holographic Sticker Collection $4.99",
-      "first_seen": "2026-12-10T22:53:10+00:00",
-      "baseline": true
+      "name": "Grand Theft Auto VI and Rockstar Games Holographic Sticker Collection",
+      "first_seen_at": "2026-12-11T00:27:16+00:00",
+      "source": "official Rockstar catalogue",
+      "added_to_watchlist": true
     },
     "https://store.rockstargames.com/merchandise/buy-gta-vi-album-cd": {
       "name": "Grand Theft Auto VI: The Album – Exclusive CD",
-      "first_seen": "2026-12-10T22:53:10+00:00",
-      "baseline": true
+      "first_seen_at": "2026-12-11T00:27:16+00:00",
+      "source": "official Rockstar catalogue",
+      "added_to_watchlist": true
     },
     "https://store.rockstargames.com/merchandise/buy-gta-vi-album-vinyl": {
       "name": "Grand Theft Auto VI: The Album – Exclusive Vinyl",
-      "first_seen": "2026-12-10T22:53:10+00:00",
-      "baseline": true
+      "first_seen_at": "2026-12-11T00:27:16+00:00",
+      "source": "official Rockstar catalogue",
+      "added_to_watchlist": true
     },
     "https://store.rockstargames.com/merchandise/buy-gta-vi-album-standard-cd": {
       "name": "Grand Theft Auto VI: The Album - Standard CD",
-      "first_seen": "2026-12-10T22:53:10+00:00",
-      "baseline": true
+      "first_seen_at": "2026-12-11T00:27:16+00:00",
+      "source": "official Rockstar catalogue",
+      "added_to_watchlist": true
     },
     "https://store.rockstargames.com/merchandise/buy-gta-vi-album-standard-vinyl": {
       "name": "Grand Theft Auto VI: The Album - Standard Vinyl",
-      "first_seen": "2026-12-10T22:53:10+00:00",
-      "baseline": true
+      "first_seen_at": "2026-12-11T00:27:16+00:00",
+      "source": "official Rockstar catalogue",
+      "added_to_watchlist": true
     },
     "https://store.rockstargames.com/merchandise/buy-gta-vi-original-score-by-justice-triple-clear-vinyl-limited-edition": {
       "name": "Grand Theft Auto VI: Original Score by Justice - Triple Crystal Clear Vinyl (Limited Edition)",
-      "first_seen": "2026-12-10T22:53:10+00:00",
-      "baseline": true
+      "first_seen_at": "2026-12-11T00:27:16+00:00",
+      "source": "official Rockstar catalogue",
+      "added_to_watchlist": true
     },
     "https://store.rockstargames.com/merchandise/buy-gta-vi-original-score-by-justice-triple-black-vinyl": {
       "name": "Grand Theft Auto VI: Original Score by Justice - Triple Black Vinyl",
-      "first_seen": "2026-12-10T22:53:10+00:00",
-      "baseline": true
+      "first_seen_at": "2026-12-11T00:27:16+00:00",
+      "source": "official Rockstar catalogue",
+      "added_to_watchlist": true
     },
     "https://store.rockstargames.com/merchandise/buy-gta-vi-original-score-by-justice-double-cd": {
       "name": "Grand Theft Auto VI: Original Score by Justice Double CD",
-      "first_seen": "2026-12-10T22:53:10+00:00",
-      "baseline": true
+      "first_seen_at": "2026-12-11T00:27:16+00:00",
+      "source": "official Rockstar catalogue",
+      "added_to_watchlist": true
     }
   },
+  "discovery_pages": {
+    "https://store.rockstargames.com/grand-theft-auto-vi-collection": {
+      "last_success_at": "2026-12-11T00:27:16+00:00"
+    },
+    "https://store.rockstargames.com/new-arrivals": {
+      "last_success_at": "2026-12-11T00:27:16+00:00"
+    },
+    "https://store.rockstargames.com/gta-new-arrivals": {
+      "last_success_at": "2026-12-11T00:27:16+00:00"
+    }
+  },
+  "outbox": [
+    {
+      "content": "📋 **INITIAL CHECK RESULTS FOR NEWLY ADDED LISTINGS**\n• **Blue Grand Theft Auto VI Goodtime State Tee** — OUT OF STOCK — page confirms unavailable; price: not reliably listed\nhttps://store.rockstargames.com/merchandise/buy-blue-grand-theft-auto-vi-goodtime-state-tee\n• **Blue Grand Theft Auto VI Logo Tee** — OUT OF STOCK — page confirms unavailable; price: not reliably listed\nhttps://store.rockstargames.com/merchandise/buy-blue-grand-theft-auto-vi-logo-tee\n• **Blue Grand Theft Auto VI Women’s Cropped Baby Logo Tee** — OUT OF STOCK — page confirms unavailable; price: not reliably listed\nhttps://store.rockstargames.com/merchandise/buy-blue-grand-theft-auto-vi-womens-cropped-baby-logo-tee\n• **Blue Rockstar Games Logo Tee** — OUT OF STOCK — page confirms unavailable; price: not reliably listed\nhttps://store.rockstargames.com/merchandise/buy-blue-rockstar-games-logo-tee\n• **Chunkee the Manatee Shirt** — OUT OF STOCK — page confirms unavailable; price: not reliably listed\nhttps://store.rockstargames.com/merchandise/buy-chunkee-the-manatee-shirt\n• **Map product page** — IN STOCK — page confirms availability; price: $0.99\nhttps://store.rockstargames.com/merchandise/buy-double-sided-leonida-map-and-cover-art-poster\nOnly explicit page signals are reported as stock; 'not confirmed' is not sold out.",
+      "created_at": "2026-12-11T00:28:21+00:00",
+      "attempts": 0
+    },
+    {
+      "content": "📋 **INITIAL CHECK RESULTS FOR NEWLY ADDED LISTINGS**\n• **Grand Theft Auto VI and Rockstar Games Holographic Sticker Collection** — OUT OF STOCK — page confirms unavailable; price: $4.99\nhttps://store.rockstargames.com/merchandise/buy-grand-theft-auto-vi-and-rockstar-games-holographic-sticker-collection\n• **Grand Theft Auto VI and Rockstar Games Sticker Collection** — OUT OF STOCK — page confirms unavailable; price: $9.99\nhttps://store.rockstargames.com/merchandise/buy-grand-theft-auto-vi-and-rockstar-games-sticker-collection\n• **Grand Theft Auto VI Baseball Cap: Black and Pink** — OUT OF STOCK — page confirms unavailable; price: not reliably listed\nhttps://store.rockstargames.com/merchandise/buy-grand-theft-auto-vi-baseball-cap-black-and-pink\n• **Grand Theft Auto VI Baseball Cap: Blue and Pink** — OUT OF STOCK — page confirms unavailable; price: not reliably listed\nhttps://store.rockstargames.com/merchandise/buy-grand-theft-auto-vi-baseball-cap-blue-and-pink\n• **Grand Theft Auto VI Baseball Cap: Pink and Blue** — OUT OF STOCK — page confirms unavailable; price: not reliably listed\nhttps://store.rockstargames.com/merchandise/buy-grand-theft-auto-vi-baseball-cap-pink-and-blue\n• **Grand Theft Auto VI Keychain** — OUT OF STOCK — page confirms unavailable; price: $14.99\nhttps://store.rockstargames.com/merchandise/buy-grand-theft-auto-vi-keychain\nOnly explicit page signals are reported as stock; 'not confirmed' is not sold out.",
+      "created_at": "2026-12-11T00:28:21+00:00",
+      "attempts": 0
+    },
+    {
+      "content": "📋 **INITIAL CHECK RESULTS FOR NEWLY ADDED LISTINGS**\n• **Grand Theft Auto VI – Vice City Money Clip** — OUT OF STOCK — page confirms unavailable; price: $24.99\nhttps://store.rockstargames.com/merchandise/buy-grand-theft-auto-vi-vice-city-money-clip\n• **Grand Theft Auto VI – Vice City Zippo® Lighter** — OUT OF STOCK — page confirms unavailable; price: $39.99\nhttps://store.rockstargames.com/merchandise/buy-grand-theft-auto-vi-vice-city-zippo-lighter\n• **Grand Theft Auto VI Winmau® Dartboard Set** — OUT OF STOCK — page confirms unavailable; price: $199.99\nhttps://store.rockstargames.com/merchandise/buy-grand-theft-auto-vi-winmau-dartboard-set\n• **Grand Theft Auto VI: The Album – Exclusive CD** — OUT OF STOCK — page confirms unavailable; price: not reliably listed\nhttps://store.rockstargames.com/merchandise/buy-gta-vi-album-cd\n• **Grand Theft Auto VI: The Album - Standard CD** — IN STOCK — page confirms availability; price: not reliably listed\nhttps://store.rockstargames.com/merchandise/buy-gta-vi-album-standard-cd\n• **Grand Theft Auto VI: The Album - Standard Vinyl** — IN STOCK — page confirms availability; price: not reliably listed\nhttps://store.rockstargames.com/merchandise/buy-gta-vi-album-standard-vinyl\nOnly explicit page signals are reported as stock; 'not confirmed' is not sold out.",
+      "created_at": "2026-12-11T00:28:21+00:00",
+      "attempts": 0
+    },
+    {
+      "content": "📋 **INITIAL CHECK RESULTS FOR NEWLY ADDED LISTINGS**\n• **Grand Theft Auto VI: The Album – Exclusive Vinyl** — OUT OF STOCK — page confirms unavailable; price: not reliably listed\nhttps://store.rockstargames.com/merchandise/buy-gta-vi-album-vinyl\n• **Grand Theft Auto VI: Original Score by Justice Double CD** — IN STOCK — page confirms availability; price: not reliably listed\nhttps://store.rockstargames.com/merchandise/buy-gta-vi-original-score-by-justice-double-cd\n• **Grand Theft Auto VI: Original Score by Justice - Triple Black Vinyl** — PRE-ORDER — page identifies a preorder; price: not reliably listed\nhttps://store.rockstargames.com/merchandise/buy-gta-vi-original-score-by-justice-triple-black-vinyl\n• **Grand Theft Auto VI: Original Score by Justice - Triple Crystal Clear Vinyl (Limited Edition)** — PRE-ORDER — page identifies a preorder; price: not reliably listed\nhttps://store.rockstargames.com/merchandise/buy-gta-vi-original-score-by-justice-triple-clear-vinyl-limited-edition\n• **I Heart VC Baseball Bat** — OUT OF STOCK — page confirms unavailable; price: $249.99\nhttps://store.rockstargames.com/merchandise/buy-i-heart-vc-baseball-bat\n• **I Heart VC Keychain** — OUT OF STOCK — page confirms unavailable; price: $5.99\nhttps://store.rockstargames.com/merchandise/buy-i-heart-vc-keychain\nOnly explicit page signals are reported as stock; 'not confirmed' is not sold out.",
+      "created_at": "2026-12-11T00:28:21+00:00",
+      "attempts": 0
+    },
+    {
+      "content": "📋 **INITIAL CHECK RESULTS FOR NEWLY ADDED LISTINGS**\n• **I Heart VC Shot Glass** — OUT OF STOCK — page confirms unavailable; price: $5.99\nhttps://store.rockstargames.com/merchandise/buy-i-heart-vc-shotglass\n• **I Heart VC Tee** — OUT OF STOCK — page confirms unavailable; price: not reliably listed\nhttps://store.rockstargames.com/merchandise/buy-i-heart-vc-tee\n• **I Heart Vice City™ Bumper Sticker** — OUT OF STOCK — page confirms unavailable; price: $2.99\nhttps://store.rockstargames.com/merchandise/buy-i-heart-vice-city-bumper-sticker\n• **Keep Vice Nice Canvas Tote** — OUT OF STOCK — page confirms unavailable; price: $19.99\nhttps://store.rockstargames.com/merchandise/buy-keep-vice-nice-canvas-tote\n• **Local Legends Logos Enamel Pin Set** — OUT OF STOCK — page confirms unavailable; price: $39.99\nhttps://store.rockstargames.com/merchandise/buy-local-legends-logos-enamel-pin-set\n• **Macca & Friends Magnet Set** — OUT OF STOCK — page confirms unavailable; price: $39.99\nhttps://store.rockstargames.com/merchandise/buy-macca-and-friends-magnet-set\nOnly explicit page signals are reported as stock; 'not confirmed' is not sold out.",
+      "created_at": "2026-12-11T00:28:21+00:00",
+      "attempts": 0
+    },
+    {
+      "content": "📋 **INITIAL CHECK RESULTS FOR NEWLY ADDED LISTINGS**\n• **Macca & Friends Mug** — OUT OF STOCK — page confirms unavailable; price: $9.99\nhttps://store.rockstargames.com/merchandise/buy-macca-and-friends-mug\n• **Pink and Blue Grand Theft Auto VI Canvas Tote** — OUT OF STOCK — page confirms unavailable; price: $39.99\nhttps://store.rockstargames.com/merchandise/buy-pink-and-blue-grand-theft-auto-vi-canvas-tote\n• **Pink Grand Theft Auto VI Goodtime State Tee** — OUT OF STOCK — page confirms unavailable; price: not reliably listed\nhttps://store.rockstargames.com/merchandise/buy-pink-grand-theft-auto-vi-goodtime-state-tee\n• **Pink Grand Theft Auto VI Logo Tee** — OUT OF STOCK — page confirms unavailable; price: not reliably listed\nhttps://store.rockstargames.com/merchandise/buy-pink-grand-theft-auto-vi-logo-tee\n• **Pink Grand Theft Auto VI Women’s Cropped Baby Logo Tee** — OUT OF STOCK — page confirms unavailable; price: not reliably listed\nhttps://store.rockstargames.com/merchandise/buy-pink-grand-theft-auto-vi-womens-cropped-baby-logo-tee\n• **Pink Rockstar Games Logo Tee** — NOT CONFIRMED — page did not expose a reliable stock status; price: not reliably listed\nhttps://store.rockstargames.com/merchandise/buy-pink-rockstar-games-logo-tee\nOnly explicit page signals are reported as stock; 'not confirmed' is not sold out.",
+      "created_at": "2026-12-11T00:28:21+00:00",
+      "attempts": 0
+    },
+    {
+      "content": "📋 **INITIAL CHECK RESULTS FOR NEWLY ADDED LISTINGS**\n• **Rockstar Baseball Cap: Black and Pink** — OUT OF STOCK — page confirms unavailable; price: not reliably listed\nhttps://store.rockstargames.com/merchandise/buy-rockstar-baseball-cap-black-and-pink\n• **Rockstar Baseball Cap: Blue and Pink** — OUT OF STOCK — page confirms unavailable; price: not reliably listed\nhttps://store.rockstargames.com/merchandise/buy-rockstar-baseball-cap-blue-and-pink\n• **Rockstar Baseball Cap: Pink and Blue** — OUT OF STOCK — page confirms unavailable; price: not reliably listed\nhttps://store.rockstargames.com/merchandise/buy-rockstar-baseball-cap-pink-and-blue\n• **Tonal Black Grand Theft Auto VI Baby Logo Tee** — OUT OF STOCK — page confirms unavailable; price: not reliably listed\nhttps://store.rockstargames.com/merchandise/buy-tonal-black-grand-theft-auto-vi-baby-logo-tee\n• **Tonal Black Grand Theft Auto VI Logo Tee** — OUT OF STOCK — page confirms unavailable; price: not reliably listed\nhttps://store.rockstargames.com/merchandise/buy-tonal-black-grand-theft-auto-vi-logo-tee\n• **Vice Beach Hoodie** — OUT OF STOCK — page confirms unavailable; price: not reliably listed\nhttps://store.rockstargames.com/merchandise/buy-vice-beach-hoodie\nOnly explicit page signals are reported as stock; 'not confirmed' is not sold out.",
+      "created_at": "2026-12-11T00:28:21+00:00",
+      "attempts": 0
+    },
+    {
+      "content": "📋 **INITIAL CHECK RESULTS FOR NEWLY ADDED LISTINGS**\n• **Vice Beach Manatee Keychain** — OUT OF STOCK — page confirms unavailable; price: $5.99\nhttps://store.rockstargames.com/merchandise/buy-vice-beach-manatee-keychain\n• **Vice Beach Tee** — OUT OF STOCK — page confirms unavailable; price: not reliably listed\nhttps://store.rockstargames.com/merchandise/buy-vice-beach-tee\n• **Vice Beach Tennis Set** — OUT OF STOCK — page confirms unavailable; price: $149.99\nhttps://store.rockstargames.com/merchandise/buy-vice-beach-tennis-set\n• **Vice City™ Golden Bear Varsity Jacket** — NOT CONFIRMED — page did not expose a reliable stock status; price: not reliably listed\nhttps://store.rockstargames.com/merchandise/buy-vice-city-golden-bear-varsity-jacket\n• **Vice City™ Gradient Tee** — OUT OF STOCK — page confirms unavailable; price: not reliably listed\nhttps://store.rockstargames.com/merchandise/buy-vice-city-gradient-tee\n• **Vice City™ Manatees Cropped Football Jersey** — OUT OF STOCK — page confirms unavailable; price: not reliably listed\nhttps://store.rockstargames.com/merchandise/buy-vice-city-manatees-cropped-football-jersey\nOnly explicit page signals are reported as stock; 'not confirmed' is not sold out.",
+      "created_at": "2026-12-11T00:28:21+00:00",
+      "attempts": 0
+    },
+    {
+      "content": "📋 **INITIAL CHECK RESULTS FOR NEWLY ADDED LISTINGS**\n• **Vice City™ Manatees Football** — OUT OF STOCK — page confirms unavailable; price: $39.99\nhttps://store.rockstargames.com/merchandise/buy-vice-city-manatees-football\n• **Vice City™ Manatees Plushie** — OUT OF STOCK — page confirms unavailable; price: $39.99\nhttps://store.rockstargames.com/merchandise/buy-vice-city-manatees-plushie\n• **Vice City™ Manatees Starter Jacket** — OUT OF STOCK — page confirms unavailable; price: not reliably listed\nhttps://store.rockstargames.com/merchandise/buy-vice-city-manatees-starter-jacket\n• **Vice City™ Narcos Mini Basketball Hoop** — OUT OF STOCK — page confirms unavailable; price: $79.99\nhttps://store.rockstargames.com/merchandise/buy-vice-city-narcos-mini-basketball-hoop\n• **Vice City™ Varsity Hoodie** — OUT OF STOCK — page confirms unavailable; price: not reliably listed\nhttps://store.rockstargames.com/merchandise/buy-vice-city-varsity-hoodie\n• **Vice City™ Varsity Tee** — OUT OF STOCK — page confirms unavailable; price: not reliably listed\nhttps://store.rockstargames.com/merchandise/buy-vice-city-varsity-tee\nOnly explicit page signals are reported as stock; 'not confirmed' is not sold out.",
+      "created_at": "2026-12-11T00:28:21+00:00",
+      "attempts": 0
+    },
+    {
+      "content": "📋 **INITIAL CHECK RESULTS FOR NEWLY ADDED LISTINGS**\n• **Women’s Baddie Tee** — OUT OF STOCK — page confirms unavailable; price: not reliably listed\nhttps://store.rockstargames.com/merchandise/buy-womens-baddie-tee\n• **Grand Theft Auto VI: The Goodtime State – Vice City™ Collection** — IN STOCK — page confirms availability; price: $399.99\nhttps://store.rockstargames.com/merchandise/gtavi-goodtime-state-vice-city-collection\nOnly explicit page signals are reported as stock; 'not confirmed' is not sold out.",
+      "created_at": "2026-12-11T00:28:21+00:00",
+      "attempts": 0
+    }
+  ],
+  "last_heartbeat_at": "2026-12-11T00:27:16+00:00",
   "run_count": 19,
   "last_run_at": "2026-12-11T00:19:21+00:00",
   "last_run_successes": 3,
