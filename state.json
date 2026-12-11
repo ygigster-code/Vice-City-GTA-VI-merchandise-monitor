@@ -14,7 +14,7 @@
       "availability": "out_of_stock",
       "price": null,
       "currency": null,
-      "price_note": "The page exposed multiple or ambiguous prices (USD); no single store price was guessed.",
+      "price_note": "The page exposed multiple or ambiguous prices (AUD, CAD); no single store price was guessed.",
       "image_url": "https://images.ctfassets.net/h1rqp7q66d54/4jSi6pl1UaL7925SCmWtcq/811f940d220feed71c86606de355ab00/RockstarStore_Manatees_Jersey_01.jpg",
       "variants": [],
       "availability_history": [
@@ -27,8 +27,8 @@
     },
     "https://store.rockstargames.com/merchandise/buy-vice-city-manatees-snapback-hat": {
       "availability": "out_of_stock",
-      "price": "29.99",
-      "currency": "USD",
+      "price": "42.99",
+      "currency": "CAD",
       "price_note": null,
       "image_url": "https://images.ctfassets.net/h1rqp7q66d54/5IfZGcjyggQS6CEJqweX5X/cec2fe85c455e6a19ea8919ba05405d1/RockstarStore_Manatees_Hat_01.jpg",
       "variants": [],
@@ -43,6 +43,11 @@
           "price": "29.99",
           "currency": "USD",
           "observed_at": "2026-12-11T00:27:21+00:00"
+        },
+        {
+          "price": "42.99",
+          "currency": "CAD",
+          "observed_at": "2026-12-11T03:19:19+00:00"
         }
       ]
     },
@@ -50,7 +55,7 @@
       "availability": "out_of_stock",
       "price": null,
       "currency": null,
-      "price_note": "The page exposed multiple or ambiguous prices (USD); no single store price was guessed.",
+      "price_note": "The page exposed multiple or ambiguous prices (AUD, CAD); no single store price was guessed.",
       "image_url": "https://images.ctfassets.net/h1rqp7q66d54/2M1z7BKu2NHscQty5mQoY9/88be3a383e348048a3d38cc9b16a4d65/RockstarStore_2026_TShirt_8_Front.jpg",
       "variants": [],
       "availability_history": [
@@ -63,8 +68,8 @@
     },
     "https://store.rockstargames.com/merchandise/buy-black-and-pink-vice-city-basketball": {
       "availability": "out_of_stock",
-      "price": "59.99",
-      "currency": "USD",
+      "price": "85.99",
+      "currency": "CAD",
       "price_note": null,
       "image_url": "https://images.ctfassets.net/h1rqp7q66d54/6DNgJYFumJMd9VeS9IW2hm/156e56686f37c9499dce91e315ea433f/RockstarStore_Basketball_01.jpg",
       "variants": [],
@@ -79,6 +84,11 @@
           "price": "59.99",
           "currency": "USD",
           "observed_at": "2026-12-11T00:27:23+00:00"
+        },
+        {
+          "price": "85.99",
+          "currency": "CAD",
+          "observed_at": "2026-12-11T03:19:21+00:00"
         }
       ]
     },
@@ -86,7 +96,7 @@
       "availability": "out_of_stock",
       "price": null,
       "currency": null,
-      "price_note": "The page exposed multiple or ambiguous prices (USD); no single store price was guessed.",
+      "price_note": "The page exposed multiple or ambiguous prices (AUD, CAD); no single store price was guessed.",
       "image_url": "https://images.ctfassets.net/h1rqp7q66d54/1ZFI0pVa2Ehnl8f4LtfPW3/d86d4788bb63d0450ec830279a7b0fab/RockstarStore_2026_TShirt_9_Front.jpg",
       "variants": [],
       "availability_history": [
@@ -101,7 +111,7 @@
       "availability": "out_of_stock",
       "price": null,
       "currency": null,
-      "price_note": "The page exposed multiple or ambiguous prices (USD); no single store price was guessed.",
+      "price_note": "The page exposed multiple or ambiguous prices (AUD, CAD); no single store price was guessed.",
       "image_url": "https://images.ctfassets.net/h1rqp7q66d54/4WK6eQvEN0qR6gRRurXPIl/39df9ab00818e07898a3e84f618117f1/RockstarStore_2026_TShirt_10_Front.jpg",
       "variants": [],
       "availability_history": [
@@ -116,7 +126,7 @@
       "availability": "out_of_stock",
       "price": null,
       "currency": null,
-      "price_note": "The page exposed multiple or ambiguous prices (USD); no single store price was guessed.",
+      "price_note": "The page exposed multiple or ambiguous prices (AUD, CAD); no single store price was guessed.",
       "image_url": "https://images.ctfassets.net/h1rqp7q66d54/1PXz8WmN5cRotUF8tJ5jO9/234891985abd70081cc68f3df2e18833/RockstarStore_2026_TShirt_11_Front.jpg",
       "variants": [],
       "availability_history": [
@@ -131,7 +141,7 @@
       "availability": "out_of_stock",
       "price": null,
       "currency": null,
-      "price_note": "The page exposed multiple or ambiguous prices (USD); no single store price was guessed.",
+      "price_note": "The page exposed multiple or ambiguous prices (AUD, CAD); no single store price was guessed.",
       "image_url": "https://images.ctfassets.net/h1rqp7q66d54/3yGKFUQpAw8FFh7Su63Sg3/2bd69a806adc2cf4499d90e6487e1cad/RockstarStore_2026_TShirt_7_Front.jpg",
       "variants": [],
       "availability_history": [
@@ -144,8 +154,8 @@
     },
     "https://store.rockstargames.com/merchandise/buy-blue-and-pink-grand-theft-auto-vi-canvas-tote": {
       "availability": "out_of_stock",
-      "price": "39.99",
-      "currency": "USD",
+      "price": "53.49",
+      "currency": "CAD",
       "price_note": null,
       "image_url": "https://images.ctfassets.net/h1rqp7q66d54/3ksva9YKcUnEMDKnGs8dWC/6ff4f363135cdf0ed96c71f68ed615bb/RockstarStore_2026_ToteBag_2_Front.jpg",
       "variants": [],
@@ -160,6 +170,11 @@
           "price": "39.99",
           "currency": "USD",
           "observed_at": "2026-12-11T00:27:28+00:00"
+        },
+        {
+          "price": "53.49",
+          "currency": "CAD",
+          "observed_at": "2026-12-11T03:19:27+00:00"
         }
       ]
     },
@@ -167,7 +182,7 @@
       "availability": "out_of_stock",
       "price": null,
       "currency": null,
-      "price_note": "The page exposed multiple or ambiguous prices (USD); no single store price was guessed.",
+      "price_note": "The page exposed multiple or ambiguous prices (AUD, CAD); no single store price was guessed.",
       "image_url": "https://images.ctfassets.net/h1rqp7q66d54/6C9iZj9ZfCR3arK1XG4uIF/09253ad1c48b86e9d431d8a83a86ede9/RockstarStore_2026_TShirt_1_Front.jpg",
       "variants": [],
       "availability_history": [
@@ -182,7 +197,7 @@
       "availability": "out_of_stock",
       "price": null,
       "currency": null,
-      "price_note": "The page exposed multiple or ambiguous prices (USD); no single store price was guessed.",
+      "price_note": "The page exposed multiple or ambiguous prices (AUD, CAD); no single store price was guessed.",
       "image_url": "https://images.ctfassets.net/h1rqp7q66d54/1onP2miVCsbOlGwFkaiRy2/902f8a143c702ca32ee765c6b2237e06/RockstarStore_2026_TShirt_6_Front.jpg",
       "variants": [],
       "availability_history": [
@@ -197,7 +212,7 @@
       "availability": "out_of_stock",
       "price": null,
       "currency": null,
-      "price_note": "The page exposed multiple or ambiguous prices (USD); no single store price was guessed.",
+      "price_note": "The page exposed multiple or ambiguous prices (AUD, CAD); no single store price was guessed.",
       "image_url": "https://images.ctfassets.net/h1rqp7q66d54/3TtcixPZZE0Y1BXzs3ZpRW/42c1d5706dadf7a9c6928d6f40970360/RockstarStore_2026_TShirt_12_Front.jpg",
       "variants": [],
       "availability_history": [
@@ -212,7 +227,7 @@
       "availability": "out_of_stock",
       "price": null,
       "currency": null,
-      "price_note": "The page exposed multiple or ambiguous prices (USD); no single store price was guessed.",
+      "price_note": "The page exposed multiple or ambiguous prices (AUD, CAD); no single store price was guessed.",
       "image_url": "https://images.ctfassets.net/h1rqp7q66d54/4ovJjiazPRaDEK4SuPg0EU/fa9139276f4fa579b5818156f368be65/RockstarStore_2026_TShirt_3_Front.jpg",
       "variants": [],
       "availability_history": [
@@ -227,7 +242,7 @@
       "availability": "out_of_stock",
       "price": null,
       "currency": null,
-      "price_note": "The page exposed multiple or ambiguous prices (USD); no single store price was guessed.",
+      "price_note": "The page exposed multiple or ambiguous prices (AUD, CAD); no single store price was guessed.",
       "image_url": "https://images.ctfassets.net/h1rqp7q66d54/4dxTf4ljp4qSEcik5iAhb9/1e46a2eabe817f6d518db14021207cc8/RockstarStore_TShirt_Chunkee_01.jpg",
       "variants": [],
       "availability_history": [
@@ -241,7 +256,7 @@
     "https://store.rockstargames.com/merchandise/buy-double-sided-leonida-map-and-cover-art-poster": {
       "availability": "in_stock",
       "price": "0.99",
-      "currency": "USD",
+      "currency": "CAD",
       "price_note": null,
       "image_url": "https://images.ctfassets.net/h1rqp7q66d54/xlaBFIm9tmMsj2O4fP1J6/9053ea3034165e8f123475806e7f016f/RockstarStore_Map_01.jpg",
       "variants": [],
@@ -256,13 +271,18 @@
           "price": "0.99",
           "currency": "USD",
           "observed_at": "2026-12-11T00:27:33+00:00"
+        },
+        {
+          "price": "0.99",
+          "currency": "CAD",
+          "observed_at": "2026-12-11T03:19:32+00:00"
         }
       ]
     },
     "https://store.rockstargames.com/merchandise/buy-grand-theft-auto-vi-and-rockstar-games-holographic-sticker-collection": {
       "availability": "out_of_stock",
-      "price": "4.99",
-      "currency": "USD",
+      "price": "7.99",
+      "currency": "CAD",
       "price_note": null,
       "image_url": "https://images.ctfassets.net/h1rqp7q66d54/2hkJ1Ze40XQpisz2l5wVsi/64e690224f9134f790d713d79a419111/RockstarStore_2026_Stickers_Group_2.jpg",
       "variants": [],
@@ -277,13 +297,18 @@
           "price": "4.99",
           "currency": "USD",
           "observed_at": "2026-12-11T00:27:34+00:00"
+        },
+        {
+          "price": "7.99",
+          "currency": "CAD",
+          "observed_at": "2026-12-11T03:19:33+00:00"
         }
       ]
     },
     "https://store.rockstargames.com/merchandise/buy-grand-theft-auto-vi-and-rockstar-games-sticker-collection": {
       "availability": "out_of_stock",
-      "price": "9.99",
-      "currency": "USD",
+      "price": "12.99",
+      "currency": "CAD",
       "price_note": null,
       "image_url": "https://images.ctfassets.net/h1rqp7q66d54/705Qmswsq5bmm76VjZeIOr/f07948e38fc54d4d9ab6042b48663175/RockstarStore_2026_Stickers_Group_1.jpg",
       "variants": [],
@@ -298,6 +323,11 @@
           "price": "9.99",
           "currency": "USD",
           "observed_at": "2026-12-11T00:27:35+00:00"
+        },
+        {
+          "price": "12.99",
+          "currency": "CAD",
+          "observed_at": "2026-12-11T03:19:34+00:00"
         }
       ]
     },
@@ -305,7 +335,7 @@
       "availability": "out_of_stock",
       "price": null,
       "currency": null,
-      "price_note": "The page exposed multiple or ambiguous prices (USD); no single store price was guessed.",
+      "price_note": "The page exposed multiple or ambiguous prices (AUD, CAD); no single store price was guessed.",
       "image_url": "https://images.ctfassets.net/h1rqp7q66d54/7loZBpivaMj99DL5twdCJh/ef1d49a0be0ba1ba7b1a779577c74c48/RockstarStore_2026_VI_Hat_1_Front.jpg",
       "variants": [],
       "availability_history": [
@@ -320,7 +350,7 @@
       "availability": "out_of_stock",
       "price": null,
       "currency": null,
-      "price_note": "The page exposed multiple or ambiguous prices (USD); no single store price was guessed.",
+      "price_note": "The page exposed multiple or ambiguous prices (AUD, CAD); no single store price was guessed.",
       "image_url": "https://images.ctfassets.net/h1rqp7q66d54/6o0h5EvADmBMeBN7KSPfpf/2bb5fb607f2e253a34dc52041f77eb2b/RockstarStore_2026_VI_Hat_2_Front.jpg",
       "variants": [],
       "availability_history": [
@@ -335,7 +365,7 @@
       "availability": "out_of_stock",
       "price": null,
       "currency": null,
-      "price_note": "The page exposed multiple or ambiguous prices (USD); no single store price was guessed.",
+      "price_note": "The page exposed multiple or ambiguous prices (AUD, CAD); no single store price was guessed.",
       "image_url": "https://images.ctfassets.net/h1rqp7q66d54/5xMdGdtaS50Ocsiyw6Maa0/15766fe7b3f96a71d110f6dab00d8182/RockstarStore_2026_VI_Hat_3_Front.jpg",
       "variants": [],
       "availability_history": [
@@ -348,8 +378,8 @@
     },
     "https://store.rockstargames.com/merchandise/buy-grand-theft-auto-vi-keychain": {
       "availability": "out_of_stock",
-      "price": "14.99",
-      "currency": "USD",
+      "price": "21.99",
+      "currency": "CAD",
       "price_note": null,
       "image_url": "https://images.ctfassets.net/h1rqp7q66d54/1rhAWaEURkF0LRW8GRAmCJ/86a84f57da81bfa136e6330213e2371a/RockstarStore_2026_Keychain_2.jpg",
       "variants": [],
@@ -364,13 +394,18 @@
           "price": "14.99",
           "currency": "USD",
           "observed_at": "2026-12-11T00:27:39+00:00"
+        },
+        {
+          "price": "21.99",
+          "currency": "CAD",
+          "observed_at": "2026-12-11T03:19:38+00:00"
         }
       ]
     },
     "https://store.rockstargames.com/merchandise/buy-grand-theft-auto-vi-vice-city-money-clip": {
       "availability": "out_of_stock",
-      "price": "24.99",
-      "currency": "USD",
+      "price": "35.99",
+      "currency": "CAD",
       "price_note": null,
       "image_url": "https://images.ctfassets.net/h1rqp7q66d54/4HaKufMoFz4BY7MjQ7cMLC/4c01c7b11e17061591bc902bde22ebff/RockstarStore_2026_MoneyClip_1.jpg",
       "variants": [],
@@ -385,13 +420,18 @@
           "price": "24.99",
           "currency": "USD",
           "observed_at": "2026-12-11T00:27:40+00:00"
+        },
+        {
+          "price": "35.99",
+          "currency": "CAD",
+          "observed_at": "2026-12-11T03:19:38+00:00"
         }
       ]
     },
     "https://store.rockstargames.com/merchandise/buy-grand-theft-auto-vi-vice-city-zippo-lighter": {
       "availability": "out_of_stock",
-      "price": "39.99",
-      "currency": "USD",
+      "price": "56.99",
+      "currency": "CAD",
       "price_note": null,
       "image_url": "https://images.ctfassets.net/h1rqp7q66d54/1QICgusPyOdl6o8NMzrsDw/43b170858a858e1577c6b215dd703870/RockstarStore_2026_Lighter_1.jpg",
       "variants": [],
@@ -406,13 +446,18 @@
           "price": "39.99",
           "currency": "USD",
           "observed_at": "2026-12-11T00:27:41+00:00"
+        },
+        {
+          "price": "56.99",
+          "currency": "CAD",
+          "observed_at": "2026-12-11T03:19:39+00:00"
         }
       ]
     },
     "https://store.rockstargames.com/merchandise/buy-grand-theft-auto-vi-winmau-dartboard-set": {
       "availability": "out_of_stock",
-      "price": "199.99",
-      "currency": "USD",
+      "price": "285.99",
+      "currency": "CAD",
       "price_note": null,
       "image_url": "https://images.ctfassets.net/h1rqp7q66d54/6NOCjE13RB4cOWkpjw99ja/ec144c4212093591d89ef80d951c3aeb/RockstarStore_Dartboard_01.jpg",
       "variants": [],
@@ -427,6 +472,11 @@
           "price": "199.99",
           "currency": "USD",
           "observed_at": "2026-12-11T00:27:42+00:00"
+        },
+        {
+          "price": "285.99",
+          "currency": "CAD",
+          "observed_at": "2026-12-11T03:19:40+00:00"
         }
       ]
     },
@@ -537,8 +587,8 @@
     },
     "https://store.rockstargames.com/merchandise/buy-i-heart-vc-baseball-bat": {
       "availability": "out_of_stock",
-      "price": "249.99",
-      "currency": "USD",
+      "price": "357.99",
+      "currency": "CAD",
       "price_note": null,
       "image_url": "https://images.ctfassets.net/h1rqp7q66d54/Uua8wFjq4rKtKD12A2Xk6/96d0e9cb04d6cc93b829d952bfd91b61/RockstarStore_BaseballBat_01.jpg",
       "variants": [],
@@ -553,13 +603,18 @@
           "price": "249.99",
           "currency": "USD",
           "observed_at": "2026-12-11T00:27:50+00:00"
+        },
+        {
+          "price": "357.99",
+          "currency": "CAD",
+          "observed_at": "2026-12-11T03:19:48+00:00"
         }
       ]
     },
     "https://store.rockstargames.com/merchandise/buy-i-heart-vc-keychain": {
       "availability": "out_of_stock",
-      "price": "5.99",
-      "currency": "USD",
+      "price": "8.99",
+      "currency": "CAD",
       "price_note": null,
       "image_url": "https://images.ctfassets.net/h1rqp7q66d54/Q4WlMqv4hj2CfhvMNB3Ue/c52f2f5117ea12074902bee1219c6115/RockstarStore_Keychain_HeartVC_01.jpg",
       "variants": [],
@@ -574,13 +629,18 @@
           "price": "5.99",
           "currency": "USD",
           "observed_at": "2026-12-11T00:27:51+00:00"
+        },
+        {
+          "price": "8.99",
+          "currency": "CAD",
+          "observed_at": "2026-12-11T03:19:48+00:00"
         }
       ]
     },
     "https://store.rockstargames.com/merchandise/buy-i-heart-vc-shotglass": {
       "availability": "out_of_stock",
-      "price": "5.99",
-      "currency": "USD",
+      "price": "8.99",
+      "currency": "CAD",
       "price_note": null,
       "image_url": "https://images.ctfassets.net/h1rqp7q66d54/7vaU153EzCcTE1xvGACHFq/22a7f51ab8461c2e12265ee89b200d41/RockstarStore_ShotGlass_01.jpg",
       "variants": [],
@@ -595,6 +655,11 @@
           "price": "5.99",
           "currency": "USD",
           "observed_at": "2026-12-11T00:27:52+00:00"
+        },
+        {
+          "price": "8.99",
+          "currency": "CAD",
+          "observed_at": "2026-12-11T03:19:49+00:00"
         }
       ]
     },
@@ -602,7 +667,7 @@
       "availability": "out_of_stock",
       "price": null,
       "currency": null,
-      "price_note": "The page exposed multiple or ambiguous prices (USD); no single store price was guessed.",
+      "price_note": "The page exposed multiple or ambiguous prices (AUD, CAD); no single store price was guessed.",
       "image_url": "https://images.ctfassets.net/h1rqp7q66d54/3tyoZhvdFD2jimaoXQost6/2d41ad20d2902d30cfe655750387b024/RockstarStore_TShirt_HeartVC_01.jpg",
       "variants": [],
       "availability_history": [
@@ -615,8 +680,8 @@
     },
     "https://store.rockstargames.com/merchandise/buy-i-heart-vice-city-bumper-sticker": {
       "availability": "out_of_stock",
-      "price": "2.99",
-      "currency": "USD",
+      "price": "4.99",
+      "currency": "CAD",
       "price_note": null,
       "image_url": "https://images.ctfassets.net/h1rqp7q66d54/7jn5LO2GvDNNJ6HsgvnDde/b62ce7d287e616d6a0dac22a8f10ece3/RockstarStore_Sticker.jpg",
       "variants": [],
@@ -631,13 +696,18 @@
           "price": "2.99",
           "currency": "USD",
           "observed_at": "2026-12-11T00:27:54+00:00"
+        },
+        {
+          "price": "4.99",
+          "currency": "CAD",
+          "observed_at": "2026-12-11T03:19:51+00:00"
         }
       ]
     },
     "https://store.rockstargames.com/merchandise/buy-keep-vice-nice-canvas-tote": {
       "availability": "out_of_stock",
-      "price": "19.99",
-      "currency": "USD",
+      "price": "28.99",
+      "currency": "CAD",
       "price_note": null,
       "image_url": "https://images.ctfassets.net/h1rqp7q66d54/5evP4HbKSM9HdDvoGmoqi0/a588fccc82574f96cf9b7b62e8069bf6/RockstarStore_Tote_01.jpg",
       "variants": [],
@@ -652,13 +722,18 @@
           "price": "19.99",
           "currency": "USD",
           "observed_at": "2026-12-11T00:27:55+00:00"
+        },
+        {
+          "price": "28.99",
+          "currency": "CAD",
+          "observed_at": "2026-12-11T03:19:52+00:00"
         }
       ]
     },
     "https://store.rockstargames.com/merchandise/buy-local-legends-logos-enamel-pin-set": {
       "availability": "out_of_stock",
-      "price": "39.99",
-      "currency": "USD",
+      "price": "56.99",
+      "currency": "CAD",
       "price_note": null,
       "image_url": "https://images.ctfassets.net/h1rqp7q66d54/6ryyF8wZRYVCr75cVrDO3L/c3ec29a03d0e2d59616eb5bd3a1c7ebb/RockstarStore_Pins_01.jpg",
       "variants": [],
@@ -673,13 +748,18 @@
           "price": "39.99",
           "currency": "USD",
           "observed_at": "2026-12-11T00:27:55+00:00"
+        },
+        {
+          "price": "56.99",
+          "currency": "CAD",
+          "observed_at": "2026-12-11T03:19:53+00:00"
         }
       ]
     },
     "https://store.rockstargames.com/merchandise/buy-macca-and-friends-magnet-set": {
       "availability": "out_of_stock",
-      "price": "39.99",
-      "currency": "USD",
+      "price": "56.99",
+      "currency": "CAD",
       "price_note": null,
       "image_url": "https://images.ctfassets.net/h1rqp7q66d54/4QdDBz4ejcVtcY9swVX84g/ffd72ed79230f8f1879a36b3323106a2/RockstarStore_Magnets_01.jpg",
       "variants": [],
@@ -694,13 +774,18 @@
           "price": "39.99",
           "currency": "USD",
           "observed_at": "2026-12-11T00:27:56+00:00"
+        },
+        {
+          "price": "56.99",
+          "currency": "CAD",
+          "observed_at": "2026-12-11T03:19:54+00:00"
         }
       ]
     },
     "https://store.rockstargames.com/merchandise/buy-macca-and-friends-mug": {
       "availability": "out_of_stock",
-      "price": "9.99",
-      "currency": "USD",
+      "price": "14.99",
+      "currency": "CAD",
       "price_note": null,
       "image_url": "https://images.ctfassets.net/h1rqp7q66d54/6Vlx0BorKJexVmQSfPo42i/903dc6da0e11c942d4c6305ca0cb2b31/RockstarStore_Mug_01.jpg",
       "variants": [],
@@ -715,13 +800,18 @@
           "price": "9.99",
           "currency": "USD",
           "observed_at": "2026-12-11T00:27:57+00:00"
+        },
+        {
+          "price": "14.99",
+          "currency": "CAD",
+          "observed_at": "2026-12-11T03:19:55+00:00"
         }
       ]
     },
     "https://store.rockstargames.com/merchandise/buy-pink-and-blue-grand-theft-auto-vi-canvas-tote": {
       "availability": "out_of_stock",
-      "price": "39.99",
-      "currency": "USD",
+      "price": "53.49",
+      "currency": "CAD",
       "price_note": null,
       "image_url": "https://images.ctfassets.net/h1rqp7q66d54/3baQNb1dgtOD7ZmqB3E3tU/d60e1750a81be022db3e7032828b3d4f/RockstarStore_2026_ToteBag_1_Front.jpg",
       "variants": [],
@@ -736,6 +826,11 @@
           "price": "39.99",
           "currency": "USD",
           "observed_at": "2026-12-11T00:27:58+00:00"
+        },
+        {
+          "price": "53.49",
+          "currency": "CAD",
+          "observed_at": "2026-12-11T03:19:56+00:00"
         }
       ]
     },
@@ -743,7 +838,7 @@
       "availability": "out_of_stock",
       "price": null,
       "currency": null,
-      "price_note": "The page exposed multiple or ambiguous prices (USD); no single store price was guessed.",
+      "price_note": "The page exposed multiple or ambiguous prices (AUD, CAD); no single store price was guessed.",
       "image_url": "https://images.ctfassets.net/h1rqp7q66d54/3ElkYS5tZtaBu7QxHXNwvZ/8b2323713823d9f851b278b15ebd123d/RockstarStore_2026_TShirt_2_Front.jpg",
       "variants": [],
       "availability_history": [
@@ -758,7 +853,7 @@
       "availability": "out_of_stock",
       "price": null,
       "currency": null,
-      "price_note": "The page exposed multiple or ambiguous prices (USD); no single store price was guessed.",
+      "price_note": "The page exposed multiple or ambiguous prices (AUD, CAD); no single store price was guessed.",
       "image_url": "https://images.ctfassets.net/h1rqp7q66d54/6GHHI4EH67yU8Ywo5cdZzN/77a2372c37654d66016a2ec4e3f592d0/RockstarStore_2026_TShirt_5_Front.jpg",
       "variants": [],
       "availability_history": [
@@ -773,7 +868,7 @@
       "availability": "out_of_stock",
       "price": null,
       "currency": null,
-      "price_note": "The page exposed multiple or ambiguous prices (USD); no single store price was guessed.",
+      "price_note": "The page exposed multiple or ambiguous prices (AUD, CAD); no single store price was guessed.",
       "image_url": "https://images.ctfassets.net/h1rqp7q66d54/1EwvTM0A5FEDElPDRA7Qku/943a627da3abe065ad95edcd9a2d0f47/RockstarStore_2026_TShirt_13_Front.jpg",
       "variants": [],
       "availability_history": [
@@ -788,7 +883,7 @@
       "availability": "unknown",
       "price": null,
       "currency": null,
-      "price_note": "The page exposed multiple or ambiguous prices (USD); no single store price was guessed.",
+      "price_note": "The page exposed multiple or ambiguous prices (AUD, CAD); no single store price was guessed.",
       "image_url": "https://images.ctfassets.net/h1rqp7q66d54/2Cn6nXAnj164CEzUBpVcgU/b6fa21b70ae5961c1f2f4dd286a9a775/RockstarStore_2026_TShirt_4_Front.jpg",
       "variants": [],
       "availability_history": [],
@@ -798,7 +893,7 @@
       "availability": "out_of_stock",
       "price": null,
       "currency": null,
-      "price_note": "The page exposed multiple or ambiguous prices (USD); no single store price was guessed.",
+      "price_note": "The page exposed multiple or ambiguous prices (AUD, CAD); no single store price was guessed.",
       "image_url": "https://images.ctfassets.net/h1rqp7q66d54/3kGo0tUlBnAIZ5Zx207nTH/9c7690645e8b66df494c7740ba835502/RockstarStore_2026_Rstar_Hat_1_Front.jpg",
       "variants": [],
       "availability_history": [
@@ -813,7 +908,7 @@
       "availability": "out_of_stock",
       "price": null,
       "currency": null,
-      "price_note": "The page exposed multiple or ambiguous prices (USD); no single store price was guessed.",
+      "price_note": "The page exposed multiple or ambiguous prices (AUD, CAD); no single store price was guessed.",
       "image_url": "https://images.ctfassets.net/h1rqp7q66d54/7o20nBcAMfQHmrDOrI46sg/fb672f5725966a37b380212cd76cc625/RockstarStore_2026_Rstar_Hat_2_Front.jpg",
       "variants": [],
       "availability_history": [
@@ -828,7 +923,7 @@
       "availability": "out_of_stock",
       "price": null,
       "currency": null,
-      "price_note": "The page exposed multiple or ambiguous prices (USD); no single store price was guessed.",
+      "price_note": "The page exposed multiple or ambiguous prices (AUD, CAD); no single store price was guessed.",
       "image_url": "https://images.ctfassets.net/h1rqp7q66d54/13KIak5bGjQG6Fn9RrTtmU/3f241c07868a3fb1cc710f4ab88ac40d/RockstarStore_2026_Rstar_Hat_3_Front.jpg",
       "variants": [],
       "availability_history": [
@@ -843,7 +938,7 @@
       "availability": "out_of_stock",
       "price": null,
       "currency": null,
-      "price_note": "The page exposed multiple or ambiguous prices (USD); no single store price was guessed.",
+      "price_note": "The page exposed multiple or ambiguous prices (AUD, CAD); no single store price was guessed.",
       "image_url": "https://images.ctfassets.net/h1rqp7q66d54/1v0KERvFnmPYFl62jtkrLo/8cc5cc44a545929ab312b29b4300df06/RockstarStore_TShirt_Tonal_Baby_01.jpg",
       "variants": [],
       "availability_history": [
@@ -858,7 +953,7 @@
       "availability": "out_of_stock",
       "price": null,
       "currency": null,
-      "price_note": "The page exposed multiple or ambiguous prices (USD); no single store price was guessed.",
+      "price_note": "The page exposed multiple or ambiguous prices (AUD, CAD); no single store price was guessed.",
       "image_url": "https://images.ctfassets.net/h1rqp7q66d54/4Hy4vUCR3n4Aw7rHQQeAj7/a044d2319ecf7040c683191f53feed8e/RockstarStore_TShirt_Tonal_01.jpg",
       "variants": [],
       "availability_history": [
@@ -873,7 +968,7 @@
       "availability": "out_of_stock",
       "price": null,
       "currency": null,
-      "price_note": "The page exposed multiple or ambiguous prices (USD); no single store price was guessed.",
+      "price_note": "The page exposed multiple or ambiguous prices (AUD, CAD); no single store price was guessed.",
       "image_url": "https://images.ctfassets.net/h1rqp7q66d54/f1oj9325sGlhFjLNvHfPh/8412821373f8fade8469d92cb5e9e6f4/RockstarStore_Hoodie_ViceBeach_01.jpg",
       "variants": [],
       "availability_history": [
@@ -886,8 +981,8 @@
     },
     "https://store.rockstargames.com/merchandise/buy-vice-beach-manatee-keychain": {
       "availability": "out_of_stock",
-      "price": "5.99",
-      "currency": "USD",
+      "price": "8.99",
+      "currency": "CAD",
       "price_note": null,
       "image_url": "https://images.ctfassets.net/h1rqp7q66d54/4LgK9Uq2QiUb5nDYvYQm4p/af8bbf0f7ee4216595667da3886af4ba/RockstarStore_Keychain_ViceBeach_01.jpg",
       "variants": [],
@@ -902,6 +997,11 @@
           "price": "5.99",
           "currency": "USD",
           "observed_at": "2026-12-11T00:28:09+00:00"
+        },
+        {
+          "price": "8.99",
+          "currency": "CAD",
+          "observed_at": "2026-12-11T03:20:06+00:00"
         }
       ]
     },
@@ -909,7 +1009,7 @@
       "availability": "out_of_stock",
       "price": null,
       "currency": null,
-      "price_note": "The page exposed multiple or ambiguous prices (USD); no single store price was guessed.",
+      "price_note": "The page exposed multiple or ambiguous prices (AUD, CAD); no single store price was guessed.",
       "image_url": "https://images.ctfassets.net/h1rqp7q66d54/2XBqH6DSGdqWq0PUDOvrXf/de722518e17b85e7fe28ba0fcb950908/RockstarStore_TShirt_ViceBeach_01.jpg",
       "variants": [],
       "availability_history": [
@@ -922,8 +1022,8 @@
     },
     "https://store.rockstargames.com/merchandise/buy-vice-beach-tennis-set": {
       "availability": "out_of_stock",
-      "price": "149.99",
-      "currency": "USD",
+      "price": "214.99",
+      "currency": "CAD",
       "price_note": null,
       "image_url": "https://images.ctfassets.net/h1rqp7q66d54/3tKdSdaNybLt5MLWf1BMzG/92b3c0d645d96e527fe3610959b2b040/RockstarStore_BeachTennis_01.jpg",
       "variants": [],
@@ -938,6 +1038,11 @@
           "price": "149.99",
           "currency": "USD",
           "observed_at": "2026-12-11T00:28:11+00:00"
+        },
+        {
+          "price": "214.99",
+          "currency": "CAD",
+          "observed_at": "2026-12-11T03:20:08+00:00"
         }
       ]
     },
@@ -945,7 +1050,7 @@
       "availability": "unknown",
       "price": null,
       "currency": null,
-      "price_note": "The page exposed multiple or ambiguous prices (USD); no single store price was guessed.",
+      "price_note": "The page exposed multiple or ambiguous prices (AUD, CAD); no single store price was guessed.",
       "image_url": "https://images.ctfassets.net/h1rqp7q66d54/7rb3JwwcPBrYQKdRIEslxg/08615f834bfaeffe4a7554cc7f87d4aa/RockstarStore_VarsityJacket_01.jpg",
       "variants": [],
       "availability_history": [],
@@ -955,7 +1060,7 @@
       "availability": "out_of_stock",
       "price": null,
       "currency": null,
-      "price_note": "The page exposed multiple or ambiguous prices (USD); no single store price was guessed.",
+      "price_note": "The page exposed multiple or ambiguous prices (AUD, CAD); no single store price was guessed.",
       "image_url": "https://images.ctfassets.net/h1rqp7q66d54/3rWFt5OZ5tjQ1GjND5qUW8/b02c212c8d2c53a37ebe27004651eb49/RockstarStore_TShirt_Gradient_01.jpg",
       "variants": [],
       "availability_history": [
@@ -970,7 +1075,7 @@
       "availability": "out_of_stock",
       "price": null,
       "currency": null,
-      "price_note": "The page exposed multiple or ambiguous prices (USD); no single store price was guessed.",
+      "price_note": "The page exposed multiple or ambiguous prices (AUD, CAD); no single store price was guessed.",
       "image_url": "https://images.ctfassets.net/h1rqp7q66d54/5vxrPP332N0UppbmPNJOXF/bc7f9e8ccd32f1ffb1d92146ac3563b6/RockstarStore_Manatees_Jersey_Cropped_01.jpg",
       "variants": [],
       "availability_history": [
@@ -983,8 +1088,8 @@
     },
     "https://store.rockstargames.com/merchandise/buy-vice-city-manatees-football": {
       "availability": "out_of_stock",
-      "price": "39.99",
-      "currency": "USD",
+      "price": "56.99",
+      "currency": "CAD",
       "price_note": null,
       "image_url": "https://images.ctfassets.net/h1rqp7q66d54/2PxIlPidIad2KzbrjtFVg7/91a95c0a15264dec6488229870c4cbf8/RockstarStore_Manatees_Football_01.jpg",
       "variants": [],
@@ -999,13 +1104,18 @@
           "price": "39.99",
           "currency": "USD",
           "observed_at": "2026-12-11T00:28:14+00:00"
+        },
+        {
+          "price": "56.99",
+          "currency": "CAD",
+          "observed_at": "2026-12-11T03:20:11+00:00"
         }
       ]
     },
     "https://store.rockstargames.com/merchandise/buy-vice-city-manatees-plushie": {
       "availability": "out_of_stock",
-      "price": "39.99",
-      "currency": "USD",
+      "price": "56.99",
+      "currency": "CAD",
       "price_note": null,
       "image_url": "https://images.ctfassets.net/h1rqp7q66d54/2Fk2CdxIPqt3CmyMB7JGuE/e2840e8f3e45a7e81a6833b176c4617b/RockstarStore_Manatees_Plushie_01.jpg",
       "variants": [],
@@ -1020,6 +1130,11 @@
           "price": "39.99",
           "currency": "USD",
           "observed_at": "2026-12-11T00:28:15+00:00"
+        },
+        {
+          "price": "56.99",
+          "currency": "CAD",
+          "observed_at": "2026-12-11T03:20:12+00:00"
         }
       ]
     },
@@ -1027,7 +1142,7 @@
       "availability": "out_of_stock",
       "price": null,
       "currency": null,
-      "price_note": "The page exposed multiple or ambiguous prices (USD); no single store price was guessed.",
+      "price_note": "The page exposed multiple or ambiguous prices (AUD, CAD); no single store price was guessed.",
       "image_url": "https://images.ctfassets.net/h1rqp7q66d54/7D28bRvR1k5m1AEojx9C0X/3ab3bee4f92f6248b19a64a0ca4d9949/RockstarStore_Manatees_StarterJacket_01_R02.jpg",
       "variants": [],
       "availability_history": [
@@ -1040,8 +1155,8 @@
     },
     "https://store.rockstargames.com/merchandise/buy-vice-city-narcos-mini-basketball-hoop": {
       "availability": "out_of_stock",
-      "price": "79.99",
-      "currency": "USD",
+      "price": "114.99",
+      "currency": "CAD",
       "price_note": null,
       "image_url": "https://images.ctfassets.net/h1rqp7q66d54/2lb8xQtaswemymuXZ0rNdr/f07f34c29eb67d73aa0d27bd373d5b6f/RockstarStore_Narcos_BasketballHoop_01.jpg",
       "variants": [],
@@ -1056,6 +1171,11 @@
           "price": "79.99",
           "currency": "USD",
           "observed_at": "2026-12-11T00:28:17+00:00"
+        },
+        {
+          "price": "114.99",
+          "currency": "CAD",
+          "observed_at": "2026-12-11T03:20:14+00:00"
         }
       ]
     },
@@ -1063,7 +1183,7 @@
       "availability": "out_of_stock",
       "price": null,
       "currency": null,
-      "price_note": "The page exposed multiple or ambiguous prices (USD); no single store price was guessed.",
+      "price_note": "The page exposed multiple or ambiguous prices (AUD, CAD); no single store price was guessed.",
       "image_url": "https://images.ctfassets.net/h1rqp7q66d54/4CZbeOEQVfRqSwDDSNnk9c/480cbd6234498a6cc49fabb5f9e62c71/RockstarStore_Hoodie_Varsity_01.jpg",
       "variants": [],
       "availability_history": [
@@ -1078,7 +1198,7 @@
       "availability": "out_of_stock",
       "price": null,
       "currency": null,
-      "price_note": "The page exposed multiple or ambiguous prices (USD); no single store price was guessed.",
+      "price_note": "The page exposed multiple or ambiguous prices (AUD, CAD); no single store price was guessed.",
       "image_url": "https://images.ctfassets.net/h1rqp7q66d54/2ASWXxqQOzKp8K0i82oUyC/a25a58d0ad0eca629d87353645f68802/RockstarStore_TShirt_Varsity_01.jpg",
       "variants": [],
       "availability_history": [
@@ -1093,7 +1213,7 @@
       "availability": "out_of_stock",
       "price": null,
       "currency": null,
-      "price_note": "The page exposed multiple or ambiguous prices (USD); no single store price was guessed.",
+      "price_note": "The page exposed multiple or ambiguous prices (AUD, CAD); no single store price was guessed.",
       "image_url": "https://images.ctfassets.net/h1rqp7q66d54/5VXBXJBr31AcfnEKc875zi/af22085dd7753b2436222cf647d1253b/RockstarStore_TShirt_Baddie_01.jpg",
       "variants": [],
       "availability_history": [
@@ -1106,8 +1226,8 @@
     },
     "https://store.rockstargames.com/merchandise/gtavi-goodtime-state-vice-city-collection": {
       "availability": "in_stock",
-      "price": "399.99",
-      "currency": "USD",
+      "price": "559.99",
+      "currency": "CAD",
       "price_note": null,
       "image_url": "https://images.ctfassets.net/h1rqp7q66d54/7oD5JrJwPbKnOvJHYJOOls/3bd0371706222d53640907814156e91f/GTAVI_CE_Box_Closed_1440x1440.png",
       "variants": [],
@@ -1122,6 +1242,11 @@
           "price": "399.99",
           "currency": "USD",
           "observed_at": "2026-12-11T00:28:21+00:00"
+        },
+        {
+          "price": "559.99",
+          "currency": "CAD",
+          "observed_at": "2026-12-11T03:20:18+00:00"
         }
       ]
     }
@@ -1527,7 +1652,413 @@
       "last_success_at": "2026-12-11T03:16:29+00:00"
     }
   },
-  "outbox": [],
+  "outbox": [
+    {
+      "content": "🌴 **ROCKSTAR MERCH UPDATE**\n**Item:** I Heart VC Baseball Bat\n💷 **PRICE CHANGE (currency not confirmed/comparable):** 🇺🇸 **US$249.99**  ·  🇬🇧 UK estimate: **£191.92** _(reference rate: 11 Dec 2026; approximate only)_ → CA$357.99  ·  UK estimate unavailable for this source currency\n**Current page reading:** OUT OF STOCK — page confirms unavailable\n**Store price:** CA$357.99  ·  UK estimate unavailable for this source currency\n_Automated page reading. Open Rockstar and confirm the exact size/variant before checkout._",
+      "route": "status",
+      "payload": {
+        "username": "VICE CITY INTELLIGENCE",
+        "embeds": [
+          {
+            "title": "🔵 PRODUCT PAGE UPDATE",
+            "description": "🌴 **ROCKSTAR MERCH UPDATE**\n**Item:** I Heart VC Baseball Bat\n💷 **PRICE CHANGE (currency not confirmed/comparable):** 🇺🇸 **US$249.99**  ·  🇬🇧 UK estimate: **£191.92** _(reference rate: 11 Dec 2026; approximate only)_ → CA$357.99  ·  UK estimate unavailable for this source currency\n**Current page reading:** OUT OF STOCK — page confirms unavailable\n**Store price:** CA$357.99  ·  UK estimate unavailable for this source currency\n_Automated page reading. Open Rockstar and confirm the exact size/variant before checkout._",
+            "color": 3447003,
+            "timestamp": "2026-12-11T03:19:48+00:00",
+            "footer": {
+              "text": "VICE CITY INTELLIGENCE • Automated page monitoring"
+            },
+            "url": "https://store.rockstargames.com/merchandise/buy-i-heart-vc-baseball-bat",
+            "thumbnail": {
+              "url": "https://images.ctfassets.net/h1rqp7q66d54/Uua8wFjq4rKtKD12A2Xk6/96d0e9cb04d6cc93b829d952bfd91b61/RockstarStore_BaseballBat_01.jpg"
+            }
+          }
+        ],
+        "allowed_mentions": {
+          "parse": []
+        }
+      },
+      "created_at": "2026-12-11T03:19:48+00:00",
+      "attempts": 0
+    },
+    {
+      "content": "🌴 **ROCKSTAR MERCH UPDATE**\n**Item:** I Heart VC Keychain\n💷 **PRICE CHANGE (currency not confirmed/comparable):** 🇺🇸 **US$5.99**  ·  🇬🇧 UK estimate: **£4.60** _(reference rate: 11 Dec 2026; approximate only)_ → CA$8.99  ·  UK estimate unavailable for this source currency\n**Current page reading:** OUT OF STOCK — page confirms unavailable\n**Store price:** CA$8.99  ·  UK estimate unavailable for this source currency\n_Automated page reading. Open Rockstar and confirm the exact size/variant before checkout._",
+      "route": "status",
+      "payload": {
+        "username": "VICE CITY INTELLIGENCE",
+        "embeds": [
+          {
+            "title": "🔵 PRODUCT PAGE UPDATE",
+            "description": "🌴 **ROCKSTAR MERCH UPDATE**\n**Item:** I Heart VC Keychain\n💷 **PRICE CHANGE (currency not confirmed/comparable):** 🇺🇸 **US$5.99**  ·  🇬🇧 UK estimate: **£4.60** _(reference rate: 11 Dec 2026; approximate only)_ → CA$8.99  ·  UK estimate unavailable for this source currency\n**Current page reading:** OUT OF STOCK — page confirms unavailable\n**Store price:** CA$8.99  ·  UK estimate unavailable for this source currency\n_Automated page reading. Open Rockstar and confirm the exact size/variant before checkout._",
+            "color": 3447003,
+            "timestamp": "2026-12-11T03:19:48+00:00",
+            "footer": {
+              "text": "VICE CITY INTELLIGENCE • Automated page monitoring"
+            },
+            "url": "https://store.rockstargames.com/merchandise/buy-i-heart-vc-keychain",
+            "thumbnail": {
+              "url": "https://images.ctfassets.net/h1rqp7q66d54/Q4WlMqv4hj2CfhvMNB3Ue/c52f2f5117ea12074902bee1219c6115/RockstarStore_Keychain_HeartVC_01.jpg"
+            }
+          }
+        ],
+        "allowed_mentions": {
+          "parse": []
+        }
+      },
+      "created_at": "2026-12-11T03:19:48+00:00",
+      "attempts": 0
+    },
+    {
+      "content": "🌴 **ROCKSTAR MERCH UPDATE**\n**Item:** I Heart VC Shot Glass\n💷 **PRICE CHANGE (currency not confirmed/comparable):** 🇺🇸 **US$5.99**  ·  🇬🇧 UK estimate: **£4.60** _(reference rate: 11 Dec 2026; approximate only)_ → CA$8.99  ·  UK estimate unavailable for this source currency\n**Current page reading:** OUT OF STOCK — page confirms unavailable\n**Store price:** CA$8.99  ·  UK estimate unavailable for this source currency\n_Automated page reading. Open Rockstar and confirm the exact size/variant before checkout._",
+      "route": "status",
+      "payload": {
+        "username": "VICE CITY INTELLIGENCE",
+        "embeds": [
+          {
+            "title": "🔵 PRODUCT PAGE UPDATE",
+            "description": "🌴 **ROCKSTAR MERCH UPDATE**\n**Item:** I Heart VC Shot Glass\n💷 **PRICE CHANGE (currency not confirmed/comparable):** 🇺🇸 **US$5.99**  ·  🇬🇧 UK estimate: **£4.60** _(reference rate: 11 Dec 2026; approximate only)_ → CA$8.99  ·  UK estimate unavailable for this source currency\n**Current page reading:** OUT OF STOCK — page confirms unavailable\n**Store price:** CA$8.99  ·  UK estimate unavailable for this source currency\n_Automated page reading. Open Rockstar and confirm the exact size/variant before checkout._",
+            "color": 3447003,
+            "timestamp": "2026-12-11T03:19:49+00:00",
+            "footer": {
+              "text": "VICE CITY INTELLIGENCE • Automated page monitoring"
+            },
+            "url": "https://store.rockstargames.com/merchandise/buy-i-heart-vc-shotglass",
+            "thumbnail": {
+              "url": "https://images.ctfassets.net/h1rqp7q66d54/7vaU153EzCcTE1xvGACHFq/22a7f51ab8461c2e12265ee89b200d41/RockstarStore_ShotGlass_01.jpg"
+            }
+          }
+        ],
+        "allowed_mentions": {
+          "parse": []
+        }
+      },
+      "created_at": "2026-12-11T03:19:49+00:00",
+      "attempts": 0
+    },
+    {
+      "content": "🌴 **ROCKSTAR MERCH UPDATE**\n**Item:** I Heart Vice City™ Bumper Sticker\n💷 **PRICE CHANGE (currency not confirmed/comparable):** 🇺🇸 **US$2.99**  ·  🇬🇧 UK estimate: **£2.30** _(reference rate: 11 Dec 2026; approximate only)_ → CA$4.99  ·  UK estimate unavailable for this source currency\n**Current page reading:** OUT OF STOCK — page confirms unavailable\n**Store price:** CA$4.99  ·  UK estimate unavailable for this source currency\n_Automated page reading. Open Rockstar and confirm the exact size/variant before checkout._",
+      "route": "status",
+      "payload": {
+        "username": "VICE CITY INTELLIGENCE",
+        "embeds": [
+          {
+            "title": "🔵 PRODUCT PAGE UPDATE",
+            "description": "🌴 **ROCKSTAR MERCH UPDATE**\n**Item:** I Heart Vice City™ Bumper Sticker\n💷 **PRICE CHANGE (currency not confirmed/comparable):** 🇺🇸 **US$2.99**  ·  🇬🇧 UK estimate: **£2.30** _(reference rate: 11 Dec 2026; approximate only)_ → CA$4.99  ·  UK estimate unavailable for this source currency\n**Current page reading:** OUT OF STOCK — page confirms unavailable\n**Store price:** CA$4.99  ·  UK estimate unavailable for this source currency\n_Automated page reading. Open Rockstar and confirm the exact size/variant before checkout._",
+            "color": 3447003,
+            "timestamp": "2026-12-11T03:19:51+00:00",
+            "footer": {
+              "text": "VICE CITY INTELLIGENCE • Automated page monitoring"
+            },
+            "url": "https://store.rockstargames.com/merchandise/buy-i-heart-vice-city-bumper-sticker",
+            "thumbnail": {
+              "url": "https://images.ctfassets.net/h1rqp7q66d54/7jn5LO2GvDNNJ6HsgvnDde/b62ce7d287e616d6a0dac22a8f10ece3/RockstarStore_Sticker.jpg"
+            }
+          }
+        ],
+        "allowed_mentions": {
+          "parse": []
+        }
+      },
+      "created_at": "2026-12-11T03:19:51+00:00",
+      "attempts": 0
+    },
+    {
+      "content": "🌴 **ROCKSTAR MERCH UPDATE**\n**Item:** Keep Vice Nice Canvas Tote\n💷 **PRICE CHANGE (currency not confirmed/comparable):** 🇺🇸 **US$19.99**  ·  🇬🇧 UK estimate: **£15.35** _(reference rate: 11 Dec 2026; approximate only)_ → CA$28.99  ·  UK estimate unavailable for this source currency\n**Current page reading:** OUT OF STOCK — page confirms unavailable\n**Store price:** CA$28.99  ·  UK estimate unavailable for this source currency\n_Automated page reading. Open Rockstar and confirm the exact size/variant before checkout._",
+      "route": "status",
+      "payload": {
+        "username": "VICE CITY INTELLIGENCE",
+        "embeds": [
+          {
+            "title": "🔵 PRODUCT PAGE UPDATE",
+            "description": "🌴 **ROCKSTAR MERCH UPDATE**\n**Item:** Keep Vice Nice Canvas Tote\n💷 **PRICE CHANGE (currency not confirmed/comparable):** 🇺🇸 **US$19.99**  ·  🇬🇧 UK estimate: **£15.35** _(reference rate: 11 Dec 2026; approximate only)_ → CA$28.99  ·  UK estimate unavailable for this source currency\n**Current page reading:** OUT OF STOCK — page confirms unavailable\n**Store price:** CA$28.99  ·  UK estimate unavailable for this source currency\n_Automated page reading. Open Rockstar and confirm the exact size/variant before checkout._",
+            "color": 3447003,
+            "timestamp": "2026-12-11T03:19:52+00:00",
+            "footer": {
+              "text": "VICE CITY INTELLIGENCE • Automated page monitoring"
+            },
+            "url": "https://store.rockstargames.com/merchandise/buy-keep-vice-nice-canvas-tote",
+            "thumbnail": {
+              "url": "https://images.ctfassets.net/h1rqp7q66d54/5evP4HbKSM9HdDvoGmoqi0/a588fccc82574f96cf9b7b62e8069bf6/RockstarStore_Tote_01.jpg"
+            }
+          }
+        ],
+        "allowed_mentions": {
+          "parse": []
+        }
+      },
+      "created_at": "2026-12-11T03:19:52+00:00",
+      "attempts": 0
+    },
+    {
+      "content": "🌴 **ROCKSTAR MERCH UPDATE**\n**Item:** Local Legends Logos Enamel Pin Set\n💷 **PRICE CHANGE (currency not confirmed/comparable):** 🇺🇸 **US$39.99**  ·  🇬🇧 UK estimate: **£30.70** _(reference rate: 11 Dec 2026; approximate only)_ → CA$56.99  ·  UK estimate unavailable for this source currency\n**Current page reading:** OUT OF STOCK — page confirms unavailable\n**Store price:** CA$56.99  ·  UK estimate unavailable for this source currency\n_Automated page reading. Open Rockstar and confirm the exact size/variant before checkout._",
+      "route": "status",
+      "payload": {
+        "username": "VICE CITY INTELLIGENCE",
+        "embeds": [
+          {
+            "title": "🔵 PRODUCT PAGE UPDATE",
+            "description": "🌴 **ROCKSTAR MERCH UPDATE**\n**Item:** Local Legends Logos Enamel Pin Set\n💷 **PRICE CHANGE (currency not confirmed/comparable):** 🇺🇸 **US$39.99**  ·  🇬🇧 UK estimate: **£30.70** _(reference rate: 11 Dec 2026; approximate only)_ → CA$56.99  ·  UK estimate unavailable for this source currency\n**Current page reading:** OUT OF STOCK — page confirms unavailable\n**Store price:** CA$56.99  ·  UK estimate unavailable for this source currency\n_Automated page reading. Open Rockstar and confirm the exact size/variant before checkout._",
+            "color": 3447003,
+            "timestamp": "2026-12-11T03:19:53+00:00",
+            "footer": {
+              "text": "VICE CITY INTELLIGENCE • Automated page monitoring"
+            },
+            "url": "https://store.rockstargames.com/merchandise/buy-local-legends-logos-enamel-pin-set",
+            "thumbnail": {
+              "url": "https://images.ctfassets.net/h1rqp7q66d54/6ryyF8wZRYVCr75cVrDO3L/c3ec29a03d0e2d59616eb5bd3a1c7ebb/RockstarStore_Pins_01.jpg"
+            }
+          }
+        ],
+        "allowed_mentions": {
+          "parse": []
+        }
+      },
+      "created_at": "2026-12-11T03:19:53+00:00",
+      "attempts": 0
+    },
+    {
+      "content": "🌴 **ROCKSTAR MERCH UPDATE**\n**Item:** Macca & Friends Magnet Set\n💷 **PRICE CHANGE (currency not confirmed/comparable):** 🇺🇸 **US$39.99**  ·  🇬🇧 UK estimate: **£30.70** _(reference rate: 11 Dec 2026; approximate only)_ → CA$56.99  ·  UK estimate unavailable for this source currency\n**Current page reading:** OUT OF STOCK — page confirms unavailable\n**Store price:** CA$56.99  ·  UK estimate unavailable for this source currency\n_Automated page reading. Open Rockstar and confirm the exact size/variant before checkout._",
+      "route": "status",
+      "payload": {
+        "username": "VICE CITY INTELLIGENCE",
+        "embeds": [
+          {
+            "title": "🔵 PRODUCT PAGE UPDATE",
+            "description": "🌴 **ROCKSTAR MERCH UPDATE**\n**Item:** Macca & Friends Magnet Set\n💷 **PRICE CHANGE (currency not confirmed/comparable):** 🇺🇸 **US$39.99**  ·  🇬🇧 UK estimate: **£30.70** _(reference rate: 11 Dec 2026; approximate only)_ → CA$56.99  ·  UK estimate unavailable for this source currency\n**Current page reading:** OUT OF STOCK — page confirms unavailable\n**Store price:** CA$56.99  ·  UK estimate unavailable for this source currency\n_Automated page reading. Open Rockstar and confirm the exact size/variant before checkout._",
+            "color": 3447003,
+            "timestamp": "2026-12-11T03:19:54+00:00",
+            "footer": {
+              "text": "VICE CITY INTELLIGENCE • Automated page monitoring"
+            },
+            "url": "https://store.rockstargames.com/merchandise/buy-macca-and-friends-magnet-set",
+            "thumbnail": {
+              "url": "https://images.ctfassets.net/h1rqp7q66d54/4QdDBz4ejcVtcY9swVX84g/ffd72ed79230f8f1879a36b3323106a2/RockstarStore_Magnets_01.jpg"
+            }
+          }
+        ],
+        "allowed_mentions": {
+          "parse": []
+        }
+      },
+      "created_at": "2026-12-11T03:19:54+00:00",
+      "attempts": 0
+    },
+    {
+      "content": "🌴 **ROCKSTAR MERCH UPDATE**\n**Item:** Macca & Friends Mug\n💷 **PRICE CHANGE (currency not confirmed/comparable):** 🇺🇸 **US$9.99**  ·  🇬🇧 UK estimate: **£7.67** _(reference rate: 11 Dec 2026; approximate only)_ → CA$14.99  ·  UK estimate unavailable for this source currency\n**Current page reading:** OUT OF STOCK — page confirms unavailable\n**Store price:** CA$14.99  ·  UK estimate unavailable for this source currency\n_Automated page reading. Open Rockstar and confirm the exact size/variant before checkout._",
+      "route": "status",
+      "payload": {
+        "username": "VICE CITY INTELLIGENCE",
+        "embeds": [
+          {
+            "title": "🔵 PRODUCT PAGE UPDATE",
+            "description": "🌴 **ROCKSTAR MERCH UPDATE**\n**Item:** Macca & Friends Mug\n💷 **PRICE CHANGE (currency not confirmed/comparable):** 🇺🇸 **US$9.99**  ·  🇬🇧 UK estimate: **£7.67** _(reference rate: 11 Dec 2026; approximate only)_ → CA$14.99  ·  UK estimate unavailable for this source currency\n**Current page reading:** OUT OF STOCK — page confirms unavailable\n**Store price:** CA$14.99  ·  UK estimate unavailable for this source currency\n_Automated page reading. Open Rockstar and confirm the exact size/variant before checkout._",
+            "color": 3447003,
+            "timestamp": "2026-12-11T03:19:55+00:00",
+            "footer": {
+              "text": "VICE CITY INTELLIGENCE • Automated page monitoring"
+            },
+            "url": "https://store.rockstargames.com/merchandise/buy-macca-and-friends-mug",
+            "thumbnail": {
+              "url": "https://images.ctfassets.net/h1rqp7q66d54/6Vlx0BorKJexVmQSfPo42i/903dc6da0e11c942d4c6305ca0cb2b31/RockstarStore_Mug_01.jpg"
+            }
+          }
+        ],
+        "allowed_mentions": {
+          "parse": []
+        }
+      },
+      "created_at": "2026-12-11T03:19:55+00:00",
+      "attempts": 0
+    },
+    {
+      "content": "🌴 **ROCKSTAR MERCH UPDATE**\n**Item:** Pink and Blue Grand Theft Auto VI Canvas Tote\n💷 **PRICE CHANGE (currency not confirmed/comparable):** 🇺🇸 **US$39.99**  ·  🇬🇧 UK estimate: **£30.70** _(reference rate: 11 Dec 2026; approximate only)_ → CA$53.49  ·  UK estimate unavailable for this source currency\n**Current page reading:** OUT OF STOCK — page confirms unavailable\n**Store price:** CA$53.49  ·  UK estimate unavailable for this source currency\n_Automated page reading. Open Rockstar and confirm the exact size/variant before checkout._",
+      "route": "status",
+      "payload": {
+        "username": "VICE CITY INTELLIGENCE",
+        "embeds": [
+          {
+            "title": "🔵 PRODUCT PAGE UPDATE",
+            "description": "🌴 **ROCKSTAR MERCH UPDATE**\n**Item:** Pink and Blue Grand Theft Auto VI Canvas Tote\n💷 **PRICE CHANGE (currency not confirmed/comparable):** 🇺🇸 **US$39.99**  ·  🇬🇧 UK estimate: **£30.70** _(reference rate: 11 Dec 2026; approximate only)_ → CA$53.49  ·  UK estimate unavailable for this source currency\n**Current page reading:** OUT OF STOCK — page confirms unavailable\n**Store price:** CA$53.49  ·  UK estimate unavailable for this source currency\n_Automated page reading. Open Rockstar and confirm the exact size/variant before checkout._",
+            "color": 3447003,
+            "timestamp": "2026-12-11T03:19:56+00:00",
+            "footer": {
+              "text": "VICE CITY INTELLIGENCE • Automated page monitoring"
+            },
+            "url": "https://store.rockstargames.com/merchandise/buy-pink-and-blue-grand-theft-auto-vi-canvas-tote",
+            "thumbnail": {
+              "url": "https://images.ctfassets.net/h1rqp7q66d54/3baQNb1dgtOD7ZmqB3E3tU/d60e1750a81be022db3e7032828b3d4f/RockstarStore_2026_ToteBag_1_Front.jpg"
+            }
+          }
+        ],
+        "allowed_mentions": {
+          "parse": []
+        }
+      },
+      "created_at": "2026-12-11T03:19:56+00:00",
+      "attempts": 0
+    },
+    {
+      "content": "🌴 **ROCKSTAR MERCH UPDATE**\n**Item:** Vice Beach Manatee Keychain\n💷 **PRICE CHANGE (currency not confirmed/comparable):** 🇺🇸 **US$5.99**  ·  🇬🇧 UK estimate: **£4.60** _(reference rate: 11 Dec 2026; approximate only)_ → CA$8.99  ·  UK estimate unavailable for this source currency\n**Current page reading:** OUT OF STOCK — page confirms unavailable\n**Store price:** CA$8.99  ·  UK estimate unavailable for this source currency\n_Automated page reading. Open Rockstar and confirm the exact size/variant before checkout._",
+      "route": "status",
+      "payload": {
+        "username": "VICE CITY INTELLIGENCE",
+        "embeds": [
+          {
+            "title": "🔵 PRODUCT PAGE UPDATE",
+            "description": "🌴 **ROCKSTAR MERCH UPDATE**\n**Item:** Vice Beach Manatee Keychain\n💷 **PRICE CHANGE (currency not confirmed/comparable):** 🇺🇸 **US$5.99**  ·  🇬🇧 UK estimate: **£4.60** _(reference rate: 11 Dec 2026; approximate only)_ → CA$8.99  ·  UK estimate unavailable for this source currency\n**Current page reading:** OUT OF STOCK — page confirms unavailable\n**Store price:** CA$8.99  ·  UK estimate unavailable for this source currency\n_Automated page reading. Open Rockstar and confirm the exact size/variant before checkout._",
+            "color": 3447003,
+            "timestamp": "2026-12-11T03:20:06+00:00",
+            "footer": {
+              "text": "VICE CITY INTELLIGENCE • Automated page monitoring"
+            },
+            "url": "https://store.rockstargames.com/merchandise/buy-vice-beach-manatee-keychain",
+            "thumbnail": {
+              "url": "https://images.ctfassets.net/h1rqp7q66d54/4LgK9Uq2QiUb5nDYvYQm4p/af8bbf0f7ee4216595667da3886af4ba/RockstarStore_Keychain_ViceBeach_01.jpg"
+            }
+          }
+        ],
+        "allowed_mentions": {
+          "parse": []
+        }
+      },
+      "created_at": "2026-12-11T03:20:06+00:00",
+      "attempts": 0
+    },
+    {
+      "content": "🌴 **ROCKSTAR MERCH UPDATE**\n**Item:** Vice Beach Tennis Set\n💷 **PRICE CHANGE (currency not confirmed/comparable):** 🇺🇸 **US$149.99**  ·  🇬🇧 UK estimate: **£115.15** _(reference rate: 11 Dec 2026; approximate only)_ → CA$214.99  ·  UK estimate unavailable for this source currency\n**Current page reading:** OUT OF STOCK — page confirms unavailable\n**Store price:** CA$214.99  ·  UK estimate unavailable for this source currency\n_Automated page reading. Open Rockstar and confirm the exact size/variant before checkout._",
+      "route": "status",
+      "payload": {
+        "username": "VICE CITY INTELLIGENCE",
+        "embeds": [
+          {
+            "title": "🔵 PRODUCT PAGE UPDATE",
+            "description": "🌴 **ROCKSTAR MERCH UPDATE**\n**Item:** Vice Beach Tennis Set\n💷 **PRICE CHANGE (currency not confirmed/comparable):** 🇺🇸 **US$149.99**  ·  🇬🇧 UK estimate: **£115.15** _(reference rate: 11 Dec 2026; approximate only)_ → CA$214.99  ·  UK estimate unavailable for this source currency\n**Current page reading:** OUT OF STOCK — page confirms unavailable\n**Store price:** CA$214.99  ·  UK estimate unavailable for this source currency\n_Automated page reading. Open Rockstar and confirm the exact size/variant before checkout._",
+            "color": 3447003,
+            "timestamp": "2026-12-11T03:20:08+00:00",
+            "footer": {
+              "text": "VICE CITY INTELLIGENCE • Automated page monitoring"
+            },
+            "url": "https://store.rockstargames.com/merchandise/buy-vice-beach-tennis-set",
+            "thumbnail": {
+              "url": "https://images.ctfassets.net/h1rqp7q66d54/3tKdSdaNybLt5MLWf1BMzG/92b3c0d645d96e527fe3610959b2b040/RockstarStore_BeachTennis_01.jpg"
+            }
+          }
+        ],
+        "allowed_mentions": {
+          "parse": []
+        }
+      },
+      "created_at": "2026-12-11T03:20:08+00:00",
+      "attempts": 0
+    },
+    {
+      "content": "🌴 **ROCKSTAR MERCH UPDATE**\n**Item:** Vice City™ Manatees Football\n💷 **PRICE CHANGE (currency not confirmed/comparable):** 🇺🇸 **US$39.99**  ·  🇬🇧 UK estimate: **£30.70** _(reference rate: 11 Dec 2026; approximate only)_ → CA$56.99  ·  UK estimate unavailable for this source currency\n**Current page reading:** OUT OF STOCK — page confirms unavailable\n**Store price:** CA$56.99  ·  UK estimate unavailable for this source currency\n_Automated page reading. Open Rockstar and confirm the exact size/variant before checkout._",
+      "route": "status",
+      "payload": {
+        "username": "VICE CITY INTELLIGENCE",
+        "embeds": [
+          {
+            "title": "🔵 PRODUCT PAGE UPDATE",
+            "description": "🌴 **ROCKSTAR MERCH UPDATE**\n**Item:** Vice City™ Manatees Football\n💷 **PRICE CHANGE (currency not confirmed/comparable):** 🇺🇸 **US$39.99**  ·  🇬🇧 UK estimate: **£30.70** _(reference rate: 11 Dec 2026; approximate only)_ → CA$56.99  ·  UK estimate unavailable for this source currency\n**Current page reading:** OUT OF STOCK — page confirms unavailable\n**Store price:** CA$56.99  ·  UK estimate unavailable for this source currency\n_Automated page reading. Open Rockstar and confirm the exact size/variant before checkout._",
+            "color": 3447003,
+            "timestamp": "2026-12-11T03:20:11+00:00",
+            "footer": {
+              "text": "VICE CITY INTELLIGENCE • Automated page monitoring"
+            },
+            "url": "https://store.rockstargames.com/merchandise/buy-vice-city-manatees-football",
+            "thumbnail": {
+              "url": "https://images.ctfassets.net/h1rqp7q66d54/2PxIlPidIad2KzbrjtFVg7/91a95c0a15264dec6488229870c4cbf8/RockstarStore_Manatees_Football_01.jpg"
+            }
+          }
+        ],
+        "allowed_mentions": {
+          "parse": []
+        }
+      },
+      "created_at": "2026-12-11T03:20:11+00:00",
+      "attempts": 0
+    },
+    {
+      "content": "🌴 **ROCKSTAR MERCH UPDATE**\n**Item:** Vice City™ Manatees Plushie\n💷 **PRICE CHANGE (currency not confirmed/comparable):** 🇺🇸 **US$39.99**  ·  🇬🇧 UK estimate: **£30.70** _(reference rate: 11 Dec 2026; approximate only)_ → CA$56.99  ·  UK estimate unavailable for this source currency\n**Current page reading:** OUT OF STOCK — page confirms unavailable\n**Store price:** CA$56.99  ·  UK estimate unavailable for this source currency\n_Automated page reading. Open Rockstar and confirm the exact size/variant before checkout._",
+      "route": "status",
+      "payload": {
+        "username": "VICE CITY INTELLIGENCE",
+        "embeds": [
+          {
+            "title": "🔵 PRODUCT PAGE UPDATE",
+            "description": "🌴 **ROCKSTAR MERCH UPDATE**\n**Item:** Vice City™ Manatees Plushie\n💷 **PRICE CHANGE (currency not confirmed/comparable):** 🇺🇸 **US$39.99**  ·  🇬🇧 UK estimate: **£30.70** _(reference rate: 11 Dec 2026; approximate only)_ → CA$56.99  ·  UK estimate unavailable for this source currency\n**Current page reading:** OUT OF STOCK — page confirms unavailable\n**Store price:** CA$56.99  ·  UK estimate unavailable for this source currency\n_Automated page reading. Open Rockstar and confirm the exact size/variant before checkout._",
+            "color": 3447003,
+            "timestamp": "2026-12-11T03:20:12+00:00",
+            "footer": {
+              "text": "VICE CITY INTELLIGENCE • Automated page monitoring"
+            },
+            "url": "https://store.rockstargames.com/merchandise/buy-vice-city-manatees-plushie",
+            "thumbnail": {
+              "url": "https://images.ctfassets.net/h1rqp7q66d54/2Fk2CdxIPqt3CmyMB7JGuE/e2840e8f3e45a7e81a6833b176c4617b/RockstarStore_Manatees_Plushie_01.jpg"
+            }
+          }
+        ],
+        "allowed_mentions": {
+          "parse": []
+        }
+      },
+      "created_at": "2026-12-11T03:20:12+00:00",
+      "attempts": 0
+    },
+    {
+      "content": "🌴 **ROCKSTAR MERCH UPDATE**\n**Item:** Vice City™ Narcos Mini Basketball Hoop\n💷 **PRICE CHANGE (currency not confirmed/comparable):** 🇺🇸 **US$79.99**  ·  🇬🇧 UK estimate: **£61.41** _(reference rate: 11 Dec 2026; approximate only)_ → CA$114.99  ·  UK estimate unavailable for this source currency\n**Current page reading:** OUT OF STOCK — page confirms unavailable\n**Store price:** CA$114.99  ·  UK estimate unavailable for this source currency\n_Automated page reading. Open Rockstar and confirm the exact size/variant before checkout._",
+      "route": "status",
+      "payload": {
+        "username": "VICE CITY INTELLIGENCE",
+        "embeds": [
+          {
+            "title": "🔵 PRODUCT PAGE UPDATE",
+            "description": "🌴 **ROCKSTAR MERCH UPDATE**\n**Item:** Vice City™ Narcos Mini Basketball Hoop\n💷 **PRICE CHANGE (currency not confirmed/comparable):** 🇺🇸 **US$79.99**  ·  🇬🇧 UK estimate: **£61.41** _(reference rate: 11 Dec 2026; approximate only)_ → CA$114.99  ·  UK estimate unavailable for this source currency\n**Current page reading:** OUT OF STOCK — page confirms unavailable\n**Store price:** CA$114.99  ·  UK estimate unavailable for this source currency\n_Automated page reading. Open Rockstar and confirm the exact size/variant before checkout._",
+            "color": 3447003,
+            "timestamp": "2026-12-11T03:20:14+00:00",
+            "footer": {
+              "text": "VICE CITY INTELLIGENCE • Automated page monitoring"
+            },
+            "url": "https://store.rockstargames.com/merchandise/buy-vice-city-narcos-mini-basketball-hoop",
+            "thumbnail": {
+              "url": "https://images.ctfassets.net/h1rqp7q66d54/2lb8xQtaswemymuXZ0rNdr/f07f34c29eb67d73aa0d27bd373d5b6f/RockstarStore_Narcos_BasketballHoop_01.jpg"
+            }
+          }
+        ],
+        "allowed_mentions": {
+          "parse": []
+        }
+      },
+      "created_at": "2026-12-11T03:20:14+00:00",
+      "attempts": 0
+    },
+    {
+      "content": "🌴 **ROCKSTAR MERCH UPDATE**\n**Item:** Grand Theft Auto VI: The Goodtime State – Vice City™ Collection\n💷 **PRICE CHANGE (currency not confirmed/comparable):** 🇺🇸 **US$399.99**  ·  🇬🇧 UK estimate: **£307.08** _(reference rate: 11 Dec 2026; approximate only)_ → CA$559.99  ·  UK estimate unavailable for this source currency\n**Current page reading:** IN STOCK — page confirms availability\n**Store price:** CA$559.99  ·  UK estimate unavailable for this source currency\n_Automated page reading. Open Rockstar and confirm the exact size/variant before checkout._",
+      "route": "status",
+      "payload": {
+        "username": "VICE CITY INTELLIGENCE",
+        "embeds": [
+          {
+            "title": "🔵 PRODUCT PAGE UPDATE",
+            "description": "🌴 **ROCKSTAR MERCH UPDATE**\n**Item:** Grand Theft Auto VI: The Goodtime State – Vice City™ Collection\n💷 **PRICE CHANGE (currency not confirmed/comparable):** 🇺🇸 **US$399.99**  ·  🇬🇧 UK estimate: **£307.08** _(reference rate: 11 Dec 2026; approximate only)_ → CA$559.99  ·  UK estimate unavailable for this source currency\n**Current page reading:** IN STOCK — page confirms availability\n**Store price:** CA$559.99  ·  UK estimate unavailable for this source currency\n_Automated page reading. Open Rockstar and confirm the exact size/variant before checkout._",
+            "color": 3447003,
+            "timestamp": "2026-12-11T03:20:18+00:00",
+            "footer": {
+              "text": "VICE CITY INTELLIGENCE • Automated page monitoring"
+            },
+            "url": "https://store.rockstargames.com/merchandise/gtavi-goodtime-state-vice-city-collection",
+            "thumbnail": {
+              "url": "https://images.ctfassets.net/h1rqp7q66d54/7oD5JrJwPbKnOvJHYJOOls/3bd0371706222d53640907814156e91f/GTAVI_CE_Box_Closed_1440x1440.png"
+            }
+          }
+        ],
+        "allowed_mentions": {
+          "parse": []
+        }
+      },
+      "created_at": "2026-12-11T03:20:18+00:00",
+      "attempts": 0
+    }
+  ],
   "fx_reference": {
     "base": "USD",
     "quote": "GBP",
