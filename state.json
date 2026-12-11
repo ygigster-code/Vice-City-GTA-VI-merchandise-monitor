@@ -2040,31 +2040,7 @@
       "last_success_at": "2026-12-11T10:19:28+00:00"
     }
   },
-  "outbox": [
-    {
-      "content": "💚 **VICE CITY MERCH MONITOR HEALTH CHECK**\nWatched listings: **65** | Checked successfully: **65** | Failures this run: **0** | Deferred by retry backoff: **0** | Stock status not confirmed: **2**\nNew listings added this run: **0**\nThis is a monitoring-health report, not a claim that every item has confirmed stock.",
-      "route": "status",
-      "payload": {
-        "username": "VICE CITY INTELLIGENCE",
-        "embeds": [
-          {
-            "title": "💚 HOURLY MONITOR HEALTH REPORT",
-            "description": "💚 **VICE CITY MERCH MONITOR HEALTH CHECK**\nWatched listings: **65** | Checked successfully: **65** | Failures this run: **0** | Deferred by retry backoff: **0** | Stock status not confirmed: **2**\nNew listings added this run: **0**\nThis is a monitoring-health report, not a claim that every item has confirmed stock.",
-            "color": 9807270,
-            "timestamp": "2026-12-11T10:30:24+00:00",
-            "footer": {
-              "text": "VICE CITY INTELLIGENCE • Automated page monitoring"
-            }
-          }
-        ],
-        "allowed_mentions": {
-          "parse": []
-        }
-      },
-      "created_at": "2026-12-11T10:30:24+00:00",
-      "attempts": 0
-    }
-  ],
+  "outbox": [],
   "fx_reference": {
     "base": "USD",
     "quote": "GBP",
