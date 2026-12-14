@@ -3044,9 +3044,9 @@
   "fx_reference": {
     "base": "USD",
     "quote": "GBP",
-    "rate": "0.77091",
-    "date": "2026-12-13",
-    "fetched_at": "2026-12-13T03:24:15+00:00",
+    "rate": "0.77135",
+    "date": "2026-12-14",
+    "fetched_at": "2026-12-14T03:24:18+00:00",
     "source": "Frankfurter"
   },
   "fx_retry_after": null,
