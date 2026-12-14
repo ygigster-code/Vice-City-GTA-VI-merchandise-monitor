@@ -26,7 +26,7 @@
       "price_history": []
     },
     "https://store.rockstargames.com/merchandise/buy-vice-city-manatees-snapback-hat": {
-      "availability": "in_stock",
+      "availability": "out_of_stock",
       "price": "29.99",
       "currency": "USD",
       "price_note": null,
@@ -48,6 +48,10 @@
         {
           "status": "in_stock",
           "observed_at": "2026-12-14T21:39:30+00:00"
+        },
+        {
+          "status": "out_of_stock",
+          "observed_at": "2026-12-14T21:44:25+00:00"
         }
       ],
       "price_history": [
@@ -4551,13 +4555,13 @@
   },
   "discovery_pages": {
     "https://store.rockstargames.com/grand-theft-auto-vi-collection": {
-      "last_success_at": "2026-12-14T21:14:18+00:00"
+      "last_success_at": "2026-12-14T21:44:20+00:00"
     },
     "https://store.rockstargames.com/new-arrivals": {
-      "last_success_at": "2026-12-14T21:14:18+00:00"
+      "last_success_at": "2026-12-14T21:44:20+00:00"
     },
     "https://store.rockstargames.com/gta-new-arrivals": {
-      "last_success_at": "2026-12-14T21:14:18+00:00"
+      "last_success_at": "2026-12-14T21:44:20+00:00"
     }
   },
   "outbox": [],
