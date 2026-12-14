@@ -26,7 +26,7 @@
       "price_history": []
     },
     "https://store.rockstargames.com/merchandise/buy-vice-city-manatees-snapback-hat": {
-      "availability": "out_of_stock",
+      "availability": "in_stock",
       "price": "29.99",
       "currency": "USD",
       "price_note": null,
@@ -36,6 +36,10 @@
         {
           "status": "out_of_stock",
           "observed_at": "2026-12-11T00:27:21+00:00"
+        },
+        {
+          "status": "in_stock",
+          "observed_at": "2026-12-14T21:14:23+00:00"
         }
       ],
       "price_history": [
@@ -2605,7 +2609,7 @@
       ]
     },
     "https://store.rockstargames.com/merchandise/buy-macca-and-friends-magnet-set": {
-      "availability": "out_of_stock",
+      "availability": "in_stock",
       "price": "39.99",
       "currency": "USD",
       "price_note": null,
@@ -2615,6 +2619,10 @@
         {
           "status": "out_of_stock",
           "observed_at": "2026-12-11T00:27:56+00:00"
+        },
+        {
+          "status": "in_stock",
+          "observed_at": "2026-12-14T21:14:59+00:00"
         }
       ],
       "price_history": [
@@ -4531,13 +4539,13 @@
   },
   "discovery_pages": {
     "https://store.rockstargames.com/grand-theft-auto-vi-collection": {
-      "last_success_at": "2026-12-14T20:44:17+00:00"
+      "last_success_at": "2026-12-14T21:14:18+00:00"
     },
     "https://store.rockstargames.com/new-arrivals": {
-      "last_success_at": "2026-12-14T20:44:17+00:00"
+      "last_success_at": "2026-12-14T21:14:18+00:00"
     },
     "https://store.rockstargames.com/gta-new-arrivals": {
-      "last_success_at": "2026-12-14T20:44:17+00:00"
+      "last_success_at": "2026-12-14T21:14:18+00:00"
     }
   },
   "outbox": [],
