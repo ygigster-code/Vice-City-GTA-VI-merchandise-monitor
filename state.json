@@ -26,7 +26,7 @@
       "price_history": []
     },
     "https://store.rockstargames.com/merchandise/buy-vice-city-manatees-snapback-hat": {
-      "availability": "in_stock",
+      "availability": "out_of_stock",
       "price": "29.99",
       "currency": "USD",
       "price_note": null,
@@ -40,6 +40,10 @@
         {
           "status": "in_stock",
           "observed_at": "2026-12-14T21:14:23+00:00"
+        },
+        {
+          "status": "out_of_stock",
+          "observed_at": "2026-12-14T21:19:19+00:00"
         }
       ],
       "price_history": [
@@ -2609,7 +2613,7 @@
       ]
     },
     "https://store.rockstargames.com/merchandise/buy-macca-and-friends-magnet-set": {
-      "availability": "in_stock",
+      "availability": "out_of_stock",
       "price": "39.99",
       "currency": "USD",
       "price_note": null,
@@ -2623,6 +2627,10 @@
         {
           "status": "in_stock",
           "observed_at": "2026-12-14T21:14:59+00:00"
+        },
+        {
+          "status": "out_of_stock",
+          "observed_at": "2026-12-14T21:19:52+00:00"
         }
       ],
       "price_history": [
