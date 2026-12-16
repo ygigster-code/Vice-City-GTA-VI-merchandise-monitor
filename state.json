@@ -2226,7 +2226,7 @@
       ]
     },
     "https://store.rockstargames.com/merchandise/buy-grand-theft-auto-vi-winmau-dartboard-set": {
-      "availability": "in_stock",
+      "availability": "out_of_stock",
       "price": "199.99",
       "currency": "USD",
       "price_note": null,
@@ -2240,6 +2240,10 @@
         {
           "status": "in_stock",
           "observed_at": "2026-12-16T19:44:43+00:00"
+        },
+        {
+          "status": "out_of_stock",
+          "observed_at": "2026-12-16T19:50:27+00:00"
         }
       ],
       "price_history": [
