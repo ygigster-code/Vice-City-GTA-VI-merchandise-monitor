@@ -7696,13 +7696,13 @@
   },
   "discovery_pages": {
     "https://store.rockstargames.com/grand-theft-auto-vi-collection": {
-      "last_success_at": "2026-12-18T21:44:22+00:00"
+      "last_success_at": "2026-12-18T22:14:23+00:00"
     },
     "https://store.rockstargames.com/new-arrivals": {
-      "last_success_at": "2026-12-18T21:44:22+00:00"
+      "last_success_at": "2026-12-18T22:14:23+00:00"
     },
     "https://store.rockstargames.com/gta-new-arrivals": {
-      "last_success_at": "2026-12-18T21:44:22+00:00"
+      "last_success_at": "2026-12-18T22:14:23+00:00"
     }
   },
   "outbox": [],
