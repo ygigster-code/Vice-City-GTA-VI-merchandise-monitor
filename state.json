@@ -7712,25 +7712,25 @@
   },
   "discovery_pages": {
     "https://store.rockstargames.com/grand-theft-auto-vi-collection": {
-      "last_success_at": "2026-12-20T03:19:22+00:00"
+      "last_success_at": "2026-12-20T03:54:25+00:00"
     },
     "https://store.rockstargames.com/new-arrivals": {
-      "last_success_at": "2026-12-20T03:19:22+00:00"
+      "last_success_at": "2026-12-20T03:54:25+00:00"
     },
     "https://store.rockstargames.com/gta-new-arrivals": {
-      "last_success_at": "2026-12-20T03:19:22+00:00"
+      "last_success_at": "2026-12-20T03:54:25+00:00"
     }
   },
   "outbox": [],
   "fx_reference": {
     "base": "USD",
     "quote": "GBP",
-    "rate": "0.78246",
-    "date": "2026-12-18",
-    "fetched_at": "2026-12-18T03:34:23+00:00",
+    "rate": "0.78137",
+    "date": "2026-12-20",
+    "fetched_at": "2026-12-20T03:54:25+00:00",
     "source": "Frankfurter"
   },
-  "fx_retry_after": "2026-12-20T03:49:40+00:00",
+  "fx_retry_after": null,
   "last_heartbeat_at": "2026-12-20T02:59:18+00:00",
   "run_count": 19,
   "last_run_at": "2026-12-11T00:19:21+00:00",
