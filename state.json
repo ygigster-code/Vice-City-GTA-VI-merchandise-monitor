@@ -7712,44 +7712,16 @@
   },
   "discovery_pages": {
     "https://store.rockstargames.com/grand-theft-auto-vi-collection": {
-      "last_success_at": "2026-12-22T01:59:19+00:00"
+      "last_success_at": "2026-12-22T02:29:22+00:00"
     },
     "https://store.rockstargames.com/new-arrivals": {
-      "last_success_at": "2026-12-22T01:59:19+00:00"
+      "last_success_at": "2026-12-22T02:29:22+00:00"
     },
     "https://store.rockstargames.com/gta-new-arrivals": {
-      "last_success_at": "2026-12-22T01:59:19+00:00"
+      "last_success_at": "2026-12-22T02:29:22+00:00"
     }
   },
-  "outbox": [
-    {
-      "content": "🌴 **ROCKSTAR MERCH UPDATE**\n**Item:** Grand Theft Auto VI: The Goodtime State – Vice City™ Collection\n💷 **PRICE CHANGE (currency not confirmed/comparable):** CA$559.99  ·  UK estimate unavailable for this source currency → 🇺🇸 **US$399.99**  ·  🇬🇧 UK estimate: **£312.50** _(reference rate: 21 Dec 2026; approximate only)_\n**Current page reading:** IN STOCK — page confirms availability\n**Store price:** 🇺🇸 **US$399.99**  ·  🇬🇧 UK estimate: **£312.50** _(reference rate: 21 Dec 2026; approximate only)_\n_Automated page reading. Open Rockstar and confirm the exact size/variant before checkout._",
-      "route": "status",
-      "payload": {
-        "username": "VICE CITY INTELLIGENCE",
-        "embeds": [
-          {
-            "title": "🔵 PRODUCT PAGE UPDATE",
-            "description": "🌴 **ROCKSTAR MERCH UPDATE**\n**Item:** Grand Theft Auto VI: The Goodtime State – Vice City™ Collection\n💷 **PRICE CHANGE (currency not confirmed/comparable):** CA$559.99  ·  UK estimate unavailable for this source currency → 🇺🇸 **US$399.99**  ·  🇬🇧 UK estimate: **£312.50** _(reference rate: 21 Dec 2026; approximate only)_\n**Current page reading:** IN STOCK — page confirms availability\n**Store price:** 🇺🇸 **US$399.99**  ·  🇬🇧 UK estimate: **£312.50** _(reference rate: 21 Dec 2026; approximate only)_\n_Automated page reading. Open Rockstar and confirm the exact size/variant before checkout._",
-            "color": 3447003,
-            "timestamp": "2026-12-22T02:15:21+00:00",
-            "footer": {
-              "text": "VICE CITY INTELLIGENCE • Automated page monitoring"
-            },
-            "url": "https://store.rockstargames.com/merchandise/gtavi-goodtime-state-vice-city-collection",
-            "thumbnail": {
-              "url": "https://images.ctfassets.net/h1rqp7q66d54/7oD5JrJwPbKnOvJHYJOOls/3bd0371706222d53640907814156e91f/GTAVI_CE_Box_Closed_1440x1440.png"
-            }
-          }
-        ],
-        "allowed_mentions": {
-          "parse": []
-        }
-      },
-      "created_at": "2026-12-22T02:15:21+00:00",
-      "attempts": 0
-    }
-  ],
+  "outbox": [],
   "fx_reference": {
     "base": "USD",
     "quote": "GBP",
