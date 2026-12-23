@@ -308,7 +308,7 @@
       ]
     },
     "https://store.rockstargames.com/merchandise/buy-white-grand-theft-auto-vi-macca-the-gator-tee": {
-      "availability": "out_of_stock",
+      "availability": "in_stock",
       "price": null,
       "currency": null,
       "price_note": "The page exposed multiple or ambiguous prices (USD); no single store price was guessed.",
@@ -318,6 +318,10 @@
         {
           "status": "out_of_stock",
           "observed_at": "2026-12-11T00:27:22+00:00"
+        },
+        {
+          "status": "in_stock",
+          "observed_at": "2026-12-23T18:54:26+00:00"
         }
       ],
       "price_history": []
@@ -589,7 +593,7 @@
       ]
     },
     "https://store.rockstargames.com/merchandise/buy-black-grand-theft-auto-vi-goodtime-state-tee": {
-      "availability": "out_of_stock",
+      "availability": "in_stock",
       "price": null,
       "currency": null,
       "price_note": "The page exposed multiple or ambiguous prices (USD); no single store price was guessed.",
@@ -599,12 +603,16 @@
         {
           "status": "out_of_stock",
           "observed_at": "2026-12-11T00:27:24+00:00"
+        },
+        {
+          "status": "in_stock",
+          "observed_at": "2026-12-23T18:54:27+00:00"
         }
       ],
       "price_history": []
     },
     "https://store.rockstargames.com/merchandise/buy-black-grand-theft-auto-vi-logo-tee": {
-      "availability": "out_of_stock",
+      "availability": "in_stock",
       "price": null,
       "currency": null,
       "price_note": "The page exposed multiple or ambiguous prices (USD); no single store price was guessed.",
@@ -614,12 +622,16 @@
         {
           "status": "out_of_stock",
           "observed_at": "2026-12-11T00:27:25+00:00"
+        },
+        {
+          "status": "in_stock",
+          "observed_at": "2026-12-23T18:54:28+00:00"
         }
       ],
       "price_history": []
     },
     "https://store.rockstargames.com/merchandise/buy-black-grand-theft-auto-vi-womens-cropped-baby-logo-tee": {
-      "availability": "out_of_stock",
+      "availability": "in_stock",
       "price": null,
       "currency": null,
       "price_note": "The page exposed multiple or ambiguous prices (USD); no single store price was guessed.",
@@ -629,12 +641,16 @@
         {
           "status": "out_of_stock",
           "observed_at": "2026-12-11T00:27:26+00:00"
+        },
+        {
+          "status": "in_stock",
+          "observed_at": "2026-12-23T18:54:29+00:00"
         }
       ],
       "price_history": []
     },
     "https://store.rockstargames.com/merchandise/buy-black-rockstar-games-logo-tee": {
-      "availability": "out_of_stock",
+      "availability": "in_stock",
       "price": null,
       "currency": null,
       "price_note": "The page exposed multiple or ambiguous prices (USD); no single store price was guessed.",
@@ -644,6 +660,10 @@
         {
           "status": "out_of_stock",
           "observed_at": "2026-12-11T00:27:27+00:00"
+        },
+        {
+          "status": "in_stock",
+          "observed_at": "2026-12-23T18:54:30+00:00"
         }
       ],
       "price_history": []
@@ -1256,7 +1276,7 @@
       ]
     },
     "https://store.rockstargames.com/merchandise/buy-grand-theft-auto-vi-and-rockstar-games-holographic-sticker-collection": {
-      "availability": "out_of_stock",
+      "availability": "in_stock",
       "price": "4.99",
       "currency": "USD",
       "price_note": null,
@@ -1266,6 +1286,10 @@
         {
           "status": "out_of_stock",
           "observed_at": "2026-12-11T00:27:34+00:00"
+        },
+        {
+          "status": "in_stock",
+          "observed_at": "2026-12-23T18:54:38+00:00"
         }
       ],
       "price_history": [
@@ -1522,7 +1546,7 @@
       ]
     },
     "https://store.rockstargames.com/merchandise/buy-grand-theft-auto-vi-and-rockstar-games-sticker-collection": {
-      "availability": "out_of_stock",
+      "availability": "in_stock",
       "price": "9.99",
       "currency": "USD",
       "price_note": null,
@@ -1532,6 +1556,10 @@
         {
           "status": "out_of_stock",
           "observed_at": "2026-12-11T00:27:35+00:00"
+        },
+        {
+          "status": "in_stock",
+          "observed_at": "2026-12-23T18:54:39+00:00"
         }
       ],
       "price_history": [
@@ -2099,7 +2127,7 @@
       ]
     },
     "https://store.rockstargames.com/merchandise/buy-grand-theft-auto-vi-vice-city-money-clip": {
-      "availability": "out_of_stock",
+      "availability": "in_stock",
       "price": "24.99",
       "currency": "USD",
       "price_note": null,
@@ -2109,6 +2137,10 @@
         {
           "status": "out_of_stock",
           "observed_at": "2026-12-11T00:27:40+00:00"
+        },
+        {
+          "status": "in_stock",
+          "observed_at": "2026-12-23T18:54:44+00:00"
         }
       ],
       "price_history": [
@@ -4653,7 +4685,7 @@
       ]
     },
     "https://store.rockstargames.com/merchandise/buy-macca-and-friends-magnet-set": {
-      "availability": "out_of_stock",
+      "availability": "in_stock",
       "price": "39.99",
       "currency": "USD",
       "price_note": null,
@@ -4695,6 +4727,10 @@
         {
           "status": "out_of_stock",
           "observed_at": "2026-12-23T18:45:03+00:00"
+        },
+        {
+          "status": "in_stock",
+          "observed_at": "2026-12-23T18:55:01+00:00"
         }
       ],
       "price_history": [
