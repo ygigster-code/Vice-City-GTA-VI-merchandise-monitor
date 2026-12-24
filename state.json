@@ -4685,7 +4685,7 @@
       ]
     },
     "https://store.rockstargames.com/merchandise/buy-macca-and-friends-magnet-set": {
-      "availability": "out_of_stock",
+      "availability": "in_stock",
       "price": "39.99",
       "currency": "USD",
       "price_note": null,
@@ -4871,6 +4871,10 @@
         {
           "status": "out_of_stock",
           "observed_at": "2026-12-24T07:50:02+00:00"
+        },
+        {
+          "status": "in_stock",
+          "observed_at": "2026-12-24T08:05:11+00:00"
         }
       ],
       "price_history": [
@@ -7912,13 +7916,13 @@
   },
   "discovery_pages": {
     "https://store.rockstargames.com/grand-theft-auto-vi-collection": {
-      "last_success_at": "2026-12-24T07:29:32+00:00"
+      "last_success_at": "2026-12-24T08:04:30+00:00"
     },
     "https://store.rockstargames.com/new-arrivals": {
-      "last_success_at": "2026-12-24T07:29:32+00:00"
+      "last_success_at": "2026-12-24T08:04:30+00:00"
     },
     "https://store.rockstargames.com/gta-new-arrivals": {
-      "last_success_at": "2026-12-24T07:29:32+00:00"
+      "last_success_at": "2026-12-24T08:04:30+00:00"
     }
   },
   "outbox": [],
