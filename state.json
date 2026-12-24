@@ -4685,7 +4685,7 @@
       ]
     },
     "https://store.rockstargames.com/merchandise/buy-macca-and-friends-magnet-set": {
-      "availability": "out_of_stock",
+      "availability": "in_stock",
       "price": "39.99",
       "currency": "USD",
       "price_note": null,
@@ -4799,6 +4799,10 @@
         {
           "status": "out_of_stock",
           "observed_at": "2026-12-24T00:14:57+00:00"
+        },
+        {
+          "status": "in_stock",
+          "observed_at": "2026-12-24T01:05:00+00:00"
         }
       ],
       "price_history": [
@@ -7859,7 +7863,7 @@
     "source": "Frankfurter"
   },
   "fx_retry_after": null,
-  "last_heartbeat_at": "2026-12-23T23:59:26+00:00",
+  "last_heartbeat_at": "2026-12-24T01:04:22+00:00",
   "run_count": 19,
   "last_run_at": "2026-12-11T00:19:21+00:00",
   "last_run_successes": 3,
