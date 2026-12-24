@@ -2127,7 +2127,7 @@
       ]
     },
     "https://store.rockstargames.com/merchandise/buy-grand-theft-auto-vi-vice-city-money-clip": {
-      "availability": "in_stock",
+      "availability": "out_of_stock",
       "price": "24.99",
       "currency": "USD",
       "price_note": null,
@@ -2149,6 +2149,10 @@
         {
           "status": "in_stock",
           "observed_at": "2026-12-24T09:14:43+00:00"
+        },
+        {
+          "status": "out_of_stock",
+          "observed_at": "2026-12-24T09:24:48+00:00"
         }
       ],
       "price_history": [
