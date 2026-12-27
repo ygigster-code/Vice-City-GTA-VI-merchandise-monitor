@@ -6452,7 +6452,7 @@
       "price_history": []
     },
     "https://store.rockstargames.com/merchandise/buy-vice-city-manatees-football": {
-      "availability": "out_of_stock",
+      "availability": "in_stock",
       "price": "39.99",
       "currency": "USD",
       "price_note": null,
@@ -6462,6 +6462,10 @@
         {
           "status": "out_of_stock",
           "observed_at": "2026-12-11T00:28:14+00:00"
+        },
+        {
+          "status": "in_stock",
+          "observed_at": "2026-12-27T22:55:40+00:00"
         }
       ],
       "price_history": [
@@ -7987,7 +7991,7 @@
     "source": "Frankfurter"
   },
   "fx_retry_after": "2026-12-28T04:24:26+00:00",
-  "last_heartbeat_at": "2026-12-27T21:52:21+00:00",
+  "last_heartbeat_at": "2026-12-27T22:54:44+00:00",
   "run_count": 19,
   "last_run_at": "2026-12-11T00:19:21+00:00",
   "last_run_successes": 3,
