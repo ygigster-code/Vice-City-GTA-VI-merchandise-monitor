@@ -4431,7 +4431,7 @@
       ]
     },
     "https://store.rockstargames.com/merchandise/buy-local-legends-logos-enamel-pin-set": {
-      "availability": "in_stock",
+      "availability": "out_of_stock",
       "price": "39.99",
       "currency": "USD",
       "price_note": null,
@@ -4445,6 +4445,10 @@
         {
           "status": "in_stock",
           "observed_at": "2026-12-27T22:05:19+00:00"
+        },
+        {
+          "status": "out_of_stock",
+          "observed_at": "2026-12-27T22:09:55+00:00"
         }
       ],
       "price_history": [
@@ -6126,7 +6130,7 @@
       "price_history": []
     },
     "https://store.rockstargames.com/merchandise/buy-vice-beach-tennis-set": {
-      "availability": "in_stock",
+      "availability": "out_of_stock",
       "price": "149.99",
       "currency": "USD",
       "price_note": null,
@@ -6140,6 +6144,10 @@
         {
           "status": "in_stock",
           "observed_at": "2026-12-27T22:05:34+00:00"
+        },
+        {
+          "status": "out_of_stock",
+          "observed_at": "2026-12-27T22:10:10+00:00"
         }
       ],
       "price_history": [
