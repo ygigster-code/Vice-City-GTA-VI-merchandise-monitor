@@ -6130,7 +6130,7 @@
       "price_history": []
     },
     "https://store.rockstargames.com/merchandise/buy-vice-beach-tennis-set": {
-      "availability": "out_of_stock",
+      "availability": "in_stock",
       "price": "149.99",
       "currency": "USD",
       "price_note": null,
@@ -6148,6 +6148,10 @@
         {
           "status": "out_of_stock",
           "observed_at": "2026-12-27T22:10:10+00:00"
+        },
+        {
+          "status": "in_stock",
+          "observed_at": "2026-12-27T22:25:19+00:00"
         }
       ],
       "price_history": [
@@ -7978,7 +7982,7 @@
     "fetched_at": "2026-12-26T04:09:29+00:00",
     "source": "Frankfurter"
   },
-  "fx_retry_after": "2026-12-27T22:19:40+00:00",
+  "fx_retry_after": "2026-12-28T04:24:26+00:00",
   "last_heartbeat_at": "2026-12-27T21:52:21+00:00",
   "run_count": 19,
   "last_run_at": "2026-12-11T00:19:21+00:00",
