@@ -8009,12 +8009,12 @@
   "fx_reference": {
     "base": "USD",
     "quote": "GBP",
-    "rate": "0.78223",
-    "date": "2026-12-26",
-    "fetched_at": "2026-12-26T04:09:29+00:00",
+    "rate": "0.78213",
+    "date": "2026-12-28",
+    "fetched_at": "2026-12-28T04:29:23+00:00",
     "source": "Frankfurter"
   },
-  "fx_retry_after": "2026-12-28T04:24:26+00:00",
+  "fx_retry_after": null,
   "last_heartbeat_at": "2026-12-28T04:04:23+00:00",
   "run_count": 19,
   "last_run_at": "2026-12-11T00:19:21+00:00",
