@@ -5183,7 +5183,7 @@
       ]
     },
     "https://store.rockstargames.com/merchandise/buy-macca-and-friends-mug": {
-      "availability": "in_stock",
+      "availability": "out_of_stock",
       "price": "9.99",
       "currency": "USD",
       "price_note": null,
@@ -5213,6 +5213,10 @@
         {
           "status": "in_stock",
           "observed_at": "2026-12-30T19:05:00+00:00"
+        },
+        {
+          "status": "out_of_stock",
+          "observed_at": "2026-12-30T19:10:01+00:00"
         }
       ],
       "price_history": [
@@ -8020,13 +8024,13 @@
   },
   "discovery_pages": {
     "https://store.rockstargames.com/grand-theft-auto-vi-collection": {
-      "last_success_at": "2026-12-30T18:34:37+00:00"
+      "last_success_at": "2026-12-30T19:09:22+00:00"
     },
     "https://store.rockstargames.com/new-arrivals": {
-      "last_success_at": "2026-12-30T18:34:37+00:00"
+      "last_success_at": "2026-12-30T19:09:22+00:00"
     },
     "https://store.rockstargames.com/gta-new-arrivals": {
-      "last_success_at": "2026-12-30T18:34:37+00:00"
+      "last_success_at": "2026-12-30T19:09:22+00:00"
     }
   },
   "outbox": [],
