@@ -5183,7 +5183,7 @@
       ]
     },
     "https://store.rockstargames.com/merchandise/buy-macca-and-friends-mug": {
-      "availability": "in_stock",
+      "availability": "out_of_stock",
       "price": "9.99",
       "currency": "USD",
       "price_note": null,
@@ -5229,6 +5229,10 @@
         {
           "status": "in_stock",
           "observed_at": "2026-12-30T20:04:57+00:00"
+        },
+        {
+          "status": "out_of_stock",
+          "observed_at": "2026-12-30T20:10:01+00:00"
         }
       ],
       "price_history": [
