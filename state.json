@@ -8044,13 +8044,13 @@
   },
   "discovery_pages": {
     "https://store.rockstargames.com/grand-theft-auto-vi-collection": {
-      "last_success_at": "2027-01-01T22:04:34+00:00"
+      "last_success_at": "2027-01-01T22:39:19+00:00"
     },
     "https://store.rockstargames.com/new-arrivals": {
-      "last_success_at": "2027-01-01T22:04:34+00:00"
+      "last_success_at": "2027-01-01T22:39:19+00:00"
     },
     "https://store.rockstargames.com/gta-new-arrivals": {
-      "last_success_at": "2027-01-01T22:04:34+00:00"
+      "last_success_at": "2027-01-01T22:39:19+00:00"
     }
   },
   "outbox": [],
@@ -8062,7 +8062,7 @@
     "fetched_at": "2026-12-31T04:30:42+00:00",
     "source": "Frankfurter"
   },
-  "fx_retry_after": "2027-01-01T22:39:19+00:00",
+  "fx_retry_after": "2027-01-02T04:39:19+00:00",
   "last_heartbeat_at": "2027-01-01T21:44:15+00:00",
   "run_count": 19,
   "last_run_at": "2026-12-11T00:19:21+00:00",
