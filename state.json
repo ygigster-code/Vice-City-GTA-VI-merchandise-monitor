@@ -639,7 +639,7 @@
       "price_history": []
     },
     "https://store.rockstargames.com/merchandise/buy-black-grand-theft-auto-vi-womens-cropped-baby-logo-tee": {
-      "availability": "in_stock",
+      "availability": "out_of_stock",
       "price": null,
       "currency": null,
       "price_note": "The page exposed multiple or ambiguous prices (USD); no single store price was guessed.",
@@ -653,6 +653,10 @@
         {
           "status": "in_stock",
           "observed_at": "2026-12-23T18:54:29+00:00"
+        },
+        {
+          "status": "out_of_stock",
+          "observed_at": "2027-01-01T05:54:24+00:00"
         }
       ],
       "price_history": []
