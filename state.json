@@ -8057,12 +8057,12 @@
   "fx_reference": {
     "base": "USD",
     "quote": "GBP",
-    "rate": "0.78446",
-    "date": "2026-12-31",
-    "fetched_at": "2026-12-31T04:30:42+00:00",
+    "rate": "0.78605",
+    "date": "2027-01-02",
+    "fetched_at": "2027-01-02T04:44:15+00:00",
     "source": "Frankfurter"
   },
-  "fx_retry_after": "2027-01-02T04:39:19+00:00",
+  "fx_retry_after": null,
   "last_heartbeat_at": "2027-01-02T03:54:18+00:00",
   "run_count": 19,
   "last_run_at": "2026-12-11T00:19:21+00:00",
